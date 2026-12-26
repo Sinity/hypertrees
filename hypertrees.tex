@@ -1,0 +1,332 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{174862}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Sinity},pdftitle={Counting labelled rational hypertrees and the exponential cost of collapsibility}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Rational hypertrees and collapsibility}
+\fancyhead[R]{\small Sinity}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Counting labelled rational hypertrees\\[4pt]
+and the exponential cost of collapsibility\par}
+\medskip
+{\large Sinity}\qquad 26 December 2026
+\end{center}
+\begin{abstract}
+For fixed $d\ge2$ we count labelled rational $d$-dimensional simplicial hypertrees up to a factor $\exp(o(n^d))$. A one-variable variational formula gives the exponential constant. Among these hypertrees the fraction that can be collapsed by removing free ridges and their incident facets is at most $\exp(-\Omega_d(n^d))$. This answers two questions of Linial and Peled. Affine interpolation gives the upper bound on the count. For the lower bound we fill bounded ridge capacities by greedy matching, control the signed boundary rank by a local trace argument and complete independent sets to bases. An intermediate constraint on a collapse order gives the additional exponential loss.
+\end{abstract}
+\section{Statement and comparison}
+
+All logarithms are natural. On $[n]$ take the full $(d-1)$-skeleton. Call the $d$-sets ridges and the $(d+1)$-sets potential facets. Write
+\[
+ a=d+1,\quad b=n-d,\quad D=\binom nd,\quad
+ M=\binom na=bD/a,\quad s=\binom{n-1}d=bD/n .
+\]
+Let $T$ count sets of facets giving $H_d=H_{d-1}=0$ over $\mathbb Q$, once each, with labels retained. Let $C$ count those permitting removal of all facets by successively deleting a ridge of current degree one and its unique facet. There is no condition on subsequent lower-dimensional collapses.
+
+\textbf{Theorem.} For each such fixed $d$, as $n\to\infty$,
+\[
+ \log T=s(\log n-I_a+o(1)),\qquad
+ \limsup_{n\to\infty}\frac1s\log(C/T)\le-\gamma_d ,
+\]
+where
+\[
+ I_a=\max_{m>0}\left(\log\frac{m}{1-e^{-m}}-\frac ma\right),
+ \qquad
+ \gamma_d=\left(\tfrac32\log3-\tfrac{13}9\right)(2/9)^d
+ >\tfrac15(2/9)^d .
+\]
+In particular the probability under the uniform law is at most $\exp(-\Omega_d(n^d))$. We give no exact rate for $C$, subexponential prefactor for $T$, or uniform estimate for growing $d$.
+
+We follow Linial and Peled \cite[pp.~1--3]{LP}. We use their Definition~1.1 and their elementary $d$-collapse. The count differs from the sum weighted by squared torsion in their Theorem~1.2, due to Kalai \cite{Kalai}. The ratio conclusion gives Conjecture 1.3 and answers Question 1.6 affirmatively. Their Theorems 1.4 and 1.7 give respective lower and upper exponential bases $e^{1+\alpha_d}/a$ and $(e-\varepsilon_d)/a$ after removing $n$. Here the base is exactly $e^{-I_a}$. In particular $I_a>\log a-1$ by testing $m=a$. We compare explicitly with their lower bound in \S\,7. We do not need to show that $C$ falls below that earlier lower bound.
+
+The uniform question also appears in Linial and Peled \cite[p.~16]{phase}.
+A related distribution gives each hypertree probability proportional to the square of the order of its integral $(d-1)$st homology group. Mészáros and Peled \cite[Theorems~4--5 and Corollary~7]{MP} study coupling and entropy for determinantal processes, including this law. The entropy of a law on the supports is at most $\log T$, with equality only for the uniform law. Here we count the supports directly.
+
+\paragraph{Boundary and bases.} Use the signed boundary with a column for each increasing facet and alternating coefficients on deleting its successive vertices. Two deletions in opposite orders cancel. Coning to a fixed vertex $v$ gives $\partial(v*c)=c-v*(\partial c)$ in positive degrees, by prepending $v$ and setting repeated simplices to zero. Hence the full boundary spans the cycle space on ridges, already using only the star at $v$. Its $s$ star columns restrict to a signed identity on the ridges avoiding $v$. Thus the full rank is $s$, and the two homology conditions say exactly that the selected columns form a basis. All ranks below agree over $\mathbb R$ and $\mathbb Q$ by minors.
+
+\section{Interpolation and the tilt}
+
+Fix the $s$ rows avoiding one vertex. Projection onto them is injective on the column space by the star argument. Thus every basis matches bijectively to incident rows in this fixed set by a nonzero determinant term. For each of the $M$ columns $e$ form
+\[
+ L_e=c_e+\sum_{i\subset e}c_{ei}X_i
+\]
+using just these rows and working over the field of rational functions in independent coefficient indeterminates. For every matchable $s$-set $S$ the linear parts indexed by $S$ are invertible, since different matchings use different monomials. Their affine equations have a unique common zero $x_S$. For $e\notin S$, the free constant $c_e$ gives $L_e(x_S)\ne0$.
+
+Consequently $\prod_{e\notin S}L_e$ for these sets are linearly independent by evaluation at the $x_S$. Each has total degree at most $M-s$ and degree in each variable at most $b-1$ since $S$ covers every row. Counting monomials, for $z=e^{-m/b}$, $m>0$,
+\[
+ T\le\#\{j\in\{0,\ldots,b-1\}^s:\textstyle\sum j_i\le M-s\}
+ \le z^{-(M-s)}\left(\frac{1-e^{-m}}{1-e^{-m/b}}\right)^s .
+\]
+Since $M/(bs)=n/(ab)$, this gives the claimed upper bound on taking logs, dividing by $s$, subtracting $\log n$ and optimizing after the limit. The generic forms count supports only. A matching need not prove signed independence. For an earlier stronger lattice-point description of transversal bases see Oh \cite[Lemma~4.1 and Proposition~4.5]{Oh}. Only the elementary bound above will be needed.
+
+The derivative of the objective defining $I_a$ is the mean of $u$ under density proportional to $e^{-mu}$ on $[0,1]$ minus $1/a$. That mean drops from $1/2$ to zero with derivative minus its variance. Thus the unique optimizer $\lambda$ satisfies
+\[
+ \frac1\lambda-\frac1{e^\lambda-1}=\frac1a,\quad
+ y=\lambda/a,\quad x=1-y=\lambda/(e^\lambda-1),\,
+ K=\frac{\lambda}{1-e^{-\lambda}}=1+dy<a,\, I_a=\log x+dy .
+\]
+In particular $x,y\in(0,1)$. We will use $dx<1$. In fact $\lambda>d$ since $e^d>1+d(d+1)$ makes the derivative positive at $d$. This exponential inequality holds at 2 by the series and persists by induction since the ratio of successive right sides is less than $5/2<e$. Hence $x<1/a$.
+
+For the lower bound put
+\[
+ Z=e^\lambda-1-\lambda=y(e^\lambda-1),\qquad
+ P_k=\lambda^k/(k!Z)\quad(k\ge2).
+\]
+Its mean is $\lambda(e^\lambda-1)/Z=a$. For sufficiently large fixed integer $B$, cap a draw $J\sim P$ at $B$ and move probability $\mathbb E(J-B)_+$ from 2 to 3 in the resulting law. Call the law $p$. This is feasible, has mean $a$, and its entropy and expectation of $\log k!$ converge to those of $P$ by factorial decay (the merged tail atom also has vanishing entropy and log-factorial contribution). With $\phi$ and $\phi_P$ the respective generating functions, for $0\le w\le1$,
+\[
+ \phi(w)-\phi_P(w)
+ =\sum_{k>B}P_k\sum_{j=B}^{k-1}(1-w)(w^j-w^2)\le0.       \tag{1}
+\]
+
+\section{Filling the core}
+
+Independently mark each ridge exterior with probability $x$, giving it capacity zero. Otherwise call it core and draw capacity $k$ from $p$, with distinguishable slots $1,\ldots,k$. These marks refer to the construction, with no assertion about the final maximal core of a uniform basis.
+
+A tuple consists of a potential facet and one slot at each of its $a$ ridges. Choose uniformly among tuples of present, unused slots and consume the chosen slots. Allow different copies of the same facet throughout. Write
+\[
+ N=yD,\qquad h=b(ay)^d,\qquad m=\lfloor(1-\delta)N\rfloor .
+\]
+Stop after $m$ choices, declaring failure if impossible.
+
+\textbf{Greedy law.} At fixed $B$ one can take $\delta=\delta(n)\downarrow0$ slowly enough that with probability tending to one the stop is reached and the number $V_j$ of available tuples after $j$ choices satisfies
+\[
+ V_j=(1+o(1))hN(1-j/N)^a\qquad(0\le j<m)                 \tag{2}
+\]
+uniformly. In the bipartite graph of core ridges and accepted copies, the empirical law of every fixed-radius ball about a core ridge converges in probability to the following tree. The root has $k$ children with law $p_k$. Each facet has $d$ further ridges. Each such ridge independently has $k-1$ further facets with probability $kp_k/a$. Include isolated core ridges in the finite graph.
+
+\textbf{Proof.} Give every facet and every slot pattern in $[B]^a$ an independent exponential time of rate $1/h$. Ignore invalid tuples and accept a ring only when all its slots are free. Available tuples cannot have rung previously, so memorylessness gives exactly the discrete law, including after integrating out waiting times.
+
+First fix a finite horizon $T_0$. Explore raw rings through that time before reading capacities. Start with any bounded number of distinct ridges. Process a discovered ridge once, exposing whole previously unqueried clock blocks on its incident facets. A fresh block has probability at most $B^a T_0/h$ of a ring and at most $(B^a T_0/h)^2/2$ of two or more. At a cap of $L$ discoveries, only $O_d(L)$ blocks per processed ridge can meet another discovered ridge, since two distinct ridges determine at most one common facet. This also bounds the number of already queried incident blocks. Update the discovered set at each hit. Thus before the cap the probability of a fresh hit meeting another discovered ridge or of a double hit is $O_{L,B,d,T_0}(1/n)$. Every other hit adds $d$ new ridges. Negative blocks expose no capacities. The cap may be removed at fixed depth by Markov's inequality since the conditional expected number of new ridges per processed ridge is at most $dbB^aT_0/h$. This argument works even for adjacent starting ridges and with finitely many specified blocks suppressed.
+
+For each pattern, over $b-O_d(L)$ fresh extensions the limiting ring intensity is $(ay)^{-d}\,dv$. Indeed for finitely many disjoint pattern-time cells the one-block generating function is $1+\sum_j(z_j-1)|I_j|/h+O(h^{-2})$ for intervals $I_j$ of the specified patterns. Its product gives independent Poisson counts with continuous times. One may expose all unqueried blocks at the current ridge together, ignoring collisions at the preceding vanishing cost. These limits are uniform over capped pasts and iterate to independent forward trees. Sampling capacities now, each present parent slot sees valid attempts of intensity
+\[
+ (ay)^{-d}\prod_{i=1}^d(yk_i p_{k_i})\,dv
+\]
+for child capacities $k_i$ after summing valid child labels. Thus the rate is one per slot, the child capacities are independently size biased, and their chosen labels are uniform. Conditional on the parent capacity the slot processes and their descendant branches are independent.
+
+Greedy decisions require a locality check. Count distance in attempts, allowing adjacency at any shared ridge. A decision within distance $r$ influenced from beyond $r+\ell$ requires a chain of strictly decreasing times escaping that ball, because only earlier conflicts matter. Take a simple prefix to the decision and the last intersection of the chain with that prefix. This leaves a prefix of length $1\le i\le r$ followed by at least $\ell$ distinct decreasing attempts disjoint from the prefix. For $R_0$ starting ridges a union bound gives at most
+\[
+ R_0\sum_{i=1}^r (abB^a T_0/h)^{i+\ell}/\ell!
+\]
+for such a witness, by integrating independent densities bounded by $1/h$ over the ordered suffix times. This vanishes with $\ell$ uniformly in $n$ and applies on the limit tree by fixed-depth convergence of the witness event. Consequently computing inside a fixed cutoff, taking $n$ large, then increasing the cutoff gives the true local limit. On the tree the summable bound gives almost sure stabilization.
+
+With the incoming attempt removed, let $u(t)$ be the chance a given present slot is free at $t$. At time $v$ its attempt passes the tests at all $d$ child slots with probability $u(v)^d$, independently between attempts on disjoint branches. The first passing point occupies it. Hence
+\[
+ u(t)=\exp\left(-\int_0^t u(v)^d\,dv\right)=(1+dt)^{-1/d}.
+\]
+The passing probability is independent of child capacities given valid labels. Earlier failures concern other branches. At each child the chosen slot alone was tested and is now blocked. The remaining slots retain independent processes through the \textbf{full} horizon, conditional on capacity and label. Thus at deterministic time $t$ the accepted tree has the stated law with each forward slot independently occupied with probability $1-u(t)$ instead of one.
+
+For a bounded ball statistic set its value to zero on exterior roots. The preceding joint limit at two distinct uniform ridges gives variance tending to zero for the empirical average. Divide by the core fraction tending to $y$. In particular counting occupied slots and dividing by $a$ gives $A(t)/N\to1-u(t)$ in probability for the accepted count. For the available count $V(t)$ sum free tuples per facet, bounded by $B^a$. Suppressing the block of one prescribed facet changes the experiment with probability $O(1/n)$ through $T_0$. Its ridges now have independent limiting continuations, so the limiting expected count there is $(ay)^a u(t)^a$. Suppressing two vertex-disjoint blocks gives the product second moment for their counts. Intersecting pairs have fraction $O_d(1/n)$. Since $M(ay)^a=hN$, this proves $V(t)/(hN)\to u(t)^a$ in probability.
+
+Both count limits are uniform in absolute error on compact time intervals by monotonicity and a finite mesh. For fixed $0<\delta<1$ take $T_0>t_\delta=(\delta^{-d}-1)/d$. The stop is reached with high probability. Substituting the times just after each acceptance (time zero for $j=0$) in both limits gives (2) since the normalized main term is at least $\delta^a$. The stopped and time-$t_\delta$ graphs are nested and differ by $o_{\mathbb P}(D)$ copies. Bounded degrees give only boundedly many affected balls per edit at fixed radius.
+
+Finally take $\delta_i=1/(i+1)$ and increasing thresholds $n_i\to\infty$ so for every $n\ge n_i$ the joint failure probability is below $1/i$ for reaching the stop, relative error at most $1/i$ in (2), and ball frequencies through radius $i$ within total variation $1/i$ of their respective $\delta_i$ laws. There are finitely many types at each fixed radius. Use $\delta_i$ for $n_i\le n<n_{i+1}$. Each fixed ball law is continuous at full occupation by bounded branching. This proves the greedy law. In particular no estimate at a prescribed shrinking slack or infinite horizon is required. $\square$
+
+\section{Rank from the ridge law}
+
+The local rank argument is related to the spectral method of Linial and Peled \cite{phase} and to the tree recursions for matchings in Bordenave, Lelarge and Salez \cite{BLS}. We give the argument for the signed matrix, since the maximum matching size only gives an upper bound on rank.
+
+Let $H$ be the signed core boundary on the $R$ core ridges and $m$ accepted copies. We prove $m-\operatorname{rank}H=o_{\mathbb P}(D)$ at every sufficiently large fixed $B$ on the diagonal of \S\,3. It suffices to work on any deterministic sequence with the stated ball limits and $R/N,m/N\to1$. Indeed if the conclusion failed in probability, along a subsequence one could pick offending realizations with errors tending to zero on successively more radii and on both size ratios, by convergence in probability for each finite list.
+
+Write $A$ for the symmetric block matrix with off-diagonal blocks $H,H^\top$ and zero diagonal blocks. For $z>0$ put
+\[
+ r_v(z)=[z^2(z^2 I+A^2)^{-1}]_{vv}.
+\]
+The ridge block uses $HH^\top$, so diagonalization gives
+\[
+ 1-\operatorname{rank}H/R\le R^{-1}\sum_{v\text{ ridge}} r_v(z).
+\]
+For $\Delta=\max(B,a)$, $\|A\|\le\Delta$ by absolute row sums. The geometric expansion
+\[
+ \frac{z^2}{z^2+\Delta^2}
+ \sum_{j\ge0}\left(\frac{\Delta^2I-A^2}{z^2+\Delta^2}\right)^j
+\]
+has norm error at most $(\Delta^2/(z^2+\Delta^2))^{L+1}$ through term $L$. Its diagonal through that term uses only walks of length at most $2L$. On tree balls all signs can be made positive by diagonal sign conjugation propagated from the root. The same tail bound makes the root values on finite truncations of the limit tree Cauchy. Thus at fixed $z$ the average converges to the expected limit-tree root value by taking the graph limit first at fixed $L$ and then $L\to\infty$.
+
+On a finite rooted tree the diagonal of $iz(izI-A)^{-1}$ equals $r_v(z)$ since the odd part has zero diagonal by bipartiteness. Eliminating the child subtrees gives at the root
+\[
+ r_o(z)=\frac{z^2}{z^2+\sum_i r_i(z)}
+       =\left(1+\sum_i\frac1{z^2+\sum_j r_{ij}(z)}\right)^{-1}.
+\]
+Indeed the Schur denominator is $iz-\sum_i r_i(z)/(iz)$ with the child values computed after removing the parent. Pass to the tree limit at fixed $z$. Each value is nondecreasing in $z$ by the finite spectral formula and passage to the limit. Send $z\downarrow0$ in the two-level recursion, with infinite reciprocals at zero. Bounded convergence now gives
+\[
+ \limsup(1-\operatorname{rank}H/R)\le\mathbb E X_o,\qquad
+ X_o=\left(1+\sum_i1/S_i\right)^{-1},\qquad S_i=\sum_{j=1}^d X_{ij}.
+\]
+Here $X_{ij}$ are independent copies of the zero-limit ridge message $X$ on entering from a facet. Its recursion is the same except that the number of branches has generating function $\phi'/a$ instead of $\phi$.
+
+Put $t=\Pr(X>0)$ and $u=1-t$. Then $\Pr(X_o>0)=\phi(1-u^d)$. On this event $1-X_o=\sum_i X_o/S_i$. Set the summands to zero off the event. If $Y_i$ is the message from the root with branch $i$ removed, the assigned summand is
+\[
+ \mathbf{1}_{\{Y_i>0,\ S_i>0\}}\frac{Y_i}{Y_i+S_i}
+\]
+with value zero when both vanish. To average the sum, bias the root count $k$ by $k/a$, choose one of its branches uniformly, and multiply the expectation by $a$. The remaining branch count has generating function $\phi'/a$, so $Y_i$ and the $d$ terms of $S_i$ are iid with law $X$. By symmetry their expected individual share is $1/a$ times the probability at least two are positive. A sole positive message gives zero share under the displayed convention. Hence
+\[
+ \mathbb E X_o=F_p(t):=\phi(1-u^d)-1+u^a+at u^d .
+\]
+No fixed point selection is needed.
+
+By (1), $F_p\le F_P$. The latter vanishes at both endpoints. Since $\phi_P(w)=(e^{\lambda w}-1-\lambda w)/Z$,
+\[
+ F_P'(t)=ad u^{d-1}\left[u-\frac{1-e^{-\lambda u^d}}{1-e^{-\lambda}}\right].
+\]
+The function $(1-e^{-\lambda u^d})/u$ starts at zero and its derivative has the sign of $1+dv-e^v$ at $v=\lambda u^d$. This strictly concave expression starts at zero with positive slope and is negative at $\lambda$ by $dx<1$. Thus the function rises and falls, crossing its terminal height once in the interior. In increasing $t$ the derivative of $F_P$ is first negative then positive. Therefore $F_p\le0$, forcing $\mathbb E X_o=0$. Since $m/R\to1$, this proves the required column deficiency estimate, even with repeated columns and uniformly in the signs.
+
+\section{Counting and completing}
+
+At each exterior ridge independently propose one of its $b$ incident facets uniformly, independently of the clocks given the marks. Draw arrows to its other exterior ridges and discard proposals at all origins on directed cycles. Conditional only on a given ridge being exterior, its probability of deletion is at most
+\[
+ (dx)^L+\frac1b\sum_{j=2}^L(dx)^{j-1}.
+\]
+Indeed a longer cycle gives a simple path of length $L$, with at most $(bd)^L$ possibilities, requiring $L$ distinct choices and $L$ new exterior marks. For length $j\le L$ the last step back is forced by the two ridges, costing $1/b$ after the simple prefix. Take $n\to\infty$ then $L\to\infty$ and use Markov. Only $o_{\mathbb P}(D)$ proposals are lost. These estimates and the core estimates hold jointly by the union bound.
+
+Let $q$ be the retained count and $S$ the multiset of all $m+q$ columns. Equal proposals would force a two-cycle. On retained origins the arrows give an acyclic directed graph. In source-first order the proposal columns restricted to these rows are triangular with diagonal $\pm1$, and the core vanishes on them. Thus $r=\operatorname{rank}S=q+\operatorname{rank}H$. In probability,
+\[
+ q=xD+o_{\mathbb P}(D),\quad m+q=D+o_{\mathbb P}(D),\quad
+ m+q-r=o_{\mathbb P}(D),\quad s-r=o_{\mathbb P}(D).
+\]
+
+\textbf{Recovering the marks.} Restrict to a common event of probability tending to one with deterministic vanishing tolerances for the preceding errors, (2), and the empirical mark proportions (by independence). Such tolerances follow by taking successive thresholds for errors $1/i$. The total unused capacity is $\sum k-am=o(D)$, summing over core ridges. Supply with $S$ the deleted exterior origins and the core ridges with unused slots, giving also the latter targets. This takes $\exp(o(D))$ possible records, since each set has size $o(D)$ and targets are bounded. Here and below $\binom{D}{j}\le(eD/j)^j$.
+
+Protect both supplied sets from peeling. Repeatedly remove an unprotected degree-one ridge with its facet, counting multiplicity and breaking ties deterministically. All unprotected core ridges have at least two core incidences as long as no core facet is removed. Every unprocessed retained origin still has its own facet, and a source among those origins has degree exactly one. Thus any allowed step decodes that origin's own proposal, leaving the induction valid. Processed origins have degree zero. The procedure recovers every retained proposal, then the remaining core degrees determine the unspecified targets. In particular a small number of unused slots cannot cause an unrecorded cascade. For a decoded core multiset at most $m!\prod_{\rm core}k!$ ordered slotted histories are possible, by ordering even labelled copies and injecting incidences at each ridge into its slots.
+
+\textbf{The logarithmic count.} Write $\mathcal H(p)=-\sum p_k\log p_k$ and $\mathcal H_b(x)=-x\log x-y\log y$. Fix $q,r$ in a cell of the common event of probability at least inverse polynomial, possible since each count is $O(D)$. Typical marks have joint probability
+\[
+ \exp\{-D[\mathcal H_b(x)+y\mathcal H(p)]+o(D)\}.
+\]
+Given marks, specifying the retained proposals and deletion set costs at most $b^{-q}$ in probability, by summing freely over all deleted choices. We do not condition on which proposals were deleted. The negative log probability given marks of each typical ordered core history is at least
+\[
+ m\log(hN)+a\sum_{j=0}^{m-1}\log(1-j/N)-o(D)
+ =m\log(hN)-aN-o(D).
+\]
+This follows from (2) and uniform choice. The sum divided by $N$ lies between the integrals of $\log(1-v)$ from zero to $m/N$ and to $(m-1)/N$ by monotonicity. Both tend to $-1$. Subtracting $\log m!$ by Stirling leaves
+\[
+ m\log b+md\log(ay)+m\log(N/m)+m-aN-o(D)
+ =m\log b+yD[d\log(ay)-d]-o(D).
+\]
+The other history factor has log $yD\,\mathbb E_p\log k!+o(D)$. Dividing cell mass by the resulting maximum typical mass per multiset, including the auxiliary records, gives
+\[
+ \begin{gathered}\log\#\{S\}\ge(m+q)\log n+D A_B-o(D),\\
+ A_B=\mathcal H_b(x)+y[\mathcal H(p)-\mathbb E_p\log k!+d\log(ay)-d].       \end{gathered}\tag{3}
+\]
+Here $(m+q)\log(b/n)=O_d(D/n)$. We kept the actual number of columns multiplying the large logarithm.
+
+\textbf{Exact cancellation of the column losses.} Select deterministically one independent $r$-subset of each multiset. Put $j=m+q-r$, $w=s-r$. Each selected subset has at most $\binom{M+j-1}{j}$ multiset preimages. At remaining codimension $i$ every vertex star has at least $i$ columns outside the current span. Each facet lies in $a$ stars, giving at least $ni/a$ extensions by one column. Multiplying and dividing by $w!$ gives at least $(n/a)^w$ distinct completing bases. Each basis contains at most $\binom sw$ selected subsets. Thus
+\[
+ \log T\ge(m+q-j+w)\log n+D A_B-o(D)=s\log n+D A_B-o(D).
+\]
+Indeed $\log\binom{M+j-1}j\le j\log n+j\log(2eD/j)$ for large $n$, with zero convention. The latter remainder, $\log\binom sw$ and $w\log a$ are $o(D)$ since $j,w=o(D)$ at fixed $B$. No assumption that $j\log n$ or $w\log n$ is negligible was made.
+
+Take the liminf after subtracting $s\log n$ and dividing by $s$, using $D/s\to1$. Only now send $B\to\infty$. Since $\mathcal H(P)-\mathbb E_P\log k!=\log Z-a\log\lambda$ and $Z=y\lambda/x$, (3) gives
+\[
+ \lim_B A_B=\mathcal H_b(x)+y[\log(y/x)-d]=-\log x-dy=-I_a .
+\]
+Together with \S\,2 this proves the enumeration formula.
+
+\section{A second constraint on collapsible supports}
+
+\textbf{Encoding.} A collapse assigns each removed facet to its pivot ridge. The $D-s$ unused ridges are called roots. Activate the roots initially. In reverse collapse order, each pivot can activate once the other ridges of its assigned facet are active, since none of them could have been removed before that pivot in the original order.
+
+Fix the roots and a total priority on incident pivot-facet pairs. Test the first untested pair with pivot inactive and all other ridges of that facet active. Activate on a hit, meaning that the facet is the pivot's assigned choice. A witness order guarantees completion, since at a stall the first inactive pivot in that order would have its assigned pair eligible and untested. Record each hit's ordinal among tests \textbf{at its own pivot}. Replaying with these ordinals determines every test and recovers the choices. Thus for independent uniform $U_i$ on $(0,1]$ at the nonroots, testing with hits at $\lceil bU_i\rceil$ gives
+\[
+ C\le\binom Ds b^s\max_{\rm roots}\Pr(\text{all activate}).
+\]
+The root factor has log $O_d(D\log n/n)=o(s)$. Independence is imposed on the unrestricted codes before testing.
+
+For context, let $H$ be the incidence graph with nonroots $X$ on the left and all potential facets on the right. The successful ordinal vectors $(j_i)$ give precisely the \textbf{everywhere nonnegative} B-parking functions $(j_i-1)\in BP_X(H)$ in Dong \cite[p.~4]{Dong}. The larger class $BP(H)$ allows $-1$. Indeed the first activated member $i$ of any nonempty $S\subseteq X$ has at least $j_i$ facets meeting $S$ only at $i$, witnessed by its tests. Conversely, for a function in $BP_X(H)$ the singleton conditions give $1\le j_i\le b$. At a stall the inactive set would violate the condition since every eligible pair has been tested and each inactive $i$ has had fewer than $j_i$ tests. With distinct nonnegative integer weights on the facets, Dong's Theorem~4.1 \cite{Dong} gives a bijection between uniquely restricted matchings saturating $X$ and $BP_X(H)$. Our inequality uses only the replay argument above.
+
+For any active prefix $A$ including roots let $W$ be the fraction of potential facets all of whose ridges lie in $A$. Tests at already activated pivots used distinct such facets. At test time exactly one ridge is inactive and no other ridge can later become inactive. Thus
+\[
+ \sum_{i\in A\setminus\mathrm{roots}} U_i\le MW/b=DW/a.        \tag{4}
+\]
+At completion, changing to independent densities $Ke^{-\lambda u}$ on $[0,1]$ gives a likelihood of uniform relative to tilted on success at most
+\[
+ K^{-s}\exp(\lambda D/a)=\exp(-sI_a+\lambda(D-s)/a).
+\]
+It remains to show an extra exponential loss under the tilt.
+
+\textbf{Describing an intermediate prefix.} Fix $0<t<1$. Roots alone have $W\le(D-s)/D$ by incidence counting. Each activation increases $W$ by at most $b/M=a/D$. For large $n$ on success take the first prefix reaching $W\ge t^a$. Its sum in (4) is at most $Dt^a/a+1$. We must allow the prefix to depend on all the random variables.
+
+On the uniform space $[n]^d$ let $f$ indicate membership in $A$ on ordered ridges, zero on repetitions. For fixed $\eta>0$ start with the partition into repeated tuples, orderings of roots and orderings of nonroots. This partition is symmetric and fixed once the roots are given. At each stage let $g$ be the cell averages of $f$. Whenever $f-g$ has absolute average correlation exceeding $\eta$ with a product of $d$ Boolean functions, the $i$th omitting coordinate $i$, refine by those functions and all their coordinate permutations. The product becomes measurable. By Cauchy--Schwarz the squared norm of the change in cell averages exceeds $\eta^2$. By orthogonality the energy $\mathbb E g^2$ increases by that much and is bounded by one. Thus only boundedly many refinements and cells are needed. The final $g$ is symmetric, lies in $[0,1]$, and belongs to a deterministic family of log size $O_{d,\eta}(n^{d-1}+\log n)=o(D)$, by recording the Boolean tables and integer counts of ones in each cell. On empty cells choose zero.
+
+For $a$ independent uniform labels $X_i$, denote by $X_{-i}$ the tuple omitting $i$. Replacing $f$ by $g$ one factor at a time in the simplex product costs at most $a\eta$ in expectation. Indeed freeze the omitted label of the factor being replaced. Each other factor misses a distinct coordinate among the remaining $d$, so integrate its Boolean level sets and use the stopping criterion. Collisions have probability $O_d(1/n)$. Hence
+\[
+ t^a-O_d(1/n)-a\eta
+ \le\mathbb E\prod_i g(X_{-i})
+ \le(\mathbb E g^d)^{a/d}\le(\mathbb E g^2)^{a/d}.
+\]
+For the middle bound integrate one label at a time by Hölder with exponent $d$ on the $d$ factors using that label, carrying their $d$-norms to the next integration. The last bound uses $d\ge2$. Each distinct ridge has $d!$ orderings, $g$ vanishes on repetitions and equals one on roots. Thus, with sums over nonroots,
+\[
+ G=D^{-1}\sum_i g_i^2,\qquad \mathbb E g^2=\frac{d!}{n^d}(DG+D-s),\qquad
+ G\ge\left(t^a-a\eta-\binom a2/n\right)_+^{d/a}-d/n .
+\]
+Here the collision probability among $a$ labels is at most $\binom a2/n$, and $d!D\le n^d$. In particular $G\ge t^d-o(1)$ as $n\to\infty$ then $\eta\downarrow0$. Every nonroot cell has $\sum(f-g)g=0$ since $g$ is its cell mean. Summing those cells and dividing by $d!$ gives $\sum_i f_i g_i=DG$ exactly over nonroots.
+
+\textbf{Pricing the prefix.} For $0<c\le1$ use $U_i f_i\ge c g_i f_i-(c g_i-U_i)_+$. By the exact nonroot identity and the crossing bound $\sum_i U_i f_i\le Dt^a/a+1$, some member of the deterministic family satisfies
+\[
+ \sum_i(cg_i-U_i)_+\ge D(cG-t^a/a)-1.
+\]
+For a fixed member and $\theta>0$ the tilted log moment per coordinate is bounded by
+\[
+ \log\mathbb E_\lambda e^{\theta(cg_i-U_i)_+}
+ \le K\int_0^{cg_i}(e^{\theta(cg_i-v)}-1)\,dv
+ \le\frac K\theta(e^{\theta c}-1-\theta c)g_i^2 .
+\]
+Here the density is at most $K$, and the series starts in degree two. Apply exponential Markov using independence, then take the union over just those family members meeting the displayed lower bound on $G$. The crossing overshoot costs $\theta/s=o(1)$ at fixed $\theta$. Thus the extra negative log probability per $s$ is at least
+\[
+ \left[\theta c-\frac K\theta(e^{\theta c}-1-\theta c)-\theta t/a\right]t^d-o(1)
+\]
+when the coefficient of $G$ is positive. Take $n$ large before decreasing $\eta$, uniformly in the roots. With $\theta=2a$, $c=\log(3)/(2a)$ and $t=2/9$, the bracket exceeds $\tfrac32\log3-13/9$ since $K<a$. This exceeds $1/5$ by the first four terms $1+1/12+1/80+1/448$ of the series for $2\operatorname{atanh}(1/2)$. Combining the likelihood and this bound gives
+\[
+ \limsup_n(s^{-1}\log C-\log n)\le-I_a-\gamma_d .
+\]
+Subtract \S\,5 to finish the proof. The two probability costs add by change of measure, with no independence assumption on the prefixes. $\square$
+
+\section{Comparison with the earlier lower bound}
+
+Let $\tau=e^{-\lambda}$. The equation in \S\,2 rewrites as $a(1-\tau)+(1+d\tau)\log\tau=0$, so $\tau$ is exactly the interior root in \cite[Theorem~1.4]{LP}. Their exponential cost is $\log a-1-\alpha_d$. We show strictly
+\[
+ I_a-\log a+1=\log y+1-y-\log(1-\tau)
+ <\frac{\tau}{1-\tau}<-\alpha_d .
+\]
+The first inequality follows from $\log y\le y-1$. In their integral for $-\alpha_d$ the integrand on $(0,\tau)$ is
+\[
+ \frac{(1-v)^{-a}-1}{av}\,
+ [-\log(1-(1-v)^a)]\, [1-v+dv\log v].
+\]
+The first factor is at least one, the second at least $-\log(av)>0$ since $\lambda>d>\log a$. The last factor decreases to $(1-\tau)(1-dx)>0$. The average of the product of two decreasing functions is at least the product of their averages, by integrating the product of their differences at two independent arguments. Therefore
+\[
+ -\alpha_d\ge\tau(1+\lambda-\log a)
+ \left[1-\tau(1/2+d\lambda/2+d/4)\right].
+\]
+For $d=2$, $\lambda>2.1$ by the derivative test using $e^{2.1}>8$. Then $\tau<1/8$, $\lambda\tau<2.1/8$ by monotonicity, and $\log3<1.1$. The product after $\tau$ exceeds $2(1-3.1/8)>8/7$. For $d\ge3$, $\lambda>d$ gives the correction inside the bracket at most $e^{-d}(1/2+d^2/2+d/4)\le5.75/20$ by differentiation. The first factor after $\tau$ exceeds $2.6$ since $1+d-\log(d+1)$ increases and $\log4<1.4$. Their product exceeds $20/19\ge1/(1-\tau)$. The elementary exponential inequalities used here follow by summing the positive Taylor series through degree ten at $2.1,1.1,3,1.4$. This proves the claimed strict comparison in every fixed dimension.
+
+
+\section*{Proof status and use of AI}
+AI systems developed the arguments, wrote the text and checked the reasoning. No human verification is claimed. The paper presents hand proofs. A separate Lean check covers the two finite inequalities in \S\,2 for any family of distinct facet sets admitting matchings onto the fixed rows avoiding one vertex ($d<n$, $m>0$, \textsf{HallCount.simplex}). The companion statement \textsf{HallCount.spanning} assumes sets of size $s$ spanning the star columns over a field, with nonzero entries exactly at incidences. The formalization is not included here. The homological reduction, limits, lower bound and collapse estimate are hand arguments.
+
+\begin{thebibliography}{9}
+\bibitem{BLS} C. Bordenave, M. Lelarge and J. Salez.
+Matchings on infinite graphs. \arx{1102.0712v2}.
+\bibitem{Dong} F. Dong. From $G$-parking functions to $B$-parking functions. \arx{1407.1983v6}.
+\bibitem{Kalai} G. Kalai. Enumeration of $\mathbb Q$-acyclic simplicial complexes.
+\emph{Israel J. Math.} \textbf{45} (1983), 337--351.
+\href{https://doi.org/10.1007/BF02804017}{doi:10.1007/BF02804017}.
+\bibitem{phase} N. Linial and Y. Peled. On the phase transition in random simplicial complexes. \arx{1410.1281v2}.
+\bibitem{LP} N. Linial and Y. Peled. Enumeration and randomized constructions of hypertrees.
+\emph{Random Structures Algorithms} \textbf{55} (2019), 677--695. Numbering follows \arx{1801.02423v1}.
+\bibitem{MP} A. Mészáros and Y. Peled. Product approximations for uniform spanning trees and determinantal processes. \arx{2610.11554v1}.
+\bibitem{Oh} S. Oh. Generalized permutohedra, $h$-vector of cotransversal matroids and pure $O$-sequences. \arx{1005.5586v3}.
+\end{thebibliography}
+\end{document}
