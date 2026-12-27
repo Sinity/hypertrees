@@ -1,0 +1,452 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{174862}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Sinity},pdftitle={Uniform cubical trees and the probability of collapse}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Uniform cubical trees and the probability of collapse}
+\fancyhead[R]{\small Sinity}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pois}{\mathrm{Pois}}
+\newcommand{\Pro}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Co}{\mathsf C}\newcommand{\At}{\mathsf A}\newcommand{\Ou}{\mathsf O}
+\newcommand{\rk}{\operatorname{rank}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Uniform cubical trees and\\[4pt] the probability of collapse\par}
+\medskip
+{\large Sinity}\qquad 27 December 2026\qquad Research preprint
+\end{center}
+\begin{abstract}
+A cubical tree is a set of $k$-faces of the $n$-dimensional cube which, together with all faces of smaller dimension, forms a complex without rational homology in dimensions $k-1$ and $k$. We count cubical trees up to a factor $\exp(o(D))$, where $D$ is the number of $(k-1)$-faces, and find the local limit of a uniform one, for every fixed $k\ge2$ as $n\to\infty$. This is a case of a general statement about bases of sparse regular matrices with entries $0,\pm1$. We then ask how likely a uniform cubical tree is to be collapsible. For $k\ge3$ the probability is at most $e^{-c_kD}$, as for simplicial hypertrees, and we prove a version for growing $k$. For $k=2$ the behaviour is different: the probability tends to zero, but only as $e^{-o(D)}$, and we bound it from both sides. The upper bound shows that the first homology of a uniform square tree has $2$-torsion of rank at least $c\,2^n/n^{15}$ with high probability.
+\end{abstract}
+
+\section{Results}
+
+\paragraph{Cubical trees.} Let $2\le k<n$. Call the $(k-1)$-faces of the cube $[0,1]^n$ \emph{rows} and the $k$-faces \emph{columns}, and put
+\[
+ a=2k,\qquad b=n-k+1,\qquad D=2^{n-k+1}\binom n{k-1},\qquad M=2^{n-k}\binom nk=\frac{bD}a .
+\]
+A column contains $a$ rows and a row lies in $b$ columns. Two rows lie in at most one common column. Let $\partial$ be the $D\times M$ matrix of the cellular boundary, for some orientation of the faces. Its nonzero entries are $\pm1$. Let $s$ be its rank. Since the cube is contractible, $D-s$ is the rank of the boundary map in dimension $k-1$, which is at most the number of $(k-2)$-faces, so
+\begin{equation}\label{eq:rho}
+ \varrho:=\frac{D-s}D\le\frac{2(k-1)}{b+1} .
+\end{equation}
+A \emph{cubical tree} is a set $S$ of $s$ columns which is linearly independent over $\mathbb Q$. Equivalently the complex formed by $S$ and all faces of dimension less than $k$ has no reduced rational homology in dimensions $k-1$ and $k$. Let $T$ be the number of cubical trees. Each set is counted once. The sum in which $S$ has the weight $|\tilde H_{k-1}|^2$ is given by a product formula of Duval, Klivans and Martin \cite{DKM}. A refinement with variables, which they conjectured, was proved by Aalipour, Duval, Kook, Lee and Martin \cite{ADKLM}.
+
+A set of columns \emph{collapses} if one can remove its members one by one so that each, when it is removed, contains a row which lies in no other remaining column. Let $C$ be the number of cubical trees that collapse. For $k=2$ a collapsible tree collapses to a point, since what remains after the removal of the squares is a spanning tree of the cube graph.
+
+As in \cite{LL}, for $a\ge3$ let $\lambda=\lambda_a>0$ be the solution of $\frac1\lambda-\frac1{e^\lambda-1}=\frac1a$, and
+\begin{equation}\label{eq:I}
+ x=\frac\lambda{e^\lambda-1},\qquad K=\frac\lambda{1-e^{-\lambda}}=\lambda+x,\qquad I_a=\log K-\frac\lambda a .
+\end{equation}
+Then $x=1-\lambda/a$ and $\lambda<a$, so $K=1+\lambda(1-\frac1a)<a$. The function $v\mapsto\log\frac v{1-e^{-v}}-\frac va$ has the derivative $\frac1v-\frac1{e^v-1}-\frac1a$ and so attains its maximum $I_a$ at $\lambda$. In particular
+\begin{equation}\label{eq:Ilow}
+ I_a\ge\log\frac a{1-e^{-a}}-1>\log a-1 .
+\end{equation}
+For $k=2,3,4$ we have $a=4,6,8$ and $I_a=0.40864,\ 0.79436,\ 1.07978$.
+
+\begin{theorem}\label{thm:cube}
+Fix $k\ge2$. As $n\to\infty$, $\log T=s(\log b-I_a)+o(D)$. Let $S$ be a uniform cubical tree. For every $r$ and $\varepsilon>0$ there is $\beta>0$ such that for large $n$, with probability at least $1-e^{-\beta D}$, the empirical law of the balls of radius $2r$ around the $D$ rows in the incidence graph of $S$ is within $\varepsilon$ in total variation of the law of the ball in the tree $\T_{a-1}$ of \cite[Theorem~1]{LL}.
+\end{theorem}
+
+For example, for $k=2$ the proportion of edges of the cube which lie in exactly one square of a uniform square tree tends to $x\,e^{-3x}=0.0749\ldots$, where $x=1-\lambda_4/4$. Theorem~\ref{thm:cube} is a case of Theorem~\ref{thm:general}, which also covers complete balanced multipartite complexes.
+
+\begin{theorem}[Collapse for $k\ge3$]\label{thm:three}
+There is an absolute constant $c>0$ such that, for $k=k(n)\ge3$ with $b/(a^8\log a)\to\infty$ and large $n$,
+\[
+ \log C\le s(\log b-I_a)-\frac{cD}{a^2} .
+\]
+If $k\ge3$ is fixed, or if $k\to\infty$ with $b/(a^{14}\log^6a)\to\infty$, then $\log T=s(\log b-I_a)+o(D/a^2)$, and a uniform cubical tree collapses with probability at most $e^{-cD/(2a^2)}$ for large $n$.
+\end{theorem}
+
+The condition on $b$ cannot be dropped entirely, since for $k=n-1$ every tree consists of all but one facet of the cube and collapses.
+
+\begin{theorem}[Collapse for $k=2$]\label{thm:two}
+Let $k=2$, so $D=n2^{n-1}$ and $s=D-2^n+1$. There are absolute constants $c,c'>0$ such that for large $n$
+\[
+ \exp\Bigl(-c'D\,\frac{(\log n)^{3/2}}{\sqrt n}\Bigr)\le\frac CT\le\exp\Bigl(-\frac{cD}{n^{16}}\Bigr) .
+\]
+The lower bound holds even for the proportion of trees that can be collapsed to one particular spanning tree of the cube graph.
+\end{theorem}
+
+\begin{theorem}[Torsion]\label{thm:torsion}
+Let $S$ be a uniform cubical tree for $k=2$ and $t=\bigl\lfloor2^{-23}(en)^{-20}2^{n-5}\binom n5\bigr\rfloor$. For large $n$, with probability at least $1-2^{-t}$, the finite group $H_1$ of the corresponding complex has more than $t$ even invariant factors. In particular its order exceeds $2^t$.
+\end{theorem}
+
+Here $t$ is of order $2^n/n^{15}$. So a uniform square tree is unlikely to be collapsible, but the exponential rate is $0$ on the scale $D$ of the entropy. The true order of $\log(T/C)$ is not determined.
+
+\paragraph{Outline.} Theorem~\ref{thm:general} is proved in Section~\ref{sec:general} by checking which properties are used in \cite{LL}. Section~\ref{sec:codes} encodes collapsible trees by \emph{activation codes}. A collapse read backwards activates rows, and each row waits for a prescribed number of columns whose other rows are active. Counting codes becomes a large deviation problem for independent marks. For $k\ge3$ the columns through a $(k-3)$-face are the triangles of a complete graph. Section~\ref{sec:links} shows that for typical marks the activation cannot pass a certain density in most of these graphs. Section~\ref{sec:grow} proves the count for growing $k$ by an information inequality for random parity checks. For $k=2$ there are no such triangles. In Sections~\ref{sec:profile} and~\ref{sec:transfer} we construct activations that sweep through the cube along random directions, at a cost which vanishes in the limit. Finally Section~\ref{sec:torsion} plants small configurations with torsion.
+
+\section{Bases of sparse regular matrices}\label{sec:general}
+
+Let $a\ge3$ be fixed. For $n$ in an infinite set let $\partial_n$ be a $D\times M$ matrix with entries $0,\pm1$. We suppose the following, where $D$, $M$, $b$ and $s$ depend on $n$.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item[(R1)] Every column has exactly $a$ nonzero entries and every row exactly $b$. As $n\to\infty$, $b\to\infty$ and $b=o(D)$.
+\item[(R2)] For any two rows at most one column is nonzero in both.
+\item[(R3)] The rank $s$ satisfies $s=D-o(D)$.
+\item[(R4)] The permutations of the columns which preserve linear dependence over $\mathbb Q$ act transitively on the columns.
+\end{enumerate}
+
+\begin{theorem}\label{thm:general}
+Under these assumptions the number $T$ of $s$-sets of linearly independent columns satisfies $\log T=s(\log b-I_a)+o(D)$, and the statement about local limits in Theorem~\ref{thm:cube} holds for a uniform such set $S$. The same is true for the $s$-sets of columns which can be matched to distinct incident rows.
+\end{theorem}
+
+\begin{proof}
+For the boundary matrix of a complete simplicial complex, where $a=d+1$, this is \cite[Theorem~1]{LL} together with the count in its proof. In that paper $I=\log x+(a-1)(1-x)$. As $\log K=\log x+\lambda$ and $\lambda=a(1-x)$, this is $I_a$. We go through the proof and list what it uses. ``Ridge'' and ``facet'' now mean row and column.
+
+\emph{Proposition 4 and Lemma 5} hold for every matroid and every incidence structure with columns of size $a$.
+
+\emph{Lemma 6} uses that a nonzero minor contains a nonzero product, that $\binom Ds=e^{o(D)}$, and that the degree in each variable is at most $b-1$ and the total degree at most $M-s$. This needs (R1) and (R3) only and gives $\log T\le s(\log b-I_a)+o(D)$.
+
+\emph{Proposition 7 and Lemma 8.} By (R1) and (R2) the $b$ columns through a row have disjoint sets of other rows, and if at most $L$ rows have been discovered, then at most $L$ of these columns contain another discovered row. These are the only facts about the complex used in the exploration. Two uniform rows coincide or share a column with probability at most $(1+ab)/D\to0$, and two uniform columns share a row with probability at most $ab/M=a^2/D$. The $a$ rows of a column pairwise share no other column. Finally $M(ay)^a=hN$, with $y=1-x$, $N=yD$ and $h=b\lambda^{a-1}$, follows from $M=bD/a$ and $ay=\lambda$.
+
+\emph{Proposition 9} uses the local limit and that the nonzero entries are $\pm1$. The signs are irrelevant because closed walks in a tree use every edge an even number of times.
+
+\emph{Proposition 10.} The only change is in the final extension to bases. A flat $\Phi$ of rank $i$ contains at most $Mi/s$ columns: for a fixed basis $S$ and a random element $g$ of the group in (R4), $|gS\cap\Phi|\le i$, and the expectation of the left side is $s|\Phi|/M$. So an independent set of $i$ columns can be extended in at least $M(s-i)/s$ ways by one column. Multiplying and dividing by the number of orders,
+\begin{equation}\label{eq:ext}
+ \text{every independent set of $s-w$ columns lies in at least $(M/s)^w\ge(b/a)^w$ bases.}
+\end{equation}
+In \cite{LL} the selected independent sets have $m+q-j$ elements, where $\log\binom{M+j-1}j\le j\log b+D(\omega(\delta)+o(1))$, the number of multisets is at least $\exp((m+q)\log b-D(I_a+\eta_B+\omega(\delta)+o(1)))$, and $m+q-j+w=s$ with $j,w\le(\omega(\delta)+o(1))D$. With \eqref{eq:ext} the powers of $b$ combine to $b^s$ as before, and the lower bound follows.
+
+The conclusion in \cite[Section~8]{LL} is unchanged. The last statement is \cite[Corollary~3(ii)]{LL}, with the same proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:cube}]
+For fixed $k$ (R1) and (R2) are clear and (R3) is \eqref{eq:rho}. The symmetries of the cube act transitively on the $k$-faces, and they change $\partial$ only by permutations and signs of rows and columns. The proportion in the example is the probability that the root of $\T_{a-1}$ has degree one.
+\end{proof}
+
+\begin{corollary}
+Let $k\ge2$ be fixed and let $V_0,\dots,V_k$ be disjoint sets of size $m$. The number of sets of transversals $\{v_0,\dots,v_k\}$, $v_i\in V_i$, that form a basis of the column space of the simplicial boundary over $\mathbb Q$ is $\exp\bigl(s(\log m-I_{k+1})+o(m^k)\bigr)$ as $m\to\infty$, where $s=m^{k+1}-(m-1)^{k+1}$.
+\end{corollary}
+\begin{proof}
+Here $a=k+1$, $b=m$ and $D=(k+1)m^k$. Two rows determine at most one transversal. The top homology of the complete multipartite complex, a join of $k+1$ discrete sets, has rank $(m-1)^{k+1}$, so $s$ is as stated and $s/D\to1$. The symmetric groups of the $V_i$ act transitively.
+\end{proof}
+The corresponding weighted count is due to Adin \cite{Adin}.
+
+We shall also need an upper bound with explicit errors for cubical trees when $k$ may grow. The proof of \cite[Lemma~6]{LL} gives, with $z=e^{-\lambda/b}$,
+\[
+ T\le\binom Ds z^{-(M-s)}\Bigl(\frac{1-z^b}{1-z}\Bigr)^s .
+\]
+Since $1-z\ge\frac\lambda b(1-\frac\lambda{2b})$, $\lambda<a$, $\frac{\lambda M}b=\frac{\lambda D}a\le\frac{\lambda s}a+\varrho D$, and with $H_2(v)=-v\log v-(1-v)\log(1-v)$,
+\begin{equation}\label{eq:upper}
+ \log T\le s(\log b-I_a)+D\bigl[H_2(\varrho)+\varrho+O(a/b)\bigr]\qquad(a\le b).
+\end{equation}
+
+\section{Activation codes}\label{sec:codes}
+
+Fix a set $Z_0$ of $D-s$ rows, the \emph{roots}, and give each other row $i$ an integer $c_i\in[1,b]$. The set of \emph{active} rows is initially $Z_0$. A pair $(i,e)$ of an inactive row and a column containing it is \emph{ready} if all other rows of $e$ are active. As long as there is a ready pair which has not been tested, test the first one in some fixed order of all pairs. When $c_i$ pairs with row $i$ have been tested, activate $i$ and select the column $e$ of the last of them. The code $(c_i)$ is \emph{successful} if finally all rows are active.
+
+\begin{lemma}\label{lem:codes}
+(i) The final set of active rows is the smallest set $A\supset Z_0$ which contains every row $i$ having at least $c_i$ columns whose other rows are all in $A$.
+
+(ii) The columns selected by a successful code form a cubical tree which collapses. For given roots different successful codes give different trees.
+
+(iii) Every cubical tree that collapses arises from a successful code for some set of roots.
+
+(iv) Each column is tested at most once, and $\sum_ic_i\le M$ for a successful code.
+\end{lemma}
+\begin{proof}
+(i) At the end all ready pairs have been tested, so the final set has the property. Conversely, by induction all rows that are activated belong to every set with the property.
+
+(iv) When $e$ is tested with $i$, all its other rows are active, so it cannot be tested with another row before or afterwards.
+
+(ii) A selected column contains, besides its own row, only rows that were active before. Restricted to the $s$ rows outside $Z_0$, in the order of activation, the selected columns form a triangular matrix with diagonal entries $\pm1$. So they are independent, and they can be removed in the reverse order. A triangular matrix has only one perfect matching of columns to rows. So the set of selected columns and $Z_0$ determine the row for which each column was selected. Running the procedure, and activating a row exactly when it is tested with its matched column, one recovers the code.
+
+(iii) Let $e_1,\dots,e_s$ be the order of a collapse and $r_j$ a row of $e_j$ that lies in no $e_l$, $l>j$. Let $Z_0$ consist of the other rows. The rows of $e_j$ other than $r_j$ are roots or $r_l$ with $l>j$. Run the procedure and activate $r_j$ exactly when it is tested with $e_j$. If it stopped early, let $j$ be the largest index with $r_j$ inactive. Then $(r_j,e_j)$ is ready and was tested, a contradiction. Now let $c_{r_j}$ be the number of tests of $r_j$.
+\end{proof}
+
+Let $f(u)=Ke^{-\lambda u}$ on $[0,1]$. By \eqref{eq:I} this is a probability density, and its mean is $\frac1\lambda-\frac1{e^\lambda-1}=\frac1a$. It satisfies $x\le f\le K\le a$.
+
+\begin{lemma}\label{lem:tilt}
+Let $U_i$, $i\notin Z_0$, be independent with density $f$. Let $\mathcal S(Z_0)$ be the event that the code $c_i=\lceil bU_i\rceil$ is successful. Then
+\[
+ C\le\binom Ds\,b^s\,e^{-sI_a+\varrho D}\max_{Z_0}\Pro(\mathcal S(Z_0)) .
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:codes} the number of trees that collapse is at most the sum over $Z_0$ of the number of successful codes. This number is $b^s$ times the probability of $\mathcal S(Z_0)$ for independent uniform $U_i$. On $\mathcal S(Z_0)$ we have $\sum U_i\le\frac1b\sum c_i\le\frac Mb=\frac Da$. So the density of the uniform law with respect to that with density $f$ is $K^{-s}e^{\lambda\sum U_i}\le\exp(-sI_a+\frac\lambda a(D-s))$ there.
+\end{proof}
+
+\section{The obstruction for \texorpdfstring{$k\ge3$}{k at least 3}}\label{sec:links}
+
+\begin{proof}[Proof of the first part of Theorem \ref{thm:three}]
+Assume that $b/(a^8\log a)\to\infty$. By \eqref{eq:rho}, $\varrho\le a/b$ and $H_2(\varrho)+\varrho=o(a^{-2})$. By Lemma~\ref{lem:tilt} it suffices to show that $\Pro(\mathcal S(Z_0))\le\exp(-c_0D/a^2)$ for an absolute constant $c_0>0$ and all $Z_0$.
+
+\emph{Links.} Let $g$ be a $(k-3)$-face of the cube. It has $m=b+2$ fixed directions. The rows containing $g$ correspond to the pairs of these directions, the columns containing $g$ to the triples, and incidence is inclusion. We speak of the edges and triangles of the \emph{link} of $g$, and put $\mathsf N=\binom m2$. Each row lies in $h=4\binom{k-1}2$ links. So the average over $g$ of the proportion of roots in the link is $\varrho$. Put
+\[
+ \tau=\frac1{100a}.
+\]
+Call a link \emph{good} if at most $\frac{\tau^4}{100}\mathsf N$ of its edges are roots. Since $\varrho/\tau^4=O(a^5/b)\to0$, at least half of the links are good for large $n$. The number of links is $hD/\mathsf N$.
+
+\emph{What success requires.} Suppose the code is successful and let $g$ be good. Call a triangle \emph{internal} if its three edges are active. Initially the proportion of internal triangles is at most that of roots. At the end it is $1$. Consider the first time at which it is at least $\tau^3$, and let $F$ be the adjacency matrix of the graph of active edges in the link at this time. The last activation created at most $b$ internal triangles, so their number is at most $\tau^3\binom m3+b$. If $i$ is an active edge of the link other than a root, then the $c_i$ columns tested with $i$ contain $g$, since $i$ does, and they are now internal triangles. By Lemma~\ref{lem:codes}(iv) they are different for different $i$. So $\sum_iF_ic_i\le\tau^3\binom m3+b$, where the sum is over the edges that are not roots. Write $[\,\cdot\,]$ for the sum over these edges divided by $\mathsf N$. As $\binom m3=\frac b3\mathsf N$, we get
+\begin{equation}\label{eq:F}
+ [FU]\le\frac{\tau^3}3+\frac1{\mathsf N},\qquad \operatorname{tr}F^3\ge m(m-1)(m-2)\tau^3 .
+\end{equation}
+
+\emph{Reduction to few matrices.} Let $G$ be the part of the spectral decomposition of $F$ with eigenvalues of absolute value at least $m\tau^3/4$. Since $\|F\|_{\mathrm{HS}}\le m$, its rank is at most $R=\lceil16\tau^{-6}\rceil$, and the cubes of the other eigenvalues have absolute sum at most $m^3\tau^3/4$. So $\|G\|_{\mathrm{HS}}^3\ge\operatorname{tr}G^3\ge\frac12m^3\tau^3$ for large $m$. Put $q=\|G\|_{\mathrm{HS}}/m$. Then $\frac\tau2\le q\le1$, and $\langle F,G\rangle=\|G\|_{\mathrm{HS}}^2$.
+
+There is a set $\mathcal A$ of symmetric matrices, which does not depend on $F$, with $\log|\mathcal A|=O(mR\log(R/\tau))$, such that every such $G$ has distance at most $m\tau^2/1000$ from some $A\in\mathcal A$. For this write $G/m=\sum_{j\le R}\theta_jv_jv_j^{\mathsf T}$ with $|\theta_j|\le1$ and unit vectors $v_j$, and approximate the $\theta_j$ and $v_j$ up to $\frac{\tau^2}{4000R}$ by elements of a finite subset of $[-1,1]$ and of the unit ball, respectively. We have
+\[
+ [FG]\ge\frac{\|G\|_{\mathrm{HS}}^2}{2\mathsf N}-\frac{\tau^2}{10}\,\frac{\|G\|_{\mathrm{HS}}}{\sqrt{2\mathsf N}},\qquad
+ \bigl|[FA]-[FG]\bigr|\le\frac{m\tau^2}{1000\sqrt{2\mathsf N}},\qquad
+ \sqrt{[A^2]}\le\frac{\|G\|_{\mathrm{HS}}+m\tau^2/1000}{\sqrt{2\mathsf N}},
+\]
+where the second term in the first bound accounts for the roots, by the Cauchy--Schwarz inequality, and $A^2$ denotes the matrix of squares of entries. As $\tau\le2q$, $\tau\le\frac1{400}$ and $2\mathsf N=m(m-1)$, it follows for large $m$ that
+\[
+ [FA]\ge0.9\,q^2,\qquad[A^2]\le1.1\,q^2 .
+\]
+By \eqref{eq:F}, and since $\frac{\tau^3}3\le\frac{4q^2}{300a}$ and $\frac1{\mathsf N}=o(\tau^2/a)$,
+\[
+ \Bigl[\Bigl(\frac Aa-U\Bigr)_+\Bigr]\ge\Bigl[F\Bigl(\frac Aa-U\Bigr)\Bigr]\ge\frac{0.8\,q^2}a .
+\]
+
+\emph{One link.} Fix $A\in\mathcal A$ and put $w=[A^2]$. Because $f\le a$, $\E(\frac{A_i}a-U_i)_+\le\frac{A_i^2}{2a}$, so the expectation of the left side is at most $\frac w{2a}\le\frac{0.55q^2}a$. We have $q^2\ge v:=\max(\frac{\tau^2}4,\frac w{1.1})$. So the left side exceeds its expectation by at least $\frac v{5a}$. It is the average of $\mathsf N$ independent terms (some of them possibly zero) which vary in intervals of length $|A_i|/a$. By Hoeffding's inequality this has probability at most
+\[
+ \exp\Bigl(-\frac{2\mathsf N^2(v/5a)^2}{\mathsf Nw/a^2}\Bigr)=\exp\Bigl(-\frac{2\mathsf Nv^2}{25w}\Bigr)\le\exp\Bigl(-\frac{\mathsf N\tau^2}{100}\Bigr)
+\]
+if $w>0$, as $v^2\ge\frac{\tau^2}4\cdot\frac w{1.1}$. For $w=0$ it is impossible. Now $\log|\mathcal A|=O(ma^6\log a)$, and $\mathsf N\tau^2$ is of order $m^2/a^2$, which is larger by a factor tending to infinity. Let $\mathcal E_g$ be the event that some $A\in\mathcal A$ satisfies the inequality in question. For large $n$, $\Pro(\mathcal E_g)\le\exp(-\mathsf N\tau^2/200)$ for every good $g$.
+
+\emph{All links.} The event $\mathcal S(Z_0)$ is contained in $\bigcap\mathcal E_g$, the intersection over all good $g$. The event $\mathcal E_g$ depends only on the marks of the rows in the link of $g$, and each row is in $h$ links. Hölder's inequality, applied to one mark after the other, gives $\Pro(\bigcap\mathcal E_g)\le\prod\Pro(\mathcal E_g)^{1/h}$. There are at least $\frac{hD}{2\mathsf N}$ good links. So $\Pro(\mathcal S(Z_0))\le\exp(-D\tau^2/400)$, as desired.
+\end{proof}
+
+\begin{proof}[Proof of the second part for fixed $k$]
+The count is Theorem~\ref{thm:cube}, and the bound for $C/T$ follows from the first part.
+\end{proof}
+
+\section{The count for growing \texorpdfstring{$k$}{k}}\label{sec:grow}
+
+Let $k\to\infty$ and $b/(a^{14}\log^6a)\to\infty$. By \eqref{eq:upper}, $\log T\le s(\log b-I_a)+o(D/a^2)$. We prove the corresponding lower bound.
+
+\subsection{Revealing part of a random vector}
+
+Let $X$ be a random vector in $\{0,1\}^D$, indexed by the rows, with any distribution. Let $0<\eta<\frac14$. Independently of $X$ choose $p$ uniformly in $[\frac\eta{2k},\frac\eta k]$ and $q$ uniformly in $[\frac\eta2,\eta]$. Then mark each of the $n$ directions with probability $p$ and each row with probability $q$, all independently. Let $P$ be the set of rows which are marked or have a marked direction among their free directions. Let $R$ denote all these choices, and $\mathcal Z=(R,X_P)$. We have $\E|P|\le(\eta+(k-1)\frac\eta k)D\le2\eta D$.
+
+\begin{lemma}\label{lem:pin}
+For a uniform pair $(i,e)$ of a row and a column containing it, chosen independently of everything else, the expected conditional mutual information of $X_i$ and $X_{e\setminus i}$ given $\mathcal Z$ is at most $\frac{6k}{b\eta^2}$.
+\end{lemma}
+\begin{proof}
+Fix a row $i$. The columns $e\ni i$ correspond to the $b$ fixed directions $j$ of $i$. The other rows of $e$ are the row $i^j$ opposite to $i$, and rows that have $j$ as a free direction. Let $B_j$ be the set of all rows with free direction $j$. By the chain rule
+\begin{equation}\label{eq:chain}
+ I(X_i;X_{e\setminus i}\mid\mathcal Z)\le I(X_i;X_{B_j}\mid\mathcal Z)+I(X_i;X_{i^j}\mid\mathcal Z,X_{B_j}) .
+\end{equation}
+For given $p$ and $q$ let $\Psi(p,q)$ be the average of the entropy $\mathcal H(X_i\mid X_P)$ over the marks. The derivative with respect to $p$ of an average over independent marks is the sum over the directions $j$ of the mean change when $j$ becomes marked. So $-\partial_p\Psi$ is the sum over $j$ of the averages of $I(X_i;X_{B_j}\mid X_{P'})$, where $P'$ is the set determined by the marks other than that of $j$. When $j$ is marked, the first term in \eqref{eq:chain} is $0$. So its sum over the $b$ directions $j$ is at most $-\partial_p\Psi$. The second term, averaged over the marks, is the average of $I(X_i;X_{i^j}\mid X_P)$ conditional on $j$ being marked. As mutual information is not negative, this is at most $\frac1p$ times the unconditional average. The rows $i^j$ are distinct, so in the same way the sum over $j$ of these averages is at most $-\partial_q\Psi$. Hence the sum over $j$ of the left side of \eqref{eq:chain}, for given $p,q$, is at most $-\partial_p\Psi-\frac1p\partial_q\Psi$. Now average over $p$ and $q$. Since $0\le\Psi\le\log2$, we obtain at most $\frac{2k}\eta\log2+\frac{2k}\eta\cdot\frac2\eta\log2\le\frac{6k}{\eta^2}\log 2$. Divide by $b$ and average over $i$.
+\end{proof}
+
+Put $\xi_i=\bigl|\E[(-1)^{X_i}\mid\mathcal Z]\bigr|$, and for a column $e$
+\[
+ w_e=\frac2{1+\prod_{i\in e}\xi_i}\in[1,2] .
+\]
+Call $e$ \emph{even} if $\sum_{i\in e}X_i$ is even. Write $\operatorname{avg}$ for averages over rows or columns.
+
+\begin{lemma}\label{lem:even}
+$\E\operatorname{avg}_ew_e\mathbf 1_{e\text{ even}}\le1+O\bigl(\frac a{\eta\sqrt b}\bigr)$.
+\end{lemma}
+\begin{proof}
+For a uniform $e$, the relative entropy of the conditional law of $X_e$ given $\mathcal Z$ with respect to the product of its marginals has expectation at most $a\cdot\frac{6k}{b\eta^2}$, by the chain rule and Lemma~\ref{lem:pin}. Under the product of the marginals $e$ is even with probability at most $\frac12(1+\prod\xi_i)=\frac1{w_e}$. So by the inequalities of Pinsker and Cauchy--Schwarz the expectation in question exceeds $1$ by at most $2(\frac{3ak}{b\eta^2})^{1/2}$.
+\end{proof}
+
+\subsection{The rank of random columns}
+
+Let $Y=(Y_1,\dots,Y_D)$ consist of independent uniform columns. Given $Y$ let $X$ be uniform in the space of all $X\in\{0,1\}^D$ for which all $Y_l$ are even. With $\rk_2$ denoting the rank of $(Y_1,\dots,Y_D)$ over $\mathbb F_2$, $\mathcal H(X\mid Y)=(D-\rk_2)\log2$ on average. Let $R$ be as above, independent of $(X,Y)$.
+
+\begin{lemma}\label{lem:deficit}
+$\E(D-\rk_2)=O(\epsilon_nD)$ with $\epsilon_n=(a^2/b)^{1/6}+e^{-c_1a}$ and an absolute constant $c_1>0$.
+\end{lemma}
+\begin{proof}
+Since $\mathcal Z$ is a function of $X$ and $R$, and the $Y_l$ are independent,
+\[
+ \mathcal H(X\mid Y)=\mathcal H(X)-I(Y;X,\mathcal Z)\le\mathcal H(X)-\sum_lI(Y_l;X,\mathcal Z),\qquad
+ \mathcal H(X)\le\mathcal H(X\mid\mathcal Z)+2\eta D\log2 .
+\]
+Here $I(Y_l;X,\mathcal Z)$ is the expected relative entropy of the conditional law $\nu_l$ of $Y_l$ given $(X,\mathcal Z)$ with respect to the uniform law. As $\nu_l$ lives on even columns, this relative entropy is at least $\E_{\nu_l}\log w-\log\operatorname{avg}_ew_e\mathbf 1_{e\text{ even}}$, by the variational formula. By Jensen's inequality and Lemma~\ref{lem:even} the second logarithm has expectation $O(\frac a{\eta\sqrt b})$. So
+\[
+ \mathcal H(X\mid Y)\le\mathcal H(X\mid\mathcal Z)-\sum_l\E\log w_{Y_l}+O\Bigl(\eta+\frac a{\eta\sqrt b}\Bigr)D .
+\]
+The weights $w_e$ are functions of $\mathcal Z$. By Pinsker's inequality $\E\log w_{Y_l}$ differs from $\E\operatorname{avg}_e\log w_e$ by at most $\sqrt{I(Y_l;\mathcal Z)}$. Since $\sum_lI(Y_l;\mathcal Z)\le I(Y;\mathcal Z)\le\E|P|\log2\le2\eta D\log2$, the sum of the differences is $O(\sqrt\eta D)$. Therefore
+\[
+ \frac{\mathcal H(X\mid Y)}D\le\E\Bigl[\operatorname{avg}_iH_2\Bigl(\frac{1-\xi_i}2\Bigr)-\log2+\operatorname{avg}_e\log\Bigl(1+\prod_{i\in e}\xi_i\Bigr)\Bigr]+O\Bigl(\sqrt\eta+\frac a{\eta\sqrt b}\Bigr) .
+\]
+The function $v\mapsto\log(1+e^v)$ is convex, so $\log(1+\prod_{i\in e}\xi_i)\le\frac1a\sum_{i\in e}\log(1+\xi_i^a)$. As all rows lie in equally many columns, the expression in brackets is at most the maximum over $\xi\in[0,1]$ of
+\[
+ \chi(\xi)=H_2\Bigl(\frac{1-\xi}2\Bigr)-\log2+\log(1+\xi^a) .
+\]
+We have $H_2(\frac{1-\xi}2)-\log2\le-\frac{\xi^2}2$. If $\xi\le1-\frac2a$, then $\xi^{a-2}\le(1-\frac2a)^{a-2}<\frac12$ for large $a$, and $\chi(\xi)\le\xi^a-\frac{\xi^2}2\le0$. Let $\xi=1-u$ with $0\le u\le\frac2a$. Then $\log\frac2{1+\xi^a}\ge\frac{1-\xi^a}2\ge\frac{1-e^{-au}}2\ge c_2au$ with $c_2=\frac{1-e^{-2}}4$, and $H_2(\frac u2)\le\frac u2\log\frac{2e}u$. So $\chi(\xi)\le\frac u2\log\frac{2e}u-c_2au$, whose maximum over $u>0$ is $e^{-2c_2a}$. Finally take $\eta=(a^2/b)^{1/3}$.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem \ref{thm:three}]
+The rank of $Y_1,\dots,Y_D$ over $\mathbb Q$ is at least $\rk_2$, because a minor which is odd is not zero. Given their number, the distinct columns among the $Y_l$ form a uniform set. Extend it to a uniform set of $D$ columns and take from this a uniform subset $S'$ of $s$ columns. The last step loses at most $D-s$ in rank, so $\E(s-\rk S')\le\E(D-\rk_2)=O(\epsilon_nD)$. Hence for a suitable $l=O(\epsilon_nD)+O(1)$ at least half of all $s$-sets of columns contain an independent set of $s-l$ columns. Choose one in each. An independent set is chosen for at most $\binom{M-s+l}l$ of these $s$-sets, lies in at least $(M/s)^l$ bases by \eqref{eq:ext}, and a basis contains $\binom sl$ sets of this size. Therefore
+\[
+ T\ge\frac{\binom Ms(M/s)^l}{2\binom{M-s+l}l\binom sl},\qquad
+ \log T\ge\log\binom Ms-\log2-2l\Bigl(1+\log\frac sl\Bigr) .
+\]
+Since $\epsilon_n\log\frac1{\epsilon_n}=o(a^{-2})$ by the assumption on $b$, the error is $o(D/a^2)$. By Stirling's formula, $M/s\ge b/a$ and \eqref{eq:Ilow},
+\[
+ \log\binom Ms\ge s\Bigl(\log\frac Ms+1\Bigr)-O\Bigl(\frac{s^2}M+\log s\Bigr)\ge s(\log b-I_a)-O\Bigl(\frac{aD}b+\log D\Bigr) .
+\]
+This proves the lower bound for $\log T$. With the first part of the theorem the bound for $C/T$ follows.
+\end{proof}
+
+\section{A deterministic profile for squares}\label{sec:profile}
+
+In the rest of the paper $k=2$ and $a=4$, except where stated. Rows are edges and columns are squares of the cube. Let $\Lambda(u)=\int_0^uf$ be the distribution function of $f$ and $Q$ its inverse, so with $\vartheta=1-e^{-\lambda}$
+\[
+ \Lambda(u)=\frac{1-e^{-\lambda u}}{\vartheta},\qquad Q(p)=-\frac{\log(1-\vartheta p)}\lambda .
+\]
+If every edge were active with probability $p$, independently, about $bp^3$ squares would be ready at an edge, and with codes $\lceil bU_i\rceil$ activation would lead to the density $\Lambda(p^3)$. This map has the fixed point $1$, but $0$ is a stable fixed point too, and a uniform start with small density does not lead to $1$. A moving front does, because of the following. Put $V_0(p)=\int_0^pQ(v)\,dv-\frac{p^4}4$.
+
+\begin{lemma}\label{lem:V}
+$V_0(0)=V_0(1)=0$ and $V_0>0$ on $(0,1)$. For $0<\delta<\frac14$ and $\delta\le p\le1$ let
+\[
+ H(z)=\delta+(1-\delta)\Lambda(z),\qquad q=H^{-1}:[\delta,1]\to[0,1],\qquad V(p)=\int_\delta^pq(v)\,dv-\frac{p^4}4 .
+\]
+Then $V(p)>V(1)$ for $\delta\le p<1$. Moreover $q$ is convex and $q(p)/p$ is strictly increasing on $[\delta,1]$.
+\end{lemma}
+\begin{proof}
+$\int_0^1Q$ is the mean $\frac14$ of $f$, so $V_0(1)=0$. The function $Q(p)/p^3=\frac1\lambda\sum_{j\ge1}\frac{\vartheta^j}jp^{j-3}$ is strictly convex on $(0,1]$, tends to infinity at $0$ and equals $1$ at $1$. If it were at least $1$ everywhere, $V_0$ would increase strictly. So it is first larger and then smaller than $1$, and $V_0$ first increases and then decreases to $0$. We have $q(p)=Q(\frac{p-\delta}{1-\delta})<Q(p)$ for $p<1$, so $V(1)-V(p)=\int_p^1(q(v)-v^3)dv<V_0(1)-V_0(p)\le0$. Convexity of $q$ follows from that of $Q$. As $q(\delta)=0$, $pq'(p)-q(p)=\delta q'(p)+\int_\delta^p(q'(p)-q'(v))dv>0$.
+\end{proof}
+
+\paragraph{The iteration.} Let $L\ge1$. We consider edges of types $(i,t)$ with $i\in\{1,\dots,L\}$ and $t\in\mathbb Z$. This stands for an edge in a direction of weight $i$ whose upper end has height $t$, and whose lower end has height $t-i$. A square with directions of weights $i,j$ and top height $t$ has edges of types $(i,t)$, $(j,t)$, $(i,t-j)$, $(j,t-i)$. For a function $p=(p_i(t))$ with values in $[0,1]$ let
+\[
+ A_i(t)=\frac1{2L}\sum_{j=1}^L\bigl[p_j(t)\,p_i(t-j)\,p_j(t-i)+p_i(t+j)\,p_j(t+j)\,p_j(t+j-i)\bigr] .
+\]
+This is the expected product of the values at the other three edges, for a random square through an edge of type $(i,t)$, whose second direction has a uniform weight and goes down or up with probability $\frac12$ each. Let $p^{(0)}_i(t)=1$ for $t\le0$ and $=\delta$ for $t>0$. Given $p^{(l)}$ with corresponding $A^{(l)}$ let $p_i^{(l+1)}(t)=H(A_i^{(l)}(t))$ for $t>0$ and $p_i^{(l+1)}(t)=1$ for $t\le0$.
+
+\begin{lemma}\label{lem:profile}
+For every $\delta\in(0,\frac14)$ there is $L$ such that $\lim_lp_i^{(l)}(t)\ge1-\frac\delta2$ for all $i$ and $t$.
+\end{lemma}
+\begin{proof}
+By induction $p^{(l)}_i(t)$ is weakly increasing in $l$ and weakly decreasing in $t$. Let $p$ be the limit and $A$ the corresponding averages. Then $q(p_i(t))=A_i(t)$ for $t>0$. Let $r_i=\lim_{t\to\infty}p_i(t)$. Taking limits, $q(r_i)=r_i\cdot\frac1L\sum_jr_j^2$. Since $q(p)/p$ is strictly increasing, all $r_i$ have the same value $r\ge\delta$. We compare $p$ with its shift $p_i(t-1)=p_i(t)+h_i(t)$. Here $h_i(t)\ge0$, $h_i(t)=0$ for $t\le0$, and $\sum_th_i(t)=1-r$. Put
+\[
+ P_{ij}(t)=p_i(t)p_j(t)p_i(t-j)p_j(t-i),\qquad
+ \mathcal E(t)=\frac1L\sum_i\int_\delta^{p_i(t)}q-\frac1{4L^2}\sum_{i,j}P_{ij}(t) .
+\]
+Then $\mathcal E(t)\to V(1)$ as $t\to-\infty$ and $\mathcal E(t)\to V(r)$ as $t\to\infty$. So
+\begin{equation}\label{eq:tele}
+ V(1)-V(r)=\sum_t\bigl[\mathcal E(t-1)-\mathcal E(t)\bigr],
+\end{equation}
+where the sum converges absolutely. We expand it in the increments $h$.
+
+The part of $\sum_t\frac1{4L^2}\sum_{ij}P_{ij}(t)$ which is linear in $h$ is $\sum_{i,t}\frac1LA_i(t)h_i(t)$, since every edge type occurs as the first or third factor of $P_{ij}$, with the second direction going down or up, and by symmetry as the second or fourth. The linear part of the first term of $\mathcal E$ is $\sum_{i,t}\frac1Lq(p_i(t))h_i(t)$. They cancel, as $q(p_i(t))=A_i(t)$ where $h_i(t)\ne0$. By Lemma~\ref{lem:V}, $q(p+v)\ge q(p)(1+\frac vp)$ for $v\ge0$. So the first term contributes, beyond its linear part, at least
+\[
+ \sum_{i,t}\frac1L\,\frac{q(p_i(t))\,h_i(t)^2}{2p_i(t)}=\frac1{4L^2}\sum_{t,i,j}\frac{P_{ij}(t)}2\sum_{\text{4 factors}}\Bigl(\frac hp\Bigr)^2,
+\]
+using $q(p_i(t))=A_i(t)$ again and the same counting of incidences. Consider one product $P_{ij}(t)$ with four factors, and let $\bar x\ge\bar y\ge\bar z\ge\bar w$ be the increments of its factors in decreasing order. Its expansion has eleven terms of degree at least two. The term containing just $\bar x\bar y$ is at most $\frac P2\sum(h/p)^2$. Each of the other ten is at most $\bar x\bar z$. Therefore
+\[
+ V(1)-V(r)\ge-\frac{10}{4L^2}\sum_{t,i,j}\bar x\bar z .
+\]
+The first and third factor of $P_{ij}(t)$, and the second and fourth, belong to opposite edges of the square. Among the factors with increments $\bar x,\bar y,\bar z$ two are opposite, so $\bar z^2\le h_i(t)h_i(t-j)+h_j(t)h_j(t-i)$. Since $\sum_{t,j}h_i(t)h_i(t-j)\le(\sum_th_i(t))^2\le1$, we get $\sum_{t,i,j}\bar z^2\le2L$. Moreover $\sum_{t,i,j}\bar x^2\le4L\sum_{i,t}h_i(t)^2\le4L^2$. By the Cauchy--Schwarz inequality $V(r)-V(1)\le\frac{10}{4L^2}\sqrt{8L^3}<\frac8{\sqrt L}$. By Lemma~\ref{lem:V} and continuity, this forces $r\ge1-\frac\delta2$ if $L$ is large. Since $p_i(t)\ge r$, the claim follows.
+\end{proof}
+
+\paragraph{A periodic version.} Given $\delta$, take $L$ from the lemma and $R\ge L/\delta$. Let the heights be residues modulo $R$. The types $(i,t)$ with $t\in\{-L+1,\dots,0\}$ modulo $R$ are \emph{pinned}: their values are always $1$. Otherwise start with $\delta$ and iterate as before. The average $A_i(t)$ involves heights between $t-L$ and $t+L$ only. So, by induction, for $1\le t\le R-L$ the values are at least those of the iteration on $\mathbb Z$. There are finitely many types, and so there is $J$ such that $p_i^{(J)}(t)\ge1-\delta$ for all $i$ and $t$. The parameters $L,R,J$ depend on $\delta$ in an uncontrolled way. This will not matter.
+
+\section{Many collapsible square trees}\label{sec:transfer}
+
+\subsection{One cube}
+
+Let $m$ be large, $E=m2^{m-1}$ the number of edges of the $m$-cube, $d=m-1$, and
+\[
+ \delta=4\sqrt{\frac{\log m}d} .
+\]
+Take $L,R,J$ for this $\delta$. Constants $c_1,c_2,\dots$ are absolute.
+
+\begin{proposition}\label{prop:onecube}
+There is a set $\mathcal Z$ of at most $c_1\delta E$ edges of the $m$-cube and a family of at least
+\[
+ \tfrac12\,d^{E-|\mathcal Z|}\exp\bigl(-E\,[I_4+\lambda\delta+H_2(c_1\delta)]\bigr)
+\]
+codes $(c_i)\in[1,d]^{E\setminus\mathcal Z}$ for which, with $\mathcal Z$ as the set of roots, all edges become active.
+\end{proposition}
+\begin{proof}
+Give every direction an independent uniform weight in $\{1,\dots,L\}$, and choose an independent uniform offset modulo $R$. The \emph{height} of a vertex is the offset plus the sum of the weights of its coordinates equal to $1$, modulo $R$. So every edge has a type $(i,t)$. Give the edges independent marks $U$ of density $f$. An edge of type $(i,t)$ is \emph{ideally active} in round $l$ if $\Lambda(U)\le p_i^{(l)}(t)$. This property is preserved when $l$ increases.
+
+Consider a uniform random edge, and condition on its direction, the weight of this direction and the height $t$. Because of the offset, the weights of the other directions and the other coordinates are still independent and uniform. Each of the other $d$ directions gives a square through the edge, and the types of its three other edges are determined by the weight of this direction and the coordinate of the edge in it. Different squares through the edge have no other edge in common. So the events that all three other edges of the square are ideally active in round $l$, considered as processes in $l$, are independent and identically distributed for the $d$ squares. The probability of the event for round $l$ is $A_i^{(l)}(t)$. Note that this holds for the joint law of weights, offset, edge and marks.
+
+Call an edge \emph{bad} if for some $l<J$ the proportion of such squares in round $l$ is less than $A_i^{(l)}(t)-\delta$. For a multiple $\ell\in[0,1]$ of $\delta/2$ consider the first round $l_\ell$ with $A_i^{(l_\ell)}(t)\ge\ell$, if there is one. If the proportion in round $l$ is too small, let $\ell$ be the largest multiple not exceeding $A_i^{(l)}(t)$. Then $l_\ell\le l$, and the proportion in round $l_\ell$ is less than $\ell-\frac\delta2\le A_i^{(l_\ell)}(t)-\frac\delta2$. By Hoeffding's inequality an edge is bad with probability at most
+\[
+ \Bigl(1+\frac2\delta\Bigr)e^{-d\delta^2/2}=\Bigl(1+\frac2\delta\Bigr)m^{-8}=o(\delta),
+\]
+no matter how large $J$ is.
+
+Put $\gamma=(1+\frac1x)\delta$, where $x=\min f$. Let $\mathcal Z$ consist of the edges that are pinned, bad, not ideally active in round $J$, or have $U\le\gamma$. The expected proportion of these is at most $\frac LR+o(\delta)+\delta+K\gamma=O(\delta)$. Give each edge outside $\mathcal Z$ the code $\lceil d(U-\gamma)\rceil\in[1,d]$.
+
+\emph{All edges become active.} We show by induction on $l\le J$ that all edges that are ideally active in round $l$ are in the final active set. For $l=J$ this suffices. Let the edge be outside $\mathcal Z$. For $l=0$ we would have $\Lambda(U)\le\delta$, so $U\le\delta/x\le\gamma$, a contradiction. If the edge is ideally active in round $l+1\le J$, then $\Lambda(U)\le H(A_i^{(l)}(t))\le\Lambda(A_i^{(l)}(t))+\delta$, so $U\le A_i^{(l)}(t)+\frac\delta x$ and $d(U-\gamma)\le d(A_i^{(l)}(t)-\delta)$. Since the edge is not bad, at least this many squares through it have three other edges which are ideally active in round $l$, and hence finally active. Their number is an integer, so it is at least the code. By Lemma~\ref{lem:codes}(i) the edge is active.
+
+\emph{Counting.} By Markov's and Chebyshev's inequalities, for a suitable $c_1$ and large $m$ the event $|\mathcal Z|\le c_1\delta E$, $\sum U\ge E(\frac14-\delta)$ has probability at least $\frac12$. Fix the weights and the offset such that this remains true conditionally. There are at most $e^{EH_2(c_1\delta)}$ sets of at most $c_1\delta E$ edges. So there is one set $\mathcal Z$ which occurs, together with $\sum U\ge E(\frac14-\delta)$, with probability at least $\frac12e^{-EH_2(c_1\delta)}$. On this event the density of the marks is $K^Ee^{-\lambda\sum U}\le e^{E(I_4+\lambda\delta)}$. So it has volume at least $\frac12\exp(-E[I_4+\lambda\delta+H_2(c_1\delta)])$. The mark vectors with this $\mathcal Z$ and a given code have volume at most $d^{-(E-|\mathcal Z|)}$, since each mark outside $\mathcal Z$ is confined to an interval of length $\frac1d$. This gives the number of codes.
+\end{proof}
+
+\subsection{The lower bound of Theorem \ref{thm:two}}
+
+Let $\ell=\lceil\log_2n\rceil$ and $m=n-\ell$. We write the vertices of the $n$-cube as pairs $(u,v)\in\{0,1\}^m\times\{0,1\}^\ell$. Define a spanning tree $Z_0$: from $(u,v)$ with $v\ne0$ go to $(u,v')$, where $v'$ arises from $v$ by changing the first $1$ into $0$. From $(u,0)$ with $u\ne0$ go to $(u',0)$, with $u'$ defined in the same way. This has $2^n-1=D-s$ edges, and we take it as the set of roots. We give the remaining edges codes as follows.
+
+(a) \emph{Edges in the cubes $\{u\}\times\{0,1\}^\ell$ and $\{0,1\}^m\times\{0\}$ have code $1$.} They all become active. Consider the edge from $w$ to $w-e_j$ in such a cube, where the first $1$ of $w$ is at $l\ne j$. In the square with vertices $w,w-e_j,w-e_l,w-e_j-e_l$ the edge from $w$ to $w-e_l$ is a root. The other two edges have upper ends with fewer ones, and we use induction on the number of ones.
+
+(b) \emph{For $v\ne0$ the copies in $\{0,1\}^m\times\{v\}$ of the edges in the set $\mathcal Z$ of Proposition~\ref{prop:onecube} have code $1$.} They become active, by induction on the number of ones in $v$: consider the square which contains the edge and its copy at $v'$. Its two other edges are active by (a), and the copy is active by (a) or by induction.
+
+(c) \emph{For each $v\ne0$ choose one of the codes of Proposition~\ref{prop:onecube} for the other edges in $\{0,1\}^m\times\{v\}$,} independently. These edges become active by (b), Lemma~\ref{lem:codes}(i) and the squares within the layer. We have $d\le b$.
+
+By Lemma~\ref{lem:codes}(ii) different choices give different trees that collapse to $Z_0$. There are $2^\ell-1$ layers with $v\neq0$, and
+\[
+ \frac{(2^\ell-1)E}D=(1-2^{-\ell})\frac mn=1-O\Bigl(\frac{\log n}n\Bigr).
+\]
+So
+\[
+ \log C\ge(2^\ell-1)E\Bigl[(1-c_1\delta)\log d-I_4-\lambda\delta-H_2(c_1\delta)-\frac{\log2}E\Bigr]\ge s(\log b-I_4)-O\Bigl(D\frac{(\log n)^{3/2}}{\sqrt n}\Bigr),
+\]
+as $\delta\log n$ is the largest error. By \eqref{eq:upper} with $a=4$, $\log T\le s(\log b-I_4)+O(D\frac{\log n}n)$. This proves the lower bound for $C/T$. It also shows again that $\log T=s(\log b-I_4)+o(D)$.\qed
+
+\section{Torsion in uniform square trees}\label{sec:torsion}
+
+For a cubical tree $S$ with $k=2$ put $\nu(S)=s-\rk_2(S)$, where $\rk_2$ is the rank modulo $2$ of the columns in $S$. The complex $X_S$ formed by $S$ and the graph of the cube is connected, so $H_0$ is free and $\dim H_1(X_S;\mathbb F_2)=\dim H_1(X_S;\mathbb Z)\otimes\mathbb F_2$. The left side is the dimension $s$ of the cycle space of the graph minus $\rk_2(S)$. So the finite group $H_1(X_S;\mathbb Z)$ has exactly $\nu(S)$ even invariant factors. If $S$ collapses, then it has a minor of order $s$ equal to $\pm1$, and $\nu(S)=0$. So Theorem~\ref{thm:torsion} implies the upper bound in Theorem~\ref{thm:two}.
+
+\paragraph{The configuration.} Identify the vertices of the $5$-cube with the subsets of $\mathbb Z/5$. For $i\in\mathbb Z/5$ let $A_i=\{i,i+1,i+3\}$. Let $\mathcal P$ consist of the following $20$ squares, given by their smallest and largest vertices: for every $i$ the three squares $[\{v\},A_i]$, $v\in A_i$, and the square $[\varnothing,\{i,i+1\}]$, called a \emph{cap}.
+
+\begin{lemma}\label{lem:config}
+The squares of $\mathcal P$ contain $40$ edges, each of them in exactly two squares. $\mathcal P$ is connected by common edges. The $20$ columns are linearly independent over $\mathbb Q$, and their sum is $0$ modulo $2$.
+\end{lemma}
+\begin{proof}
+The three squares $[\{v\},A_i]$ form a disk $\Delta_i$, a triangle with corners $\{v\}$, $v\in A_i$, whose sides pass through the three pairs in $A_i$. Its three inner edges, from the pairs to $A_i$, lie in two of the squares. The sides of $\Delta_i$ correspond to $\{i,i+1\}$ and to the two pairs $\{i+1,i+3\}$ and $\{i+3,i\}$ of the form $\{v,v+2\}$. A pair $\{v,v+1\}$ occurs in $\Delta_v$ only, and in one cap. A pair $\{v,v+2\}$ occurs in $\Delta_{v-1}$ and $\Delta_{v-3}$ and in no cap. The edges at $\varnothing$ lie in two caps. This proves the first statement, with $15+20+5=40$ edges, and the last one. The caps form a ring, and each $\Delta_i$ has a side in common with a cap.
+
+Consider a rational linear relation. Orient the squares of $\Delta_i$ consistently, so that the boundary of $\Delta_i$ runs from $\{i\}$ to $\{i+1\}$ to $\{i+3\}$ to $\{i\}$. The inner edges show that the three squares have the same coefficient $\gamma_i$. The side belonging to $\{v,v+2\}$ is traversed from $\{v\}$ to $\{v+2\}$ in both $\Delta_{v-1}$ and $\Delta_{v-3}$, since $i+3=(i+1)+2$ and $i=(i+3)+2$. So $\gamma_{v-1}+\gamma_{v-3}=0$ for all $v$. As $5$ is odd, all $\gamma_i$ vanish. Then the edges at the pairs $\{v,v+1\}$ show that the coefficients of the caps vanish.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:torsion}]
+Put $\mathsf N=2^{n-5}\binom n5$, the number of $5$-faces of the cube. We may assume $t\ge1$, and prove $\Pro(\nu\le t)\le2^{-t}$ with $t=\lfloor\mathsf N/(2^{23}(eb)^{20})\rfloor$. This is at least the number in the theorem as $b<n$. In every $5$-face take the copy of $\mathcal P$ obtained by identifying the free directions in increasing order with $0,\dots,4$. Copies in different faces are different, because all five directions occur. Every edge lies in $\binom{n-1}4$ faces of dimension $5$. So a copy shares an edge with at most $40\binom{n-1}4$ copies, and as $40t\binom{n-1}4\le\mathsf N/2$ for large $n$, there are at least $(\mathsf N/2)^t/t!$ sets of $t$ copies which have pairwise no common edges. Let $\mathcal F$ be the set of the unions $\Pi$ of such copies. By the connectivity in Lemma~\ref{lem:config} the union determines the copies.
+
+Fix a set $W_0$ of $20$ edges for which the corresponding minor of $\mathcal P$ is nonzero, and let $W(\Pi)$ be the union of its copies, a set of $20t$ edges. Let $\Gamma(\Pi)$ be the set of all squares of the cube that contain an edge in $W(\Pi)$. So $\Pi\subset\Gamma(\Pi)$ and $|\Gamma(\Pi)|\le20tb$.
+
+Let $S$ be a cubical tree with $\nu(S)\le t$, and $\Pi\in\mathcal F$. On the rows in $W(\Pi)$ the columns in $S\setminus\Gamma(\Pi)$ vanish and those in $\Pi$ are independent. So $(S\setminus\Gamma(\Pi))\cup\Pi$ is independent. Extend it by columns of $S$, in some fixed way, to a cubical tree $S'$. We bound the number of pairs $(S,\Pi)$ which lead to the same $S'$. The set $S'\setminus\Pi$ consists of $s-20t$ members of $S$, so $\rk_2(S')\ge\rk_2(S)-20t\ge s-21t$. The columns in $\Pi$ have sum $0$ modulo $2$. So the indicator of $\Pi$ is in the kernel of the matrix of $S'$ modulo $2$, which has at most $2^{21t}$ elements. Given $S'$ and $\Pi$, the set $S$ arises from $S'\setminus\Pi$ by adding $20t$ members of $\Gamma(\Pi)$. There are at most $\binom{20tb}{20t}\le(eb)^{20t}$ possibilities. Therefore
+\[
+ \Pro(\nu\le t)\,\frac{(\mathsf N/2)^t}{t!}\le2^{21t}(eb)^{20t},\qquad
+ \Pro(\nu\le t)\le\Bigl(\frac{2t}{\mathsf N}\,2^{21}(eb)^{20}\Bigr)^t\le2^{-t}. \qedhere
+\]
+\end{proof}
+
+\section*{Provenance and status}
+
+The arguments, the program and the text were developed by AI systems under Sinity's direction. There has been no independent human review. Theorem~\ref{thm:cube} rests on the companion paper \cite{LL}. The other theorems use from it only the upper bound for the count, and, for fixed $k\ge3$, the lower bound. The program \textit{computations/cubes/check.py} verifies Lemma~\ref{lem:config}. It also finds that the $2$-dimensional skeleton of the $4$-cube has exactly $82944$ cubical trees, all of which collapse. No proof depends on it. Searches on 27 December 2026 found no earlier unweighted count of cubical trees and no earlier result on their probability of collapse. They were not exhaustive and no claim of priority is made. Random complexes in which the squares of the cube are present independently were studied by Kahle, Paquette and Rold\'an \cite{KPR}.
+
+\begin{thebibliography}{9}\small
+\bibitem{ADKLM} G. Aalipour, A. M. Duval, W. Kook, K.-J. Lee and J. L. Martin, A weighted cellular matrix-tree theorem, with applications to complete colorful and cubical complexes, \emph{J. Combin.\ Theory Ser.~A} 158 (2018), \arx{1510.00033}.
+\bibitem{Adin} R. M. Adin, Counting colorful multi-dimensional trees, \emph{Combinatorica} 12 (1992), 247--260.
+\bibitem{DKM} A. M. Duval, C. J. Klivans and J. L. Martin, Cellular spanning trees and Laplacians of cubical complexes, \emph{Adv.\ Appl.\ Math.}\ 46 (2011), \arx{0908.1956}.
+\bibitem{KPR} M. Kahle, E. Paquette and \'E. Rold\'an, Topology of random $2$-dimensional cubical complexes, \emph{Forum Math.\ Sigma} 9 (2021), \arx{2001.07812}.
+\bibitem{LL} Sinity, The local limit of uniform rational hypertrees, 2026, \href{https://github.com/Sinity/hypertrees/blob/master/local-limit.pdf}{github.com/Sinity/hypertrees}.
+\end{thebibliography}
+\end{document}
