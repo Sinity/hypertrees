@@ -6,11 +6,13 @@ Take the complete graph on *n* labelled vertices and choose triangles that
 span the space of cycles without any redundancy over the rationals. The result
 is a two-dimensional *rational hypertree*, the analogue of a spanning tree. The
 same definition makes sense in every dimension *d*. This repository contains
-papers about hypertrees chosen uniformly at random.
+papers about hypertrees chosen uniformly at random, and about *forests*, which are
+sets of faces without redundancy that need not span.
 
 | Paper | Question | Answer |
 | --- | --- | --- |
 | [The local limit of uniform rational hypertrees](local-limit.pdf) ([source](local-limit.tex)) | What does a uniform hypertree look like near a typical face? Is there a local limit, as Mészáros asked in [Problem 6.1](https://arxiv.org/pdf/2101.11504v3#page=26)? | Yes, for every fixed *d* ≥ 2. The limit is an explicit two-type branching tree, different from the limit for the torsion-weighted measure. |
+| [Uniform simplicial forests beyond the homology threshold](forests.pdf) ([source](forests.tex)) | How many forests have a given number of faces, and what does a uniform one look like? | The exponential constant and the local limit at every density up to that of a hypertree. From the threshold of [Linial and Peled](https://arxiv.org/abs/1410.1281) on, a uniform forest contains a core of positive density that cannot be collapsed. Its size is determined. |
 | [Counting labelled rational hypertrees and the exponential cost of collapsibility](hypertrees.pdf) ([source](hypertrees.tex)) | How many hypertrees are there, and how many can be collapsed ([Linial and Peled](https://arxiv.org/abs/1801.02423v1), Conjecture 1.3 and Question 1.6)? | The exponential constant of the count, and an exponentially small bound on the fraction that collapse. The exact decay rate stays open. |
 
 ## An example
@@ -19,7 +21,10 @@ In dimension two, the proportion of edges lying in exactly one triangle of a
 uniform hypertree tends to 0.1608…. Under the torsion-weighted measure
 it tends to 1/e² = 0.1353…. [`sample.py`](computations/local-limit/sample.py)
 samples uniform hypertrees by a basis-exchange chain for comparison
-(`python sample.py 20 150 20 1`, needs NumPy). The proofs do not use it.
+(`python sample.py 20 150 20 1`, needs NumPy). It also reports the size of the core, which tends to
+0.7163… of all edges. [`forests/sample.py`](computations/forests/sample.py) does the same for
+forests with fewer triangles, and [`forests/check.py`](computations/forests/check.py) checks the
+formulas of the second paper numerically. The proofs do not use these programs.
 
 ## Proof status
 
@@ -30,7 +35,7 @@ inequalities of Section 2 under their stated hypotheses, and is not included her
 
 ## Building
 
-Run `pdflatex` twice on either source with TeX Live 2025.
+Run `pdflatex` twice on any source with TeX Live 2025.
 
 Code is under the [Apache License 2.0](LICENSE). The papers are under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

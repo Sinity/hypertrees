@@ -28,6 +28,17 @@ def limit(d, kmax):
     return l, x, q
 
 
+def core(inc, rows):
+    """number of ridges left after deleting facets through ridges of degree one"""
+    live = np.ones(len(inc), bool)
+    while True:
+        deg = np.bincount(inc[live].ravel(), minlength=rows)
+        new = live & (deg[inc] >= 2).all(1)
+        if new.sum() == live.sum():
+            return (deg > 0).sum()
+        live = new
+
+
 def main(n, sweeps, burn, seed):
     rng = np.random.default_rng(seed)
     edges = {e: i for i, e in enumerate(combinations(range(1, n), 2))}  # rows avoid 0
@@ -47,7 +58,7 @@ def main(n, sweeps, burn, seed):
     basis = basis[np.argsort([edges[tri[t][1:]] for t in basis])]
     inv = np.eye(s, dtype=np.int64)
     hist = np.zeros(n, dtype=np.int64)
-    leaves = []
+    leaves, cores = [], []
     for step in range(sweeps * s):
         r = rng.integers(s)
         w = inv[r]
@@ -67,12 +78,14 @@ def main(n, sweeps, burn, seed):
             deg = np.bincount(inc[basis].ravel(), minlength=len(alle))
             hist += np.bincount(deg, minlength=n)[:n]
             leaves.append((deg == 1).mean())
+            cores.append(core(inc[basis], len(alle)) / len(alle))
     emp = hist / hist.sum()
     l, x, q = limit(2, 9)
     print(f"n={n} samples={len(leaves)} lambda={l:.6f} x={x:.6f}")
     print("k  sampled   limit     1+Poisson(2)")
     for k in range(1, 9):
         print(f"{k}  {emp[k]:.5f}   {q[k]:.5f}   {exp(-2)*2**(k-1)/factorial(k-1):.5f}")
+    print(f"core fraction {np.mean(cores):.5f}, sd over samples {np.std(cores):.5f}")
     print(f"leaf fraction {np.mean(leaves):.5f}, sd over samples {np.std(leaves):.5f}")
 
 
