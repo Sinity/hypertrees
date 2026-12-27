@@ -1,0 +1,411 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{174862}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Sinity},pdftitle={The local limit of uniform rational hypertrees}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape The local limit of uniform rational hypertrees}
+\fancyhead[R]{\small Sinity}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pois}{\mathrm{Pois}}
+\newcommand{\Pro}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\rk}{\operatorname{rank}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} The local limit of uniform rational hypertrees\par}
+\medskip
+{\large Sinity}\qquad 27 December 2026\qquad Research preprint
+\end{center}
+\begin{abstract}
+A $d$-dimensional rational hypertree on $n$ labelled vertices is a set of $d$-faces which, together with the complete $(d-1)$-skeleton, has no rational homology in dimensions $d$ and $d-1$. M\'esz\'aros found the local weak limit of a random hypertree chosen with probability proportional to the squared order of its integral $(d-1)$-st homology group, and asked whether there is a limit for the uniform measure. We show that there is, for every fixed $d\ge2$, and describe it as a two-type branching tree with an explicit parameter. It differs from the limit for the weighted measure already in the degree of the root. The convergence is quenched, with exponentially small error probabilities in the number of faces. The proof constructs exponentially many hypertrees with known neighbourhoods, enough to be seen by a concentration inequality for matroid bases.
+\end{abstract}
+
+\section{Result}
+
+Fix an integer $d\ge2$. For $n>d+1$ call the $d$-subsets of $[n]$ \emph{ridges} and the $(d+1)$-subsets \emph{facets}. Throughout,
+\[
+ a=d+1,\qquad b=n-d,\qquad D=\binom nd,\qquad M=\binom n{a}=\frac{bD}a,\qquad s=\binom{n-1}d=\frac{bD}n .
+\]
+There are $D$ ridges, each in $b$ facets. Two different ridges lie in at most one common facet, and two different facets share at most one ridge. The signed boundary matrix $\partial$ has a column for each facet $\{v_0<\dots<v_d\}$ with entry $(-1)^i$ at the ridge omitting $v_i$. It has rank $s$ (Section~\ref{sec:count}). A \emph{rational hypertree} is a set $S$ of $s$ facets whose columns are linearly independent over $\mathbb Q$. Equivalently, $S$ with the complete $(d-1)$-skeleton has $H_d=H_{d-1}=0$ over $\mathbb Q$. Let $\mathcal C_n$ be the set of rational hypertrees. This is the family $\mathcal C(n,k)$ of \cite{Mes} with $k=d$.
+
+The \emph{incidence graph} $G(S)$ is bipartite with parts the ridges and the elements of $S$, joined by inclusion. For a ridge $\rho$ write $[S,\rho]_r$ for the isomorphism class of the ball of radius $2r$ about $\rho$ in $G(S)$, as a rooted graph. Boundary vertices of such a ball are ridges.
+
+M\'esz\'aros \cite[Theorem~1.1]{Mes} determined the local weak limit of $G(S)$ at a uniform ridge when $S\in\mathcal C_n$ has probability proportional to $|H_{d-1}(S;\mathbb Z)|^2$, the measure of Kalai \cite{Kalai} and Lyons \cite{Lyons}. He asked \cite[Problem~6.1]{Mes} whether there is a limit theorem for the uniform measure on $\mathcal C_n$. The two measures are different once $d\ge2$.
+
+\paragraph{The limit tree.} The function $\lambda\mapsto1/\lambda-1/(e^\lambda-1)$ is the mean of the density proportional to $e^{-\lambda u}$ on $[0,1]$. It decreases strictly from $1/2$ to $0$, its derivative being minus the variance. Let $\lambda=\lambda_d>0$ and $x=x_d\in(0,1)$ be given by
+\begin{equation}\label{eq:lambda}
+ \frac1\lambda-\frac1{e^\lambda-1}=\frac1{d+1},\qquad x=\frac\lambda{e^\lambda-1}=1-\frac\lambda{d+1}.
+\end{equation}
+The random rooted tree $\T_d$ has ridges at even and facets at odd distance from the root, and every facet has $d$ children. Ridges are of type $+$ or $-$. The root has type $+$.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item A ridge of type $+$ has $L$ facets all of whose children have type $+$, where $L$ is a $\Pois(\lambda)$ variable conditioned on $L\ge1$.
+\item In addition every ridge, of either type, has $\Pois(dx)$ facets with one child of type $-$ and $d-1$ children of type $+$.
+\end{itemize}
+All choices are independent. Types are then forgotten.
+
+\begin{theorem}\label{thm:main}
+Let $S$ be uniform on $\mathcal C_n$. For every $r$ and every finite rooted tree $H$,
+\[
+ \frac1D\,\#\{\rho:[S,\rho]_r= H\}\longrightarrow p_H:=\Pro([\T_d]_r= H)\quad\text{in probability as }n\to\infty .
+\]
+Moreover for every $r$ and $\varepsilon>0$ there is $c>0$ such that for all large $n$, with probability at least $1-e^{-cD}$, the empirical distribution of $[S,\rho]_r$ over the $D$ ridges is within $\varepsilon$ in total variation of the law of $[\T_d]_r$.
+\end{theorem}
+
+This is convergence in the quenched sense of \cite{Mes}, and implies the annealed statement for a uniform ridge. By symmetry under permutations of $[n]$ the ball around any prescribed ridge also converges in law to $[\T_d]_r$.
+
+\begin{remark}
+M\'esz\'aros's limit, his semi-$d$-ary skeleton tree, is given by the same rules with $L=1$ and $x=1$ \cite[\S\,2.5]{Mes}. This is the limit of the rules above as $\lambda\to0$, which is what \eqref{eq:lambda} gives at $d=1$, where both measures are the uniform spanning tree of $K_n$ and the limit is due to Grimmett \cite{Grimmett}. For $d\ge2$ the limits differ, by the next corollary.
+\end{remark}
+
+\begin{corollary}\label{cor:degree}
+Let $\widehat Q$ be the empirical distribution of the ridge degrees in $S$. Let $Q$ be the law of $L+\Pois(dx)$ with independent summands, that is
+\[
+ Q_k=\frac{e^{-dx}}{e^\lambda-1}\cdot\frac{(\lambda+dx)^k-(dx)^k}{k!}\quad(k\ge1),\qquad \sum_{k\ge 1} kQ_k=a .
+\]
+Then $\E W_1(\widehat Q,Q)\to0$ for the Wasserstein distance $W_1$ with cost $|i-j|$, and for every $h>0$
+\[
+ \limsup_{n\to\infty}\frac1D\log\Pro\bigl(W_1(\widehat Q,Q)\ge h\bigr)\le-\frac{h^2}{2a^2}.
+\]
+In particular the proportion of ridges in exactly one facet tends to $xe^{-dx}$, which exceeds $e^{-d}$, its value for the measure of \cite{Mes}.
+\end{corollary}
+
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$d$ & $\lambda_d$ & $x_d$ & leaf proportion $x e^{-dx}$ & weighted measure $e^{-d}$\\
+\midrule
+2 & 2.14913 & 0.28362 & 0.16084 & 0.13534\\
+3 & 3.59351 & 0.10162 & 0.07492 & 0.04979\\
+4 & 4.80101 & 0.03980 & 0.03394 & 0.01832\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The method identifies the limit for a wider class of measures.
+
+\begin{corollary}\label{cor:entropy}
+\emph{(i)} Let $\nu_n$ be probability measures on $\mathcal C_n$ with Shannon entropy at least $\log|\mathcal C_n|-o(D)$. If $S$ has law $\nu_n$, the empirical law of $[S,\rho]_r$ converges in probability in total variation to that of $[\T_d]_r$, for every $r$. \emph{(ii)} Theorem~\ref{thm:main} also holds for $S$ uniform among all sets of $s$ facets that can be matched to $s$ distinct incident ridges.
+\end{corollary}
+
+Thus the measure of \cite{Mes}, whose limit is different, has entropy below $\log|\mathcal C_n|$ by at least a constant times $D$. The entropy of determinantal measures is studied in \cite{MP}.
+
+\paragraph{Idea of the proof.} The exponential rate of $|\mathcal C_n|$ was found in the companion paper \cite{count}. Its lower bound comes from a random construction: some ridges receive a random number of slots, which are filled by a greedy process, and the others propose a facet each. The neighbourhoods in this construction can be computed. The construction does not produce hypertrees, only sets that become hypertrees after a small proportion of changes, and its law is far from uniform. However, it produces at least $|\mathcal C_n|e^{-\varepsilon D}$ hypertrees for each $\varepsilon>0$. The number of ridges with a prescribed neighbourhood changes boundedly when one facet is exchanged for another. Under the uniform measure on the bases of a matroid such a quantity deviates from its mean by $\varepsilon'D$ with probability at most $e^{-c(\varepsilon')D}$. Hence the constructed family cannot avoid the typical values, and the typical values are those of the construction.
+
+The paper is self-contained apart from standard facts. Sections~\ref{sec:conc} and~\ref{sec:edit} treat concentration and the effect of edits, Section~\ref{sec:count} gives the upper bound on $|\mathcal C_n|$, Sections~\ref{sec:constr}--\ref{sec:family} construct the family, and Section~\ref{sec:end} concludes.
+
+\paragraph{Notation.} Put
+\[
+ y=1-x=\lambda/a,\qquad I=\log x+dy .
+\]
+We have $\lambda>d$. Indeed \eqref{eq:lambda} and monotonicity reduce this to $e^d>1+d(d+1)$, which holds for $d=2$ and then by induction, since the ratio of consecutive right-hand sides is less than $5/2$. Hence $x=1-\lambda/a<1/a$, and in particular
+\begin{equation}\label{eq:sub}
+ dx<1 .
+\end{equation}
+Logarithms are natural. Implied constants may depend on $d$ and on parameters declared fixed.
+
+\section{Concentration for bases of a matroid}\label{sec:conc}
+
+\begin{proposition}\label{prop:conc}
+Let $\mu$ be the uniform measure on the bases of a matroid of rank $l\ge1$ on a finite set. Let $G$ be a real function on the bases with $|G(S)-G(S')|\le A$ whenever $S,S'$ differ by exchanging one element, with $A>0$. Then for $h>0$
+\[
+ \mu(G-\E G\ge h)\le e^{-2h^2/(lA^2)},\qquad \mu(G-\E G\le-h)\le e^{-2h^2/(lA^2)} .
+\]
+\end{proposition}
+
+Inequalities of this kind for strongly log-concave measures are due to Cryan, Guo and Mousa \cite[Corollary~2]{CGM}. We include a short proof by the entropy method. Step (a) is from \cite{ALOV} and steps (b) and (c) are as in \cite{EI,CGM}.
+
+\begin{proof}
+We prove more generally the statements marked (a)--(c) for measures $\mu(S)\propto\prod_{i\in S}w_i$ with $w>0$. Let $e_1,\dots,e_l$ be a uniform ordering of a random basis of law $\mu$, and let $\mu_1$ be the law of $e_1$. Conditionally on $e_1,\dots,e_j$, the remaining elements form a random basis of the contraction by $\{e_1,\dots,e_j\}$ with product weights, in uniform order.
+
+(a) \emph{If $l\ge2$, then $\E f(e_1)f(e_2)\le(\E f(e_1))^2$ for every real $f$ on the ground set.} Let $R$ be the transition operator from $e_1$ to $e_2$. It is self-adjoint in $L^2(\mu_1)$. On the set of non-loops it is irreducible, since non-parallel elements lie in a common basis, and for two parallel elements there is a third parallel to neither. So $1$ is a simple eigenvalue, and we must show that all other eigenvalues are at most $0$. For $l=2$, up to a positive factor $\langle f,Rf\rangle$ equals $(\sum_i w_if_i)^2-\sum_C(\sum_{i\in C}w_if_i)^2$, with $C$ ranging over the parallel classes. This form is positive on no two-dimensional space. For $l\ge3$ condition on $e_3$ and use induction in the contraction:
+\[
+ \langle f,Rf\rangle=\E\,\E[f(e_1)f(e_2)\mid e_3]\le\E\bigl(\E[f(e_1)\mid e_3]\bigr)^2=\|Rf\|^2 .
+\]
+Hence every eigenvalue $\theta$ satisfies $\theta\le\theta^2$, so no eigenvalue lies in $(0,1)$.
+
+(b) \emph{$\E\prod_{i\in S}u_i\le(\E u_{e_1})^l$ for every $u>0$ on the ground set.} Let $Z(w)=\sum_S\prod_{i\in S}w_i$. In the direction $(w_if_i)_i$ the second derivative of $\log Z$ at $w$ is
+\[
+ \E\Bigl(\sum_{i\in S}f_i\Bigr)^2-\E\sum_{i\in S}f_i^2-\Bigl(\E\sum_{i\in S}f_i\Bigr)^2
+ =l(l-1)\E f(e_1)f(e_2)-l^2(\E f(e_1))^2\le0
+\]
+by (a), and also when $l=1$. So $\log Z$ is concave on the positive orthant. Its tangent plane at $w$, evaluated at $(w_iu_i/\E u_{e_1})_i$, gives $\log\E\prod_{i\in S}(u_i/\E u_{e_1})\le\E\sum_{i\in S}(u_i/\E u_{e_1}-1)=0$.
+
+(c) \emph{Let $\nu$ be a probability measure on bases, with uniform ordering $e_1,\dots,e_l$. Then the expected relative entropy of the conditional law of $e_l$ given $e_1,\dots,e_{l-1}$ under $\nu$ with respect to that under $\mu$ is at least $\frac1l\mathrm{KL}(\nu\|\mu)$.} The variational formula for relative entropy and (b) give, for $u>0$,
+\[
+ \mathrm{KL}(\nu\|\mu)\ge\E_\nu\sum_{i\in S}\log u_i-\log\E_\mu\prod_{i\in S}u_i\ge l\bigl(\E_{\nu_1}\log u-\log\E_{\mu_1}u\bigr).
+\]
+Taking $u\to d\nu_1/d\mu_1$ gives $\mathrm{KL}(\nu_1\|\mu_1)\le\frac1l\mathrm{KL}(\nu\|\mu)$. Let $C_j$ be the expected relative entropy of the remaining elements after $e_1,\dots,e_j$ are revealed, so $C_0=\mathrm{KL}(\nu\|\mu)$. The same inequality in the contractions, of rank $l-j$, and the chain rule give $C_{j+1}\ge(1-\frac1{l-j})C_j$. Multiply over $j=0,\dots,l-2$.
+
+Now let $t>0$ and let $\nu$ have density $e^{tG}/\E e^{tG}$ with respect to $\mu$. Given $e_1,\dots,e_{l-1}$, the conditional law of $e_l$ under $\nu$ is the tilt by $e^{tG}$ of that under $\mu$, and $G$ varies by at most $A$ over the possible completions. The relative entropy of such a tilt is $\int_0^tv\operatorname{Var}_v(G)\,dv\le t^2A^2/8$. By (c), $\psi(t)=\log\E e^{tG}$ satisfies $t\psi'(t)-\psi(t)=\mathrm{KL}(\nu\|\mu)\le lt^2A^2/8$. Thus $(\psi(t)/t)'\le lA^2/8$, and since $\psi(t)/t\to\E G$ as $t\downarrow0$ we get $\psi(t)\le t\,\E G+lA^2t^2/8$. The first bound follows from Markov's inequality with $t=4h/(lA^2)$, the second by replacing $G$ with $-G$.
+\end{proof}
+
+\section{Edits change few neighbourhoods}\label{sec:edit}
+
+We also need multisets $S$ of facets. In $G(S)$ each copy is a separate vertex. For a finite rooted tree $H$, with a radius $r$ understood, let $N_H(S)$ be the number of ridges $\rho$ with $[S,\rho]_r= H$.
+
+\begin{lemma}\label{lem:edit}
+There is a constant $A_H$ such that $|N_H(S)-N_H(S')|\le A_H$ whenever $S'$ arises from $S$ by adding or deleting one facet. The same is true if ridges and facets carry marks, which $H$ prescribes.
+\end{lemma}
+\begin{proof}
+Let $S'=S+e$ and suppose that exactly one of the two balls at $\rho$ equals $H$. Then $e$ is within distance $2r$ of $\rho$ in $G(S')$, so $G(S)$ has a path of length $j\le2r-1$ from $\rho$ to one of the $a$ ridges in $e$. This path lies in both balls, and its vertices have distance at most $2r-1$ from $\rho$, so all their neighbours are in the balls. In whichever of $S,S'$ the ball equals $H$, their degrees are therefore at most $|H|$. Starting from a ridge in $e$ there are at most $\sum_{j<2r}|H|^j$ such paths, in each of the two cases.
+\end{proof}
+
+By the lemma an exchange changes $N_H$ by at most $2A_H$.
+
+\section{The boundary matrix and an upper bound}\label{sec:count}
+
+For a vertex $v$ the \emph{star} of $v$ is the set of the $s$ facets containing $v$. Restricted to the $s$ ridges avoiding $v$, the columns of the star form a diagonal matrix with entries $\pm1$, so the star is independent. The identity $\partial\partial=0$, applied to $\{v\}\cup e$ for a facet $e\not\ni v$, expresses the column of $e$ through columns of the star. So each star is a basis of the column space of $\partial$, which has dimension $s$. The restriction of the column space to the ridges avoiding $v$ is injective. In particular the rational hypertrees are the bases of a matroid of rank $s$ on the $M$ facets.
+
+\begin{lemma}\label{lem:upper}
+The number of $s$-sets of facets which can be matched to distinct incident ridges, and hence also $|\mathcal C_n|$, is at most $\exp(s\log n-DI+o(D))$.
+\end{lemma}
+\begin{proof}
+A nonzero $s\times s$ minor contains a nonzero product, hence every hypertree can be matched. There are $\binom Ds=\binom D{D-s}=e^{o(D)}$ sets of $s$ ridges, as $D-s=\binom{n-1}{d-1}$. So fix a set $\mathcal R$ of $s$ ridges and count the family $\mathcal H$ of $s$-sets of facets with a perfect matching to $\mathcal R$. For each facet $e$ take the affine form
+\[
+ \ell_e=c_e+\sum_{i\in\mathcal R,\,i\subset e}c_{ei}X_i
+\]
+in variables $X_i$, $i\in\mathcal R$, where all $c_e,c_{ei}$ are independent indeterminates over $\mathbb Q$. For $S\in\mathcal H$ the linear parts of $\ell_e$, $e\in S$, are linearly independent, since different matchings contribute different monomials to the determinant. So these forms have a unique common zero $X^S$, which does not involve the coefficients of the other forms, and $\ell_e(X^S)\ne0$ for $e\notin S$ because of the term $c_e$. The products $\Pi_S=\prod_{e\notin S}\ell_e$, $S\in\mathcal H$, satisfy $\Pi_S(X^S)\ne0$ and $\Pi_{S'}(X^S)=0$ for $S'\ne S$, since $S\setminus S'\neq\varnothing$. They are therefore linearly independent. The degree of $\Pi_S$ in each $X_i$ is at most $b-1$, since $S$ contains a facet through $i$, and its total degree is at most $M-s$. So $|\mathcal H|$ is at most the number of monomials with these degrees. Weighting each by $e^{-\lambda/b}$ to the power of its degree,
+\[
+ |\mathcal H|\le e^{\lambda(M-s)/b}\left(\frac{1-e^{-\lambda}}{1-e^{-\lambda/b}}\right)^s
+ =\exp\Bigl(s\log b+D\Bigl[\frac\lambda a+\log\frac{1-e^{-\lambda}}\lambda\Bigr]+o(D)\Bigr).
+\]
+Since $\lambda/(1-e^{-\lambda})=xe^\lambda$, the bracket is $\lambda/a-\lambda-\log x=-dy-\log x=-I$. Finally $s\log(n/b)=O(D/n)$.
+\end{proof}
+
+\section{A random construction}\label{sec:constr}
+
+Let $P$ be the law on $\{2,3,\dots\}$ with
+\[
+ P_k=\frac{\lambda^k}{k!\,Z},\qquad Z=e^\lambda-1-\lambda=y(e^\lambda-1) .
+\]
+Its mean is $\lambda(e^\lambda-1)/Z=a$. For a large integer $B$ let $\kappa_B=\sum_k(k-B)_+P_k$. Replace a variable of law $P$ by its minimum with $B$, and then move mass $\kappa_B$ from $2$ to $3$. The resulting law $p=p^{(B)}$ again has mean $a$. As $B\to\infty$, $p\to P$, and both the entropy $\mathcal H(p)$ and $\E_p\log K!$ converge to the values for $P$. For $0\le w\le1$ the generating functions satisfy
+\begin{equation}\label{eq:pgf}
+ \phi_p(w)-\phi_P(w)=\sum_{k>B}P_k\sum_{i=B}^{k-1}(1-w)w^i-\kappa_B(1-w)w^2\le0 .
+\end{equation}
+
+Fix $B$ and $\delta\in(0,1)$. The construction has three independent sources of randomness.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Each ridge is independently \emph{exterior} with probability $x$, and otherwise \emph{core}. A core ridge draws a capacity $K$ of law $p$ and has slots $1,\dots,K$. Exterior ridges have capacity $0$.
+\item Each ridge proposes one of its $b$ facets, uniformly and independently. Only the proposals of exterior ridges are used.
+\item A \emph{tuple} is a facet with a slot number in $[B]$ for each of its $a$ ridges. It is \emph{available} if all these slots exist and are unused. Starting with all slots unused, repeatedly choose a uniform available tuple and use its slots. Stop after $m=\lfloor(1-\delta)N\rfloor$ choices, where $N=yD$, or when no tuple is available.
+\end{enumerate}
+The facets of the chosen tuples, with multiplicity, are the \emph{core facets}. All their ridges are core ridges. Let $S_0$ be the multiset of core facets and proposals of exterior ridges. Put $h=b(ay)^d=b\lambda^d$.
+
+\paragraph{The limit of the construction.} Let $\T^{B,\delta}$ be the following tree. Ridges are \emph{ordinary}, \emph{spent core} or \emph{spent exterior}, and the root is ordinary.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item An ordinary ridge is exterior with probability $x$ and then has one facet with $d$ ordinary children, its proposal. Otherwise it is core, draws $K$ of law $p$, and each of $K$ slots independently carries, with probability $1-\delta$, a core facet with $d$ spent core children.
+\item A spent core ridge draws $K$ with $\Pro(K=k)=kp_k/a$, and each of $K-1$ slots independently carries, with probability $1-\delta$, a core facet with $d$ spent core children.
+\item In addition every ridge has $\Pois(dx)$ facets with one spent exterior child, which proposed the facet, and $d-1$ ordinary children.
+\end{itemize}
+
+\begin{proposition}\label{prop:local}
+Fix $B$ and $\delta$. With probability tending to one as $n\to\infty$ the construction makes $m$ choices, and the number $V_j$ of available tuples after $j$ choices satisfies, uniformly in $0\le j<m$,
+\begin{equation}\label{eq:avail}
+ V_j=(1+o(1))\,hN(1-j/N)^a .
+\end{equation}
+For every $r$ the empirical law of the balls of radius $2r$ in $G(S_0)$, with the marks exterior or core of ridges, the capacities, and the origins of proposals, converges in probability to the law of the corresponding ball in $\T^{B,\delta}$.
+\end{proposition}
+
+\begin{proof}
+\emph{Continuous time.} Give each of the $B^aM$ tuples an independent exponential clock of rate $1/h$. When a clock rings, choose the tuple if it is available. A tuple available at time $t$ was available at all earlier times, so its clock has not rung. By the lack of memory the chosen tuples form the discrete process. Fix a time horizon $T$.
+
+\emph{Raw exploration.} Join a ridge to a facet of which it is a member if the facet is proposed by any of its ridges (used or not) or has a tuple ringing before $T$. Explore this raw graph from one or two uniform ridges, breadth first. To process a ridge $i$, reveal the clocks up to time $T$ of all tuples on the facets through $i$, the proposal of $i$, and for each facet through $i$ which of its other ridges propose it. Then all ridges in the facets found are \emph{discovered}. Marks and capacities are not revealed.
+
+At most a constant $C=C(B,T)$ new ridges are found in expectation per processed ridge, whatever the past, as long as fewer than $b/2$ ridges are discovered. So up to an event of probability $o_L(1)$ as $L\to\infty$, uniformly in $n$, at most $L$ ridges are discovered within a fixed depth. Before this cap is exceeded, a ridge $i$ has at most $L$ facets containing another discovered ridge. A ridge whose proposal is not yet known has had at most $L$ facets excluded, one for each processed ridge, and its proposal is uniform among the others. Hence the conditional probability that one of the at most $L$ facets just mentioned is newly found is $O_L(1/b)$. Every other facet through $i$ is \emph{fresh}: its other $d$ ridges are undiscovered. The fresh facets have disjoint sets of other ridges, and on each the probability of two ringing tuples, or of two proposals, or of both, is $O(1/b^2)$. Thus, except with probability $O_L(1/b)$ per processed ridge, the raw graph found is a tree with $d$ new children in every facet found. The number of fresh facets is $b-O(L)$, and the events on different fresh facets are independent, apart from the proposal of $i$, which is uniform. Replacing independent rare events by a Poisson process costs at most the sum of the squares of their probabilities in total variation. Since $1/h=\lambda^{-d}/b$, we find that the raw ball converges in total variation to the corresponding ball in the \emph{raw tree}, where independently
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item for each pattern in $[B]^a$ the facets carrying a tuple of this pattern appear at a ridge as a Poisson process of rate $\lambda^{-d}$ on $[0,T]$;
+\item each ridge not reached as the proposer of its parent facet proposes one further facet;
+\item for each of the $d$ remaining positions, a ridge has $\Pois(1)$ further facets proposed by the child in that position.
+\end{itemize}
+Marks and capacities are independent of the raw graph, so the convergence includes independent marks. For two starting ridges the limit is a pair of independent trees, as they coincide or share a facet with probability $O(1/n)$.
+
+\emph{Choices are local.} In the raw tree the expected number of paths which leave a given ridge downwards through $q$ successive facets with tuples ringing at decreasing times is at most $(dB^a\lambda^{-d})^qT^q/q!$. So with probability tending to $1$ as $q\to\infty$, no such path starts at any ridge of depth at most $2r$. Whether a ringing tuple is chosen depends only on marks and on tuples sharing one of its slots and ringing earlier, and so on recursively. If the status of a tuple within depth $2r$ depended on information below depth $2(r+q)+1$, there would be a sequence of ringing tuples with decreasing times, consecutive ones sharing a ridge, leaving this depth. In the tree each facet carries at most one ringing tuple, and an interior facet of the geodesic from the first to the last member separates them. So the facets on the geodesic all occur in the sequence, in order, and those below depth $2r$ would form a path as excluded. Consequently the ball of radius $2r$ in the graph of the facets chosen up to time $t\le T$ and used proposals is, up to an event of small probability, a function of a larger raw marked ball. It converges in law to the ball computed in the raw tree, jointly for two uniform ridges with independent limits. By the second moment method the empirical laws converge in probability.
+
+\emph{Computation in the raw tree.} For a slot of a ridge let $u(t)$ be the probability that none of the tuples in it at child facets is chosen by time $t$, when the parent facet is ignored. A tuple below this slot is valid if its other $d$ slots exist. Summing over slot numbers, valid tuples with child capacities $k_1,\dots,k_d$ appear at rate $\lambda^{-d}\prod_i(y\,k_ip_{k_i})$. The total rate is $\lambda^{-d}(ya)^d=1$, and the capacities are independent with the size-biased law. A valid tuple ringing at time $v$ while its slot is unused is chosen if its $d$ child slots are unused, which has probability $u(v)^d$ independently of everything concerning other tuples in the slot and of the child capacities. Therefore $u'=-u^{d+1}$, $u(0)=1$, that is
+\[
+ u(t)=(1+dt)^{-1/d}.
+\]
+If a tuple is chosen at time $v$, its choice involves only the arriving slot of each child. The other slots of a child are filled independently, up to the final time $t$, each with probability $1-u(t)$. By induction on the depth, the tree at time $t$ is $\T^{B,u(t)}$. Here an incoming proposal at each of $d$ positions is used if the child is exterior, which gives $\Pois(dx)$ used ones, and the other children of a proposal are ordinary.
+
+\emph{Counts.} By the empirical convergence, the number $A(t)$ of tuples chosen by time $t$ is $\frac1a$ times the number of used slots, so $A(t)/N\to1-u(t)$ in probability. Let $V(t)$ be the number of available tuples at time $t$. This is the sum over facets $e$ of the product of the numbers of unused slots at the $a$ ridges of $e$. For a uniform $e$, ignoring all tuples on $e$ itself changes this product with probability $O(1/b)$. Explore from the $a$ ridges of $e$, which pairwise share only the facet $e$. The limits are $a$ independent trees, so the product has expectation tending to $(ay\,u(t))^a$. For two uniform facets, which are disjoint with probability $1-O(1/n)$, we get the product of the expectations. As the products are bounded by $B^a$ and $M(ay)^a=hN$, we obtain $V(t)/(hN)\to u(t)^a$ in probability. Both $A$ and $V$ are monotone and their limits are continuous, so the convergence is uniform on $[0,T]$. Take $T$ with $u(T)<\delta$. Then the $m$-th choice occurs by time $T$ with probability tending to one, at a time converging to the $t_\delta$ with $u(t_\delta)=\delta$. Evaluating $V$ at the times of the choices gives \eqref{eq:avail}, since $u\ge\delta-o(1)$ there. The core facets at the $m$-th choice and at time $t_\delta$ differ by $o(D)$ in probability, one set containing the other. By Lemma~\ref{lem:edit} the empirical laws at the $m$-th choice have the limit $\T^{B,\delta}$. Since the limit is a tree, only $o(D)$ ridges lie in a facet chosen more than once.
+\end{proof}
+
+\begin{lemma}\label{lem:merge}
+For every $r$ the unmarked ball $[\T^{B,\delta}]_r$ converges in law to $[\T_d]_r$ as first $\delta\to0$ and then $B\to\infty$.
+\end{lemma}
+\begin{proof}
+The offspring laws converge to those with $p=P$ and $\delta=0$, so it suffices to consider that tree. Call ordinary and spent core ridges $+$, and spent exterior ridges $-$. An ordinary ridge has $k$ facets with only $+$ children, its core facets or its proposal, with probability $x=\lambda/(e^\lambda-1)$ for $k=1$ and $yP_k=\lambda^k/(k!(e^\lambda-1))$ for $k\ge2$. For a spent core ridge the probability of $k\ge1$ such facets is
+\[
+ \frac{(k+1)P_{k+1}}a=\frac{\lambda^{k+1}}{k!\,aZ}=\frac{\lambda^k}{k!(e^\lambda-1)} ,
+\]
+as $aZ=\lambda(e^\lambda-1)$. Both are the law of $L$. All other offspring rules agree with those of $\T_d$, and by induction on $r$ the balls have the same law.
+\end{proof}
+
+\section{The rank of the core}\label{sec:rank}
+
+Write $\omega(\delta)$ for quantities which may depend on $B$ and $d$, and tend to $0$ as $\delta\to0$ for each fixed $B$. The meaning can change from one occurrence to the next.
+
+\begin{proposition}\label{prop:rank}
+Let $H$ be the matrix of the signed boundary columns of the $m$ core facets, with repetitions, on the core ridges. For fixed large $B$ and fixed $\delta$, with probability tending to one, $m-\rk H\le(\omega(\delta)+o(1))D$.
+\end{proposition}
+\begin{proof}
+Let $R$ be the number of core ridges, so $R=(1+o(1))N$ in probability and $m\le N$. It suffices to bound $R-\rk H$ by $(\omega(\delta)+o(1))D$. Let $A$ be the symmetric matrix with blocks $H,H^{\mathsf T}$ off the diagonal and zero blocks on it, a signed adjacency matrix of the graph of core ridges and core facets. Its norm is at most $\Delta=\max(a,B)$. For $z>0$ put
+\[
+ q_v(z)=\bigl[z^2(z^2+A^2)^{-1}\bigr]_{vv}\in(0,1].
+\]
+The block of $A^2$ on ridges is $HH^{\mathsf T}$. Hence $\sum_vq_v(z)$ over ridges is at least $\dim\ker HH^{\mathsf T}=R-\rk H$.
+
+\emph{Passing to the tree.} Up to an error $\bigl(\Delta^2/(z^2+\Delta^2)\bigr)^{J+1}$ in norm, $z^2(z^2+A^2)^{-1}$ is the polynomial $\frac{z^2}{z^2+\Delta^2}\sum_{j\le J}\bigl(\frac{\Delta^2-A^2}{z^2+\Delta^2}\bigr)^j$. A diagonal entry of $A^{2j}$ is a signed count of closed walks, which stay within distance $j$. If the ball is a tree, each edge is traversed an even number of times and the signs cancel. By Proposition~\ref{prop:local}, for fixed $z$ the average of $q_v(z)$ over core ridges converges in probability to $\E q^{\delta}(z)$. Here $q^\delta(z)$ is the value at the root of the tree $\T_{\rm core}^{B,\delta}$ of core facets at an ordinary ridge conditioned to be core, defined as the limit over finite truncations, which is uniform by the same estimate. As $\delta\to0$ this expectation tends to $\E q^0(z)$, again by approximation by polynomials. So
+\[
+ \limsup_{n\to\infty}\frac{R-\rk H}{R}\le\E q^\delta(z)\quad\text{in probability, and}\quad\lim_{\delta\to0}\E q^\delta(z)=\E q^0(z)\quad\text{for each }z>0 .
+\]
+It remains to show that $\E q^0(z)\to0$ as $z\downarrow0$.
+
+\emph{Recursion.} In a finite tree $iz(iz-A)^{-1}=(z^2-izA)(z^2+A^2)^{-1}$ has the same diagonal as $z^2(z^2+A^2)^{-1}$, since odd powers of $A$ have zero diagonal. Eliminating the subtrees at the children $c$ of the root $o$ gives
+\[
+ q_o=\frac{iz}{iz-\sum_c q_c/(iz)}=\frac{z^2}{z^2+\sum_cq_c},
+\]
+with $q_c$ computed in the subtree of $c$. Applying this twice and passing to infinite trees, a ridge with facets $i=1,\dots,K$ whose children have values $q_{i1},\dots,q_{id}$ has
+\[
+ q_o(z)=\Bigl(1+\sum_{i=1}^K\frac1{z^2+\sum_{j=1}^dq_{ij}(z)}\Bigr)^{-1}.
+\]
+By the spectral theorem all these values decrease as $z\downarrow0$. Let $X_o$ be the limit at the root, and $X$ a random variable with the law of the limit at a non-root ridge, computed in its subtree. With independent copies $X_{ij}$ of $X$ and $S_i=\sum_{j=1}^dX_{ij}$ we get
+\[
+ X_o=\Bigl(1+\sum_{i=1}^K\frac1{S_i}\Bigr)^{-1},\qquad K\sim p,\qquad\text{and}\qquad X\overset{d}=\Bigl(1+\sum_{i=1}^{K'-1}\frac1{S_i}\Bigr)^{-1},\quad \Pro(K'=k)=\frac{kp_k}a,
+\]
+where $1/0=\infty$ and $1/\infty=0$.
+
+\emph{The mean at the root.} Let $t=\Pro(X>0)$ and $u=1-t$. We have $X_o>0$ if and only if all $S_i>0$, which has probability $\phi_p(1-u^d)$. In this case $1-X_o=\sum_iX_o/S_i$. Let $Y_i$ be the value of the root when its $i$-th facet is deleted. Then $X_o/S_i=Y_i/(Y_i+S_i)$, and $X_o>0$ if and only if $Y_i>0$ and $S_i>0$. Taking expectations, and using that a root with $K=k$ has $k$ facets while $\sum_kkp_k=a$,
+\[
+ \E\sum_{i=1}^K\frac{X_o}{S_i}\mathbf 1_{X_o>0}=a\,\E\Bigl[\frac{Y}{Y+S}\mathbf 1_{Y>0,\,S>0}\Bigr],
+\]
+where $Y$ has the law of $X$ and is independent of $S=X_1+\dots+X_d$. Among the $a$ independent copies $Y,X_1,\dots,X_d$ of $X$, the shares of the total, each counted only if it and at least one other copy are positive, add up to $1$ if at least two copies are positive, and to $0$ otherwise. By symmetry the right-hand side is the probability $1-u^a-atu^d$ of at least two positive copies. Therefore
+\[
+ \E X_o=F_p(t),\qquad F_p(t)=\phi_p(1-u^d)-1+u^a+atu^d,\quad u=1-t .
+\]
+
+\emph{The sign of $F$.} By \eqref{eq:pgf}, $F_p\le F_P$. We have $F_P(0)=F_P(1)=0$, and from $\phi_P(w)=(e^{\lambda w}-1-\lambda w)/Z$ and $aZ=\lambda(e^\lambda-1)$,
+\[
+ F_P'(t)=ad\,u^{d-1}\Bigl[u-\frac{1-e^{-\lambda u^d}}{1-e^{-\lambda}}\Bigr].
+\]
+Consider $g(u)=(1-e^{-\lambda u^d})/u$ on $(0,1]$. It tends to $0$ at $0$, and its derivative has the sign of $1+dv-e^v$ at $v=\lambda u^d$. As a function of $v$ this is concave, vanishes at $0$ with positive derivative $d-1$, and is negative at $v=\lambda$, because $d\lambda<e^\lambda-1$ by \eqref{eq:sub}. So $g$ first increases and then decreases, and crosses the value $g(1)=1-e^{-\lambda}$ exactly once in $(0,1)$, from below. Thus $F_P'$ is first negative and then positive as $t$ goes from $0$ to $1$, and $F_P\le0$. We conclude that $0\le\E X_o=F_p(t)\le0$, whence $\E q^0(z)\to\E X_o=0$ by monotone convergence.
+\end{proof}
+
+\section{Many hypertrees with known neighbourhoods}\label{sec:family}
+
+\begin{proposition}\label{prop:family}
+Fix a finite rooted tree $H$ with its radius $r$. Let $p_H^{B,\delta}=\Pro([\T^{B,\delta}]_r=H)$. For fixed large $B$ and fixed $\delta$ there are families $\mathcal A_n\subset\mathcal C_n$ with
+\[
+ \log|\mathcal A_n|\ge s\log n-D\bigl(I+\eta_B+\omega(\delta)+o(1)\bigr),\qquad \eta_B\to0\ \text{as}\ B\to\infty,
+\]
+and $|N_H(S)/D-p_H^{B,\delta}|\le\omega(\delta)+o(1)$ for every $S\in\mathcal A_n$.
+\end{proposition}
+\begin{proof}
+\emph{Removing cycles.} Draw an arrow from each exterior ridge to each other exterior ridge in the facet it proposes. Call the exterior ridges on directed cycles \emph{deleted} and the other ones \emph{retained}, and delete the proposals of the former. If a ridge is on a directed cycle, then either its ball of radius $2J$ is not a tree or a directed path with $J$ arrows starts there. In $\T^{B,\delta}$ the expected number of such paths from the root is at most $(dx)^J$. By Proposition~\ref{prop:local} and \eqref{eq:sub}, letting $J\to\infty$ after $n\to\infty$, there are $o(D)$ deleted ridges in probability. Let $S_1$ be the multiset of the $m$ core facets and the $q$ retained proposals. In probability $q=xD-o(D)$.
+
+If two ridges propose the same facet they form a cycle. So retained proposals are distinct. The arrows among retained ridges have no cycle. Order the retained ridges and their proposals so that arrows go forward. On these rows the matrix of the retained proposals is triangular with diagonal $\pm1$, and the core columns vanish. Hence the columns of $S_1$ have rank $q+\rk H$, and by Proposition~\ref{prop:rank}, with probability tending to one,
+\begin{equation}\label{eq:defects}
+ j:=|S_1|-\rk S_1\le(\omega(\delta)+o(1))D,\qquad w:=s-\rk S_1\le s-|S_1|+j\le(\omega(\delta)+o(1))D .
+\end{equation}
+
+\emph{Typical outcomes.} Call an outcome of the construction typical if it makes $m$ choices, satisfies \eqref{eq:avail}, \eqref{eq:defects} and $q\ge xD-o(D)$, has $xD+o(D)$ exterior ridges and $yp_kD+o(D)$ core ridges of each capacity $k$, and has $N_H(S_0)=p_H^{B,\delta}D+o(D)$, with error terms tending to zero slowly enough that typical outcomes have probability at least $\frac12$. Fix values of $q$ and $\rk S_1$ such that typical outcomes with these values have probability at least $\frac1{2(D+1)^2}$. Only these outcomes are considered from now on.
+
+\emph{Recovery of the outcome from $S_1$.} Let the \emph{record} consist of the set $E$ of deleted ridges, and the set $U$ of core ridges with an unused slot, with their capacities. The total capacity is $aN+o(D)$ and $am$ slots are used, so $|U|\le a\delta N+o(D)$, and there are at most $\exp(D(\omega(\delta)+o(1)))$ records. We claim that $S_1$ and the record determine which ridges are exterior, all capacities, and the retained proposal of every ridge outside $E$. Start with $S_1$, and as long as there is a ridge outside $E\cup U$ contained in exactly one remaining facet, counted with multiplicity, take the first one in a fixed order, assign this facet to the ridge and remove it. Core ridges outside $U$ have at least two used slots, so they lie in at least two core facets. By induction only retained ridges are chosen, each gets its own proposal, and no core facet is removed: a retained ridge which has not been chosen still has its own proposal, so if it lies in exactly one remaining facet, it is this one. If some proposal remains, then among the ridges with remaining proposals there is one with no arrow from another, by acyclicity. It lies in its own proposal and in no other remaining facet. So the process ends exactly when the core facets are left, with multiplicity. The capacity of a core ridge outside $U$ is then its degree.
+
+Given these data, the sequence of chosen tuples has at most $m!\prod_iK_i!$ possibilities: order the $m$ copies, and at each core ridge assign distinct slots to its facets.
+
+\emph{Counting the multisets.} By typicality the marks and capacities of an outcome have probability at most $\exp(-D[\mathcal H_2(x)+y\mathcal H(p)]+o(D))$, where $\mathcal H_2(x)=-x\log x-y\log y$. Given these, the sequence of tuples has probability $\prod_{j'<m}V_{j'}^{-1}$, the retained proposals are specified with probability $b^{-q}$, and the probabilities of the deleted proposals sum to at most $1$ for given retained ones. Comparing with the probability at least $\frac1{2(D+1)^2}$ of all outcomes considered, the number $\mathcal N$ of multisets $S_1$ that occur satisfies
+\begin{align*}
+ \log\mathcal N\ge{}&D[\mathcal H_2(x)+y\mathcal H(p)]+q\log b+\sum_{j'<m}\log V_{j'}-\log m!-\sum_i\log K_i!-D(\omega(\delta)+o(1)).
+\end{align*}
+Since $\sum_{j'<m}\log(1-j'/N)\ge N\int_0^1\log(1-v)\,dv=-N$ and $\log m!\le m\log m-m+O(\log D)$, we have
+\[
+ \sum_{j'<m}\log V_{j'}-\log m!\ge m\log h+m-aN-o(D)= m\log b+N\bigl(d\log\lambda-d\bigr)-D(\omega(\delta)+o(1)) ,
+\]
+using $h=b\lambda^d$ and $1-a=-d$. Also $\sum_i\log K_i!=yD\,\E_p\log K!+o(D)$. Therefore
+\[
+ \log\mathcal N\ge(m+q)\log b+D\bigl(A_B-\omega(\delta)-o(1)\bigr),\quad
+ A_B=\mathcal H_2(x)+y\bigl[\mathcal H(p)-\E_p\log K!+d\log\lambda-d\bigr].
+\]
+As $B\to\infty$, $\mathcal H(p)-\E_p\log K!$ tends to $\mathcal H(P)-\E_P\log K!=\log Z-a\log\lambda$. Since $Z=y\lambda/x$, the bracket tends to $\log(y/x)-d$, and $A_B\to-\log x-dy=-I$. We set $\eta_B=-A_B-I$.
+
+\emph{From multisets to hypertrees.} From each $S_1$ select a subset whose columns are a basis of the span, of size $\rk S_1=m+q-j$. A given set arises from at most $\binom{M+j-1}j$ multisets, and since $M\le nD$ and $j\le(\omega(\delta)+o(1))D$,
+\[
+ \log\binom{M+j-1}j\le j\log\frac{2enD}j\le j\log n+D(\omega(\delta)+o(1)).
+\]
+We extend each selected set to a hypertree by adding $w$ facets one at a time. If $i$ remain to be added, then for each vertex $v$ at least $i$ facets of the star of $v$ are outside the span of the present set, because the star spans the whole column space. A facet is in $a$ stars, so there are at least $ni/a$ choices. Dividing by the $w!$ orders, each selected set lies in at least $(n/a)^w$ hypertrees, while a hypertree contains at most $\binom sw=\exp(D(\omega(\delta)+o(1)))$ selected sets. The family $\mathcal A_n$ of all hypertrees so obtained satisfies
+\[
+ \log|\mathcal A_n|\ge(m+q)\log b+DA_B-j\log n+w\log n-D(\omega(\delta)+o(1)) .
+\]
+Here $m+q-j+w=s$ exactly, and $(m+q)\log(n/b)=O(D/n)$. This is the bound on $|\mathcal A_n|$. Finally, a member of $\mathcal A_n$ differs from $S_0$ for some typical outcome by deleting $o(D)$ proposals, deleting $j$ facets and adding $w$ facets. By Lemma~\ref{lem:edit} its value of $N_H$ differs from $p_H^{B,\delta}D$ by at most $D(\omega(\delta)+o(1))$.
+\end{proof}
+
+\section{Conclusion of the proofs}\label{sec:end}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+Let $\mu$ be uniform on $\mathcal C_n$, fix $r$ and $H$, and let $\varepsilon>0$. By Proposition~\ref{prop:conc} with $l=s\le D$ and Lemma~\ref{lem:edit},
+\begin{equation}\label{eq:tail}
+ \mu\bigl(|N_H-\E N_H|\ge\varepsilon D\bigr)\le2e^{-\beta D},\qquad\beta=\frac{\varepsilon^2}{2A_H^2}.
+\end{equation}
+By Lemma~\ref{lem:merge} and Proposition~\ref{prop:family} we can choose first $B$ and then $\delta$ such that for all large $n$ every $S\in\mathcal A_n$ has $|N_H(S)/D-p_H|\le\varepsilon$, and $\log|\mathcal A_n|\ge s\log n-D(I+\beta/3)$. By Lemma~\ref{lem:upper}, $\mu(\mathcal A_n)\ge e^{-\beta D/2}$ for large $n$. This exceeds the right-hand side of \eqref{eq:tail}. So some $S\in\mathcal A_n$ satisfies $|N_H(S)-\E N_H|<\varepsilon D$, and $|\E N_H/D-p_H|<2\varepsilon$. By \eqref{eq:tail} again, $|N_H/D-p_H|<3\varepsilon$ outside an event of probability $2e^{-\beta D}$.
+
+The tree $\T_d$ is locally finite, so $\sum_Hp_H=1$ over the countably many finite rooted trees $H$ of radius at most $2r$. Choose a finite set of trees with total probability at least $1-\varepsilon$ and apply the above to each, with small enough error. Two probability measures which nearly agree on a finite set carrying nearly all the mass of one of them are close in total variation. This proves the second statement.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{cor:degree}]
+The generating function of $Q$ is $\frac{e^{\lambda z}-1}{e^\lambda-1}e^{dx(z-1)}$, which gives the formula. The mean of $L$ is $\lambda/(1-e^{-\lambda})=\lambda+x$, so $Q$ has mean $\lambda+ax=a$ by \eqref{eq:lambda}. The mean of $\widehat Q$ is $as/D\to a$. By Theorem~\ref{thm:main}, $\widehat Q_k\to Q_k$ in probability for every $k$. Together with the convergence of the means this implies $W_1(\widehat Q,Q)\to0$ in probability, and in expectation because $W_1(\widehat Q,Q)\le2a$. An exchange of one facet changes the sum of all ridge degree differences by at most $2a$ in absolute value, so $D\,W_1(\widehat Q,Q)$ changes by at most $2a$. Proposition~\ref{prop:conc} with $A=2a$ gives the exponential bound. The inequality $xe^{-dx}>e^{-d}$ is $I=\log x+d(1-x)>0$. To see this, note that $I=\log\frac{\lambda}{1-e^{-\lambda}}-\frac\lambda a$, that the derivative of $v\mapsto\log\frac v{1-e^{-v}}-\frac va$ is $\frac1v-\frac1{e^v-1}-\frac1a$, which is positive on $(0,\lambda)$, and that this function tends to $0$ at $0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{cor:entropy}]
+(i) The relative entropy of $\nu_n$ with respect to $\mu$ is $\log|\mathcal C_n|$ minus the entropy of $\nu_n$, hence $o(D)$. If $\mu(F)\le e^{-cD}$, then $\nu_n(F)\le(o(D)+\log2)/(cD)\to0$ by comparing the two measures on $\{F,F^c\}$. Apply this to the exceptional events in Theorem~\ref{thm:main}. (ii) The sets in question are the bases of a matroid of rank $s$, the truncation of a transversal matroid, and $\mathcal C_n$ is among them. The bound of Lemma~\ref{lem:upper} holds for their number, so the proof of Theorem~\ref{thm:main} applies with the same families $\mathcal A_n$.
+\end{proof}
+
+\section{Numerical illustration}
+
+As a check of the statement, not used in the proof, we sampled uniform hypertrees for $d=2$ by the basis exchange chain: delete a uniform facet, and insert a uniform one among those that restore a basis. The uniform measure is stationary. Linear algebra was done modulo the prime $2^{31}-1$. For finite $n$ the mean degree is $a(1-d/n)$ rather than $a$, so convergence is expected at rate about $1/n$. The observed proportions of ridges in exactly one facet were as follows, averaged over configurations one sweep of $s$ steps apart after a burn-in.
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+$n$ & 12 & 20 & 30 & 44 & limit\\
+configurations & 370 & 130 & 35 & 7 & \\
+\midrule
+leaf proportion & 0.194 & 0.172 & 0.167 & 0.171 & 0.161\\
+standard deviation of one configuration & 0.034 & 0.019 & 0.015 & 0.009 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+The value for the weighted measure is $0.135$. The sampled configurations are correlated, there are few at $n=44$, and the mixing of the chain was not certified. The program is included with the source of this paper.
+
+\section*{Provenance and status}
+
+The arguments, the program and the text were developed by AI systems under Sinity's direction. There has been no independent human review. Searches on 27 December 2026 found no earlier answer to \cite[Problem~6.1]{Mes}. These searches were not exhaustive and no claim of priority is made. For the counting argument see also the companion paper \cite{count}, whose lower bound is reproved here in the form needed.
+
+\begin{thebibliography}{9}\small
+\bibitem{ALOV} N. Anari, K. Liu, S. Oveis Gharan and C. Vinzant, Log-concave polynomials II: high-dimensional walks and an FPRAS for counting bases of a matroid, \emph{Ann.\ of Math.}\ 199 (2024), \arx{1811.01816}.
+\bibitem{EI} N. Anari, V. Jain, F. Koehler, H. T. Pham and T.-D. Vuong, Entropic independence I: modified log-Sobolev inequalities for fractionally log-concave distributions and high-temperature Ising models, \arx{2106.04105}.
+\bibitem{CGM} M. Cryan, H. Guo and G. Mousa, Modified log-Sobolev inequalities for strongly log-concave distributions, \emph{Ann.\ Probab.}\ 49 (2021), \arx{1903.06081}.
+\bibitem{Grimmett} G. R. Grimmett, Random labelled trees and their branching networks, \emph{J. Austral.\ Math.\ Soc.\ Ser.~A} 30 (1980).
+\bibitem{Kalai} G. Kalai, Enumeration of $\mathbb Q$-acyclic simplicial complexes, \emph{Israel J. Math.}\ 45 (1983).
+\bibitem{Lyons} R. Lyons, Random complexes and $\ell^2$-Betti numbers, \emph{J. Topol.\ Anal.}\ 1 (2009), \arx{0811.2933}.
+\bibitem{Mes} A. M\'esz\'aros, The local weak limit of $k$-dimensional hypertrees, \emph{Trans.\ Amer.\ Math.\ Soc.}\ 375 (2022), 6127--6154, \arx{2101.11504}.
+\bibitem{MP} A. M\'esz\'aros and Y. Peled, Product approximations for uniform spanning trees and determinantal processes, \arx{2610.11554}.
+\bibitem{count} Sinity, Counting labelled rational hypertrees and the exponential cost of collapsibility, 2026, \href{https://github.com/Sinity/hypertrees/blob/master/hypertrees.pdf}{github.com/Sinity/hypertrees}.
+\end{thebibliography}
+\end{document}
