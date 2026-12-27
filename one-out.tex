@@ -1,0 +1,199 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{174862}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Sinity},pdftitle={The permanent of a random 1-out complex}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape The permanent of a random 1-out complex}
+\fancyhead[R]{\small Sinity}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pois}{\mathrm{Pois}}
+\newcommand{\Pro}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} The permanent of a random 1-out complex\par}
+\medskip
+{\large Sinity}\qquad 28 December 2026\qquad Research preprint
+\end{center}
+\begin{abstract}
+In the random $1$-out $d$-complex on $n$ vertices every $(d-1)$-face chooses a $d$-face containing it, uniformly and independently. Linial and Peled asked whether the typical permanent of this complex, that is the number of ways to match its $d$-faces to distinct $(d-1)$-faces, can be bounded in terms of its local weak limit. We show that the logarithm of the permanent, divided by the number $D$ of $(d-1)$-faces, converges to a constant which is the integral of a logarithm against a spectral measure of the limiting tree. Deviations have exponentially small probability. The same holds for the number of choices which give the complex, and this determines the entropy of the $1$-out complex up to $o(D)$. The proof applies to every regular linear hypergraph of large degree. In general linear systems the permanent can change by an exponential factor when three columns are replaced, so local convergence alone does not suffice. The additional step is a sum over all complexes, taken before the limit.
+\end{abstract}
+
+\section{Results}
+
+Fix $d\ge2$ and put $a=d+1$. As in \cite{Covers}, a \emph{host} has $D$ \emph{rows} and $M=bD/a$ \emph{columns}. Each column contains $a$ rows, each row lies in $b$ columns, and two rows lie in at most one common column. We let $b\to\infty$, so also $D\to\infty$. The main example is the \emph{simplicial host}, where the rows are the $d$-subsets and the columns the $(d+1)$-subsets of $[n]$, with $D=\binom nd$ and $b=n-d$.
+
+Let every row choose one of its $b$ columns, uniformly and independently. The set $S$ of the chosen columns is the \emph{random $1$-out system}. For a set $S$ of columns let
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $P(S)$ be the number of ways to assign to all columns in $S$ distinct rows, each contained in its column,
+\item $F(S)$ be the number of choice functions, from rows to columns containing them, whose image is exactly $S$.
+\end{itemize}
+So $\Pro(S)=F(S)/b^D$ for the $1$-out law. If $F(S)>0$ then $P(S)\ge1$, and $P(S)$ is the number of maximum matchings of the bipartite incidence graph $G(S)$ of all rows and the columns in $S$. In the simplicial host $P(S)$ is called the permanent of the complex in \cite[Section~5]{LP}.
+
+\paragraph{The limit.} Let $\T$ be the following random tree with a root \cite[Section~4.1]{LP}. Rows are \emph{ordinary} or \emph{spent}, and the root is an ordinary row. An ordinary row has one column below it, the one it chose, which has $d$ ordinary rows below it. In addition every row, ordinary or spent, has $\Pois(d)$ columns below it, each with one spent row, which chose the column, and $d-1$ ordinary rows. Let $\nu_\T$ be the spectral measure of the adjacency operator of $\T$ at the root, let $\eta_d$ be the image of $\E\nu_\T$ under $x\mapsto x^2$, and
+\begin{equation}\label{eq:L}
+ L_d=\int\log x\;d\eta_d(x) .
+\end{equation}
+This is twice the constant $c_d$ of M\'esz\'aros \cite{Mes}, who showed that $\frac12\log\frac ae\le c_d\le\frac12\log a$ and that $c_d$ is the growth rate of the torsion of determinantal hypertrees.
+
+\begin{theorem}\label{thm:main}
+The integral \eqref{eq:L} converges, and $0\le L_d\le\log a$. For every $h>0$ there is $c>0$ such that for large $b$ the random $1$-out system $S$ of every host satisfies
+\[
+ \Pro\Bigl(\Bigl|\frac{\log P(S)}D-L_d\Bigr|>h\ \text{ or }\ \Bigl|\frac{\log F(S)}D-L_d\Bigr|>h\Bigr)\le e^{-cD} .
+\]
+The Shannon entropy of $S$ is $D(\log b-L_d+o(1))$.
+\end{theorem}
+
+This answers the question in the third item of \cite[Section~5]{LP}. In the simplicial host the theorem says that a typical $1$-out complex has permanent $e^{(L_d+o(1))D}$. The entropy also tells how many complexes are typical.
+
+\begin{corollary}\label{cor:typical}
+For $h>0$ there is a family of at most $\exp(D(\log b-L_d+h))$ sets $S$ which has probability $1-e^{-\Omega(D)}$, and every family with probability at least $h$ has at least $\exp(D(\log b-L_d-h))$ members, for large $b$.
+\end{corollary}
+\begin{proof}
+By the theorem, up to an event of probability $e^{-cD}$ we have $\Pro(S)=F(S)b^{-D}=\exp(-D(\log b-L_d)+\xi D)$ with $|\xi|\le h/2$.
+\end{proof}
+
+Linial and Peled asked the question in connection with the number of rational hypertrees. Let
+\[
+ I_a=\max_{v>0}\Bigl(\log\frac v{1-e^{-v}}-\frac va\Bigr) .
+\]
+The number of rational hypertrees on $n$ vertices is $\exp(D(\log b-I_a)+o(D))$ \cite{LL}. M\'esz\'aros and Peled \cite{MP} proved that a determinantal hypertree $W$ can be coupled with $S$ such that they differ in $o(D)$ faces in expectation, and that its entropy is $D(\log b-2c_d+o(1))$. The latter is less than the logarithm of the number of hypertrees by at least a constant times $D$ \cite[Corollary~3]{LL}. So we have the following strict inequality.
+
+\begin{corollary}\label{cor:gap}
+$L_d>I_{d+1}$ for every $d\ge2$. So the typical $1$-out complexes of Corollary~\ref{cor:typical}, and the typical determinantal hypertrees, are fewer than the rational hypertrees by a factor $e^{-\Omega(D)}$.
+\end{corollary}
+
+In particular an estimate for the number of hypertrees which is based only on typical $1$-out complexes cannot give the correct exponential rate. The following numbers come from the cavity recursion for matchings \cite{BLS} on a random graph with the local limit $\T$. They are numerical estimates and are not used in proofs.
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{}}\toprule
+$d$ & $\log\frac ae$ & $I_a$ & $L_d$ (estimate) & $\log a$\\\midrule
+$2$ & $0.0986$ & $0.1726$ & $0.19$ & $1.0986$\\
+$3$ & $0.3863$ & $0.4086$ & $0.43$ & $1.3863$\\
+$4$ & $0.6094$ & $0.6169$ & $0.63$ & $1.6094$\\
+$5$ & $0.7918$ & $0.7944$ & $0.81$ & $1.7918$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Why local convergence does not suffice.} For $0<\varepsilon<1$ consider the smoothed count
+\begin{equation}\label{eq:Z}
+ Z_\varepsilon(S)=\sum_J(1-\varepsilon)^{|J|}\varepsilon^{D-|J|} ,
+\end{equation}
+where $J$ runs over all matchings of $G(S)$. It is well known that $\frac1D\log Z_\varepsilon$ is continuous under local convergence. The same function is used in \cite[Section~5]{MP}. But $P$ is not continuous, even if all systems are linear and can be matched.
+
+\begin{proposition}\label{prop:example}
+For every $N\ge9$ divisible by $3$ there are two linear systems with $N+28$ rows and $N+28$ columns of size $3$ which differ in three columns, such that one has at least $2^{N/3}24^4$ perfect matchings and the other one has $24^4$.
+\end{proposition}
+\begin{proof}
+A Fano plane, for example the translates of $\{0,1,3\}$ modulo $7$, has seven rows and seven columns, and $24$ perfect matchings. Take four disjoint Fano planes and the columns $e_i=\{i,i+1,i+3\}$ for $i\in\mathbb Z/N$. The six differences $\pm1,\pm2,\pm3$ are distinct modulo $N$, so the system is linear. The columns $e_i,e_{i+1},e_{i+2}$ can be matched to the rows $i+1,i+2,i+3$ in the order $(i+1,i+2,i+3)$ or $(i+3,i+1,i+2)$. Use this for $i=0,3,6,\dots$ to get $2^{N/3}$ matchings.
+
+For the second system represent $\mathbb Z/N$ by $0,\dots,N-1$. The columns $e_{N-3},e_{N-2},e_{N-1}$ contain four entries $i+1$ or $i+3$ which are at least $N$ before reduction. Replace these four entries by rows of the four planes, one in each plane. The system is still linear. In a perfect matching the seven columns of each plane use all its rows. So row $0$ can only be matched to $e_0$, then row $1$ only to $e_1$, and so on.
+\end{proof}
+
+So the coupling in \cite{MP} with $o(D)$ changes does not by itself give information about $P$. In the other direction $P$ is easily bounded by $Z_\varepsilon$. For the lower bound on $P$ we use the law of $S$. The mean of $Z_\varepsilon(S)/F(S)$ is a sum over all $S$ in which $F$ cancels, and this sum can be estimated directly.
+
+\section{The smoothed count}\label{sec:smooth}
+
+\begin{proposition}\label{prop:smooth}
+For every $\varepsilon\in(0,1)$ put $\zeta_\varepsilon=\int\log(\varepsilon+(1-\varepsilon)x)\,d\eta_d(x)$. Then $\frac1D\E\log Z_\varepsilon(S)\to\zeta_\varepsilon$ as $b\to\infty$, uniformly over hosts, and for $u>0$
+\[
+ \Pro\bigl(|\log Z_\varepsilon(S)-\E\log Z_\varepsilon(S)|>uD\bigr)\le2\exp(-2u^2D/C_\varepsilon^2),\qquad C_\varepsilon=\log\Bigl(1+\frac{a(1-\varepsilon)}\varepsilon\Bigr) .
+\]
+\end{proposition}
+
+The rest of this section is the proof. The first part can also be derived from \cite[Theorem~4, Theorem~13 and Lemma~26]{MP}. We give a direct proof, which does not use determinantal measures.
+
+\paragraph{Concentration.} Let $S'=S\cup\{e\}$. Deleting the edge at $e$, if there is one, maps the matchings of $G(S')$ to those of $G(S)$. A matching of $G(S)$ has at most $a$ preimages other than itself, each with the weight multiplied by $\frac{1-\varepsilon}\varepsilon$. So $1\le Z_\varepsilon(S')/Z_\varepsilon(S)\le1+a\frac{1-\varepsilon}\varepsilon$. A change of the choice of one row removes at most one column from $S$ and adds at most one. The first step lowers $\log Z_\varepsilon$ by at most $C_\varepsilon$ and the second one raises it by at most $C_\varepsilon$. So the change is at most $C_\varepsilon$ in absolute value, and the bounded difference inequality gives the claim.
+
+\paragraph{Local limit.} Let $o$ be a uniform row, independent of the choices. \emph{For every $k$ the ball of radius $2k$ around $o$ in $G(S)$ converges in law to that of $\T$ around the root, uniformly over hosts.} Explore the graph from $o$, row by row in the order of the distance, and stop if more than $h$ rows are discovered. To process a row $i$, reveal its choice, if it is not known, and ask for every other row which shares a column with $i$ whether it chose this column. Reveal the choice of a row only by the answers to such questions. Given the past, the choice of a row that is still unknown is uniform on a list of at least $b-h$ columns, since each processed row excludes at most one column by linearity. At most $h$ columns through $i$ contain another discovered row. The probability that any of them is newly found to be in $S$ is $O_h(1/b)$. The other columns through $i$ have disjoint sets of $d$ undiscovered rows. In each of these the $d$ answers are positive independently with probabilities between $\frac1b$ and $\frac1{b-h}$. So two positive answers for one column occur with probability $O_h(1/b)$ in total, and the number of columns with one positive answer converges to $\Pois(d)$. If the choice of $i$ was not known, it adds one more column, which is new and not chosen by its other rows except with probability $O_h(1/b)$. A row whose choice was found while its parent column was discovered is spent, and all others are ordinary. This is the description of $\T$. The tree $\T$ is locally finite, so the probability of stopping within a fixed distance tends to $0$ as $h\to\infty$.
+
+\paragraph{Matchings and path trees.} For a finite graph $G$ and a vertex $v$ let $\mathcal P_v(G)$ be the tree of all simple paths in $G$ starting at $v$, where a path is joined to its extensions by one edge. Its root is the path of length zero. Let $\nu_{G,v}$ be the spectral measure of $\mathcal P_v(G)$ at the root. Let $f_G(t)=\sum_Jt^{|J|}$ be the generating function of the matchings. The following identity goes back to Godsil \cite{Godsil}. \emph{If $G$ is bipartite and $V$ is one side, then}
+\begin{equation}\label{eq:godsil}
+ \log f_G(t)=\sum_{v\in V}\int\log(1+tx^2)\,d\nu_{G,v}(x)\qquad(t\ge0).
+\end{equation}
+Indeed $\pi_v(G)=f_{G-v}(t)/f_G(t)$ is the probability that $v$ is not covered by a random matching with weights $t^{|J|}$. Splitting $f_G$ according to the partner of $v$ we get
+\[
+ \pi_v(G)=\Bigl(1+t\sum_{u\sim v}\pi_u(G-v)\Bigr)^{-1} .
+\]
+The entry at the root of $(1-i\sqrt t\,A)^{-1}$, with the adjacency matrix $A$ of the path tree, satisfies the same recursion by the Schur complement formula. So it is equal to $\pi_v(G)$. Taking the real part, $\pi_v(G)=\int(1+tx^2)^{-1}d\nu_{G,v}(x)$. Now $tf_G'(t)/f_G(t)$ is the expected size of the random matching, that is $\sum_{v\in V}(1-\pi_v(G))=\sum_{v\in V}\int\frac{tx^2}{1+tx^2}d\nu_{G,v}(x)$. Divide by $t$ and integrate.
+
+\paragraph{Convergence.} Let $V$ be the set of rows, and let $\bar\nu_b$ be the mean of $\nu_{G(S),o}$ over $S$ and $o$. The ball of radius $2k$ in the path tree at $o$ is determined by the ball of radius $2k$ in $G(S)$, and is isomorphic to it if the latter is a tree. So the path trees converge locally in law to $\T$. The adjacency operator of $\T$ is almost surely essentially self-adjoint on the functions with finite support \cite[Lemma~14]{MP}, \cite{LPphase}. In this case spectral measures at the root are continuous under local convergence: for $\operatorname{Im}z\ne0$ the vectors $(z-A)g$ with $g$ of finite support are dense, and if $(z-A)g$ is close to the indicator of the root in $\T$, then the same is true in every graph which agrees with $\T$ on a large ball, so that the resolvents at the root are close. Hence $\bar\nu_b\to\E\nu_\T$ weakly. Moreover $\int x^2d\nu_{G,o}$ is the degree of $o$, whose mean is $a\E|S|/D\le a$. As $\log(1+tx^2)=o(x^2)$ for $x\to\infty$, \eqref{eq:godsil} gives
+\[
+ \frac1D\E\log f_{G(S)}(t)=\int\log(1+tx^2)\,d\bar\nu_b(x)\to\int\log(1+tx)\,d\eta_d(x) .
+\]
+With $t=\frac{1-\varepsilon}\varepsilon$ we have $Z_\varepsilon=\varepsilon^Df_{G(S)}(t)$, and Proposition~\ref{prop:smooth} follows.\qed
+
+\section{Removing the smoothing}
+
+\paragraph{Repeated choices.} Let $q=D-|S|$. It is at most the number of pairs of rows which choose the same column, so $\E q\le M\binom a2b^{-2}=\frac{dD}{2b}$. A change of one choice changes $q$ by at most $1$. So for $\delta>0$ and large $b$
+\begin{equation}\label{eq:q}
+ \Pro(q>\delta D)\le e^{-\delta^2D/2} .
+\end{equation}
+
+\begin{lemma}\label{lem:PF}
+If $F(S)>0$, then $a^{-q}P(S)\le F(S)\le P(S)\bigl(\tfrac{aD}q\bigr)^q$, where the last factor is $1$ for $q=0$.
+\end{lemma}
+\begin{proof}
+Consider pairs of a choice function with image $S$ and a set of representatives, that is one row for each column in $S$ among the rows that chose it. The representatives form a matching counted by $P(S)$. If the columns are chosen by $m_e\ge1$ rows, then $\sum(m_e-1)=q$, and there are $\prod m_e\le\prod a^{m_e-1}=a^q$ sets of representatives. Conversely let a matching counted by $P(S)$ be given. The $q$ rows which are not in it can choose any columns of $S$ containing them. Each has at least one since $F(S)>0$. The number of choices is at most the product of their degrees in $G(S)$, which is at most $(aD/q)^q$, since the sum of the degrees is $a|S|\le aD$. So the number of pairs is between $F(S)$ and $a^qF(S)$, and between $P(S)$ and $P(S)(aD/q)^q$.
+\end{proof}
+
+\begin{lemma}\label{lem:sum}
+If $b\ge2a$, then $\displaystyle\E\frac{Z_\varepsilon(S)}{F(S)}\le(D+1)\,e^{2D\sqrt{\varepsilon/a}}$ for the random $1$-out system.
+\end{lemma}
+\begin{proof}
+Since $\Pro(S)=F(S)b^{-D}$, the mean is at most $b^{-D}\sum_{|S|\le D}Z_\varepsilon(S)$. Write this as a sum over $j$ and over the pairs of a matching $J$ with $D-j$ edges and a set $S$ containing the $D-j$ columns of $J$. There are at most $\binom Djb^{D-j}$ matchings $J$, and $S$ arises by adding at most $j$ columns. The number of ways is at most $\sum_{i\le j}\binom Mi\le(D+1)\binom Mj$, since $M\ge2D$. So the mean is at most
+\[
+ (D+1)\sum_{j=0}^D\binom Djb^{-j}\varepsilon^j\binom Mj\le(D+1)\sum_{j\ge0}\frac{D^j}{j!}\cdot\frac{(\varepsilon M/b)^j}{j!}\le(D+1)\Bigl(\sum_{j\ge0}\frac{(D\sqrt{\varepsilon/a})^j}{j!}\Bigr)^2 .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\emph{The constant.} A matching counted by $P(S)\ge1$ has $D-q$ edges, so
+\begin{equation}\label{eq:ZP}
+ Z_\varepsilon(S)\ge P(S)(1-\varepsilon)^{D-q}\varepsilon^q .
+\end{equation}
+With $\E q=O(D/b)$ and Proposition~\ref{prop:smooth} we get $\zeta_\varepsilon\ge\log(1-\varepsilon)$. For $x\ge1$ we have $0\le\log(\varepsilon+(1-\varepsilon)x)\le\log x\le x$, and $\int x\,d\eta_d\le a$. For $x<1$ the integrand decreases to $\log x$ as $\varepsilon\downarrow0$. So by monotone and dominated convergence $\zeta_\varepsilon\to\int\log x\,d\eta_d$, where the integral of the negative part is finite, since $\zeta_\varepsilon\ge\log(1-\varepsilon)$. Therefore $L_d$ is well defined, $\zeta_\varepsilon\to L_d$ and $L_d\ge0$. By Jensen's inequality $L_d\le\log\int x\,d\eta_d\le\log a$.
+
+\emph{Deviations.} Let $0<h<1$. Choose $\varepsilon$ such that $|\zeta_\varepsilon-L_d|$, $-\log(1-\varepsilon)$ and $2\sqrt{\varepsilon/a}$ are less than $\frac h8$, then $\delta\in(0,1)$ such that $\delta\log\frac1\varepsilon$ and $\delta\log\frac a\delta$ are less than $\frac h8$. For large $b$ each of the following events fails with probability $e^{-\Omega(D)}$:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $|\frac1D\log Z_\varepsilon(S)-L_d|\le\frac h4$, by Proposition~\ref{prop:smooth};
+\item $q\le\delta D$, by \eqref{eq:q};
+\item $\log F(S)\ge\log Z_\varepsilon(S)-(2\sqrt{\varepsilon/a}+\frac h8)D$, by Lemma~\ref{lem:sum} and Markov's inequality.
+\end{itemize}
+Assume that they hold. The function $y\mapsto y\log\frac ay$ is increasing on $(0,1]$, since $a\ge3$. So by Lemma~\ref{lem:PF} $\log P$ and $\log F$ differ by at most $\delta\log\frac a\delta\cdot D\le\frac h8D$. By \eqref{eq:ZP}, $\log P\le\log Z_\varepsilon+\frac h4D$. Together
+\[
+ L_d-\tfrac h4-\tfrac h4-\tfrac h8\le\tfrac1D\log P(S),\ \tfrac1D\log F(S)\le L_d+\tfrac h4+\tfrac h4+\tfrac h8 .
+\]
+
+\emph{Entropy.} The entropy is $-\E\log(F(S)b^{-D})=D\log b-\E\log F(S)$. Since $1\le F(S)\le\prod_i\deg_{G(S)}(i)\le a^D$, the first claim implies $\frac1D\E\log F(S)\to L_d$.
+\end{proof}
+
+\paragraph{Status.} AI systems developed, wrote and reviewed this work under Sinity's direction. No human has reviewed it independently. The proofs are written proofs and have not been formalized. A program in the repository computes the estimates in the table and counts the matchings in Proposition~\ref{prop:example} for $N\le18$. The smoothing by partial matchings and the limit of the smoothed count are known methods, see \cite{BLS,MP}. In a literature search on 27 and 28 December 2026 we found no earlier limit for the permanent itself. The search was not exhaustive.
+
+\begin{thebibliography}{9}\small
+\bibitem{BLS} C. Bordenave, M. Lelarge and J. Salez, Matchings on infinite graphs, \emph{Probab.\ Theory Related Fields} 157 (2013), 183--208, \arx{1102.0712}.
+\bibitem{Godsil} C. D. Godsil, Matchings and walks in graphs, \emph{J. Graph Theory} 5 (1981), 285--297.
+\bibitem{LPphase} N. Linial and Y. Peled, On the phase transition in random simplicial complexes, \emph{Ann.\ of Math.}\ 184 (2016), 745--773, \arx{1410.1281}.
+\bibitem{LP} N. Linial and Y. Peled, Enumeration and randomized constructions of hypertrees, \emph{Random Structures Algorithms} 55 (2019), 677--695, \arx{1801.02423}.
+\bibitem{Mes} A. M\'esz\'aros, The homology torsion growth of determinantal hypertrees, \emph{Math.\ Ann.}\ 395 (2026).
+\bibitem{MP} A. M\'esz\'aros and Y. Peled, Product approximations for uniform spanning trees and determinantal processes, 2026, \arx{2610.11554}.
+\bibitem{Covers} Sinity, \href{https://github.com/Sinity/hypertrees/blob/master/covers.pdf}{Covers and connected covers in regular linear hypergraphs}, 2026.
+\bibitem{LL} Sinity, \href{https://github.com/Sinity/hypertrees/blob/master/local-limit.pdf}{The local limit of uniform rational hypertrees}, 2026.
+\end{thebibliography}
+\end{document}
