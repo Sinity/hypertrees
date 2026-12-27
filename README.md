@@ -14,6 +14,9 @@ sets of faces without redundancy that need not span.
 | [The local limit of uniform rational hypertrees](local-limit.pdf) ([source](local-limit.tex)) | What does a uniform hypertree look like near a typical face? Is there a local limit, as Mészáros asked in [Problem 6.1](https://arxiv.org/pdf/2101.11504v3#page=26)? | Yes, for every fixed *d* ≥ 2. The limit is an explicit two-type branching tree, different from the limit for the torsion-weighted measure. |
 | [Uniform simplicial forests beyond the homology threshold](forests.pdf) ([source](forests.tex)) | How many forests have a given number of faces, and what does a uniform one look like? | The exponential constant and the local limit at every density up to that of a hypertree. From the threshold of [Linial and Peled](https://arxiv.org/abs/1410.1281) on, a uniform forest contains a core of positive density that cannot be collapsed. Its size is determined. |
 | [Uniform cubical trees and the probability of collapse](cubes.pdf) ([source](cubes.tex)) | The same questions for faces of the *n*-dimensional cube. How likely is a uniform tree to be collapsible? | The exponential constant and the local limit for every fixed dimension. Collapse is exponentially rare for *k* ≥ 3. For squares it is rare too, but at a strictly slower rate, and a uniform tree has much 2-torsion. |
+| [Covers and connected covers](covers.pdf) ([source](covers.tex)) | Take as many random triangles as a hypertree has, and suppose that no edge is isolated. Is there a substantial chance to get a hypertree, as Kalai [asked in 2008](https://gilkalai.wordpress.com/2008/07/06/from-helly-to-cayley-iv-probability-questions/)? | No, for every *d* ≥ 2 the probability is exponentially small with an explicit constant, even if we also require that the complex is connected through its (*d*−1)-faces. The paper counts covers and connected covers in general regular linear hypergraphs. |
+| [The torsion of uniform hypertrees](torsion.pdf) ([source](torsion.tex)) | How large is the finite homology group of a uniform hypertree? [Mészáros](https://arxiv.org/abs/2506.14694) answered this for the torsion-weighted measure. | It is smaller by an exponential factor than under the weighted measure. The exact upper edge on the exponential scale is found. The typical size stays open. |
+| [The permanent of a random 1-out complex](one-out.pdf) ([source](one-out.tex)) | Every edge chooses a triangle containing it. Is the typical number of ways to match the chosen triangles back to edges determined by the local limit, as [Linial and Peled](https://arxiv.org/abs/1801.02423v1) asked? | Yes on the exponential scale, in every dimension. The constant is an integral against a spectral measure of the limiting tree. |
 | [Counting labelled rational hypertrees and the exponential cost of collapsibility](hypertrees.pdf) ([source](hypertrees.tex)) | How many hypertrees are there, and how many can be collapsed ([Linial and Peled](https://arxiv.org/abs/1801.02423v1), Conjecture 1.3 and Question 1.6)? | The exponential constant of the count, and an exponentially small bound on the fraction that collapse. The exact decay rate stays open. |
 
 ## An example
@@ -26,7 +29,9 @@ samples uniform hypertrees by a basis-exchange chain for comparison
 0.7163… of all edges. [`forests/sample.py`](computations/forests/sample.py) does the same for
 forests with fewer triangles, and [`forests/check.py`](computations/forests/check.py) checks the
 formulas of the forest paper numerically. [`cubes/check.py`](computations/cubes/check.py) verifies a
-configuration of twenty squares used for torsion and counts the square trees of the 4-cube. The programs need Python with NumPy. The proofs do not use them.
+configuration of twenty squares used for torsion and counts the square trees of the 4-cube.
+[`covers/check.py`](computations/covers/check.py), [`torsion/check.py`](computations/torsion/check.py) and
+[`one-out/check.py`](computations/one-out/check.py) check finite identities of the other papers and compute their numerical tables. The programs need Python with NumPy. The proofs do not use them.
 
 ## Proof status
 

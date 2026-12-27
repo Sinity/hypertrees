@@ -1,0 +1,253 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{174862}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Sinity},pdftitle={The torsion of uniform hypertrees}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape The torsion of uniform hypertrees}
+\fancyhead[R]{\small Sinity}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pois}{\mathrm{Pois}}
+\newcommand{\Pro}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\U}{\mathsf U}\newcommand{\W}{\mathsf W}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} The torsion of uniform hypertrees\par}
+\medskip
+{\large Sinity}\qquad 28 December 2026\qquad Research preprint
+\end{center}
+\begin{abstract}
+A rational hypertree of dimension $d\ge2$ has a finite homology group $H_{d-1}$. M\'esz\'aros proved that the order of this group grows as $\exp((c_d+o(1))D)$, where $D=\binom nd$, if a hypertree on $n$ vertices is chosen with probability proportional to the square of this order. We study the uniform measure. With probability exponentially close to one the order is at most $\exp(\frac12(I-g)D)$ for a uniform hypertree and at least $\exp(\frac12(I+g)D)$ for a weighted one, where $I$ is the constant in the number of hypertrees and $g$ is any constant below an explicit positive one. For the uniform measure we find the exact upper edge on the exponential scale: there is $h_d\ge0$, an integral of a logarithm against the spectral measure of the local limit, such that an order above $\exp(\frac12(h_d+\varepsilon)D)$ has probability $e^{-\Omega(D)}$, and orders of the form $\exp(\frac12(h_d\pm\varepsilon)D)$ have probability $e^{-o(D)}$. This is also the largest order that can be reached from a typical hypertree by exchanging a small proportion of the facets. We do not know the typical order.
+\end{abstract}
+
+\section{Results}
+
+Fix $d\ge2$ and put $a=d+1$. Let
+\[
+ D=\binom nd,\qquad M=\binom n{d+1},\qquad s=\binom{n-1}d=D-\binom{n-1}{d-1} .
+\]
+A \emph{rational hypertree} is a set $S$ of $s$ facets, that is of $(d+1)$-subsets of $[n]$, whose columns in the signed boundary matrix $\partial=\partial_d$ are linearly independent over $\mathbb Q$. The $d$-subsets are called \emph{ridges}. Together with all sets of at most $d$ vertices, $S$ is a $\mathbb Q$-acyclic complex, and $H_{d-1}(S;\mathbb Z)$ is finite. Let
+\[
+ X(S)=2\log|H_{d-1}(S;\mathbb Z)| .
+\]
+Let $\U$ be the uniform measure on the set of all rational hypertrees and $\W$ the measure with weights $e^{X(S)}$. The latter was introduced by Kalai \cite{Kalai}, who proved
+\begin{equation}\label{eq:kalai}
+ \sum_Se^{X(S)}=n^{\binom{n-2}d} ,
+\end{equation}
+and it is a determinantal measure \cite{Lyons}. The number of hypertrees is $\exp(D(\log n-I)+o(D))$ \cite{LL}, where
+\begin{equation}\label{eq:I}
+ I=\max_{v>0}\Bigl(\log\frac v{1-e^{-v}}-\frac va\Bigr)>0 .
+\end{equation}
+Since $(D-\binom{n-2}d)\log n=o(D)$, we have uniformly in $S$
+\begin{equation}\label{eq:ratio}
+ \log\frac{\W(S)}{\U(S)}=X(S)-ID+o(D) .
+\end{equation}
+M\'esz\'aros \cite{Mes2} proved that $X/D\to2c_d$ in probability under $\W$, for a constant $c_d$ with $\frac12\log\frac ae\le c_d\le\frac12\log a$. Put
+\[
+ \delta=e^{I-d}-e^{-d},\qquad g=\frac{2\delta^2}{a^2} .
+\]
+
+\begin{theorem}\label{thm:gap}
+For every $\varepsilon>0$ there is $c>0$ such that for large $n$
+\[
+ \U\bigl(X\ge(I-g+\varepsilon)D\bigr)\le e^{-cD},\qquad \W\bigl(X\le(I+g-\varepsilon)D\bigr)\le e^{-cD} .
+\]
+In particular $2c_d\ge I+g$.
+\end{theorem}
+
+So, whatever the coupling, the group of a weighted hypertree is larger than that of a uniform one by a factor of at least $\exp((g-\varepsilon)D)$, up to an event of exponentially small probability. The idea is that by \eqref{eq:ratio} the torsion is the likelihood ratio of the two measures, and these can be distinguished by the number of ridges that lie in exactly one facet. The lower bound for $c_d$ improves $\frac12\log\frac ae$, since $I>\log a-1$.
+
+For the second theorem let $\T_d$ be the local limit of a uniform hypertree \cite[Theorem~1]{LL}. This is a random tree with a root whose vertices are ridges and facets. It describes the incidence graph of $S$ near a uniform ridge. Let $\nu$ be the spectral measure of its adjacency operator at the root, $\eta$ the image of $\E\nu$ under $x\mapsto x^2$, and
+\[
+ h_d=\int\log x\;d\eta(x) .
+\]
+
+\begin{theorem}\label{thm:edge}
+The integral converges, and $0\le h_d\le I-g$. For every $\varepsilon>0$ there is $c>0$ such that for large $n$
+\[
+ \U\bigl(X\ge(h_d+\varepsilon)D\bigr)\le e^{-cD}\qquad\text{and}\qquad\U\bigl(|X-h_dD|<\varepsilon D\bigr)\ge e^{-\varepsilon D} .
+\]
+Moreover for every $\varepsilon>0$ and every sufficiently small $\kappa>0$, with $\U$-probability tending to one as $n\to\infty$,
+\[
+ \Bigl|\max\bigl\{X(S'):\ |S\setminus S'|\le\kappa D\bigr\}-h_dD\Bigr|\le\varepsilon D ,
+\]
+where $S'$ runs over rational hypertrees.
+\end{theorem}
+
+The theorem does not say that $X/D\to h_d$ under $\U$. The typical value may be smaller. In terms of the eigenvalues $\lambda_i$ of $\partial_S^{\mathsf T}\partial_S$, where $\partial_S$ consists of the columns in $S$, the question is whether $\frac1D\sum_{\lambda_i<t}\log\frac1{\lambda_i}$ becomes small as $t\to0$. A few exponentially small eigenvalues can prevent this. For the measure $\W$ they do not occur, and the method gives the following addition to the theorem of M\'esz\'aros.
+
+\begin{theorem}\label{thm:weighted}
+For every $\varepsilon>0$ there is $c>0$ such that $\W(|X-2c_dD|\ge\varepsilon D)\le e^{-cD}$ for large $n$.
+\end{theorem}
+
+The following table contains numerical estimates of $h_d$ and $2c_d$. They were obtained from the cavity recursion for matchings \cite{BLS} on random graphs with the local limits of the two measures, see Section~\ref{sec:shift}. They are not used in proofs. They suggest that $h_d>0$, which we do not prove here.
+\begin{center}\small
+\begin{tabular}{@{}cccccc@{}}\toprule
+$d$ & $\log\frac ae$ & $I$ & $g$ & $h_d$ (estimate) & $2c_d$ (estimate)\\\midrule
+2 & 0.0986 & 0.17265 & $1.4\cdot10^{-4}$ & 0.16 & 0.19\\
+3 & 0.3863 & 0.40864 & $7.9\cdot10^{-5}$ & 0.40 & 0.43\\
+4 & 0.6094 & 0.61688 & $2.0\cdot10^{-5}$ & 0.61 & 0.63\\
+5 & 0.7918 & 0.79436 & $3.7\cdot10^{-6}$ & 0.79 & 0.81\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Kahle, Lutz, Newman and Parsons \cite{KLNP} studied the torsion of uniform $\mathbb Q$-acyclic complexes in experiments and formulated conjectures of Cohen--Lenstra type for its Sylow subgroups. Our results concern only the order of the group on the exponential scale.
+
+\section{The gap}
+
+\paragraph{Concentration.} Let $\ell(S)$ be the number of ridges which lie in exactly one facet of $S$. \emph{If $S$ and $S'=S\setminus\{e\}\cup\{f\}$ are rational hypertrees, then $|\ell(S)-\ell(S')|\le a$.} Indeed every hypertree contains each ridge in some facet, since no row of $\partial$ vanishes. A ridge which is counted for $S'$ and not for $S$ lies in $e$, and one which is counted for $S$ and not for $S'$ lies in $f$.
+
+Let $G$ be a real function on the set of hypertrees which changes by at most $A$ when one facet is exchanged. Then for $\mathsf V=\U$ or $\W$ and $u>0$
+\begin{equation}\label{eq:conc}
+ \mathsf V(G-\E_{\mathsf V}G\ge uD)\le\exp\Bigl(-\frac{2u^2D}{A^2}\Bigr),
+\end{equation}
+and the same bound holds for $-G$. For $\U$ this is \cite[Proposition~4]{LL}, since the hypertrees are the bases of a matroid of rank $s\le D$. The proof there applies to $\W$ as well. It uses only that the logarithm of the generating polynomial $\sum_S\W(S)\prod_{i\in S}x_i$ is concave for $x>0$, and that the same is true for the measures which arise when some elements of $S$ are prescribed. Let $v_i$ be the columns of $\partial$ in an orthonormal basis of the column space. By the formula of Cauchy and Binet and \eqref{eq:wX} below, the polynomial is a multiple of $\det H(x)$ with $H(x)=\sum_ix_iv_iv_i^{\mathsf T}$, and the second derivative of $\log\det H$ in a direction $y$ is $-\operatorname{tr}\bigl((H^{-1}H(y))^2\bigr)\le0$, since $H^{-1}H(y)$ is similar to a symmetric matrix. If the elements of $J$ are prescribed, replace the $v_i$ by their projections to the orthogonal complement of $\{v_i:i\in J\}$. For determinantal measures inequalities of this kind, with other constants, are due to Pemantle and Peres \cite{PP}.
+
+\paragraph{Means.} Under $\U$, $\frac1D\ell\to e^{I-d}$ in probability \cite[Corollary~2]{LL}. In the notation there the limit is $xe^{-dx}$, and $I=\log x+d(1-x)$. Under $\W$, $\frac1D\ell\to e^{-d}$. In fact the local limit of M\'esz\'aros \cite{Mes1} has a root with $1+\Pois(d)$ facets. So also the means converge.
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+Let $0<\rho<\delta$, and let $E$ be the event $\ell\ge(e^{I-d}-\rho)D$. Then $\U(E^c)\le e^{-cD}$ for some $c>0$ by \eqref{eq:conc}, and $\W(E)\le\exp(-\frac{2(\delta-\rho)^2}{a^2}D+o(D))$. By \eqref{eq:ratio}
+\[
+ \U\bigl(E\cap\{X\ge(I-g+\varepsilon)D\}\bigr)\le e^{(g-\varepsilon)D+o(D)}\,\W(E) .
+\]
+For small $\rho$ this is at most $e^{-\varepsilon D/2}$ for large $n$. For the second claim let $E'$ be the event $\ell\le(e^{-d}+\rho)D$. Then $\W(E'^c)\le e^{-cD}$, $\U(E')\le\exp(-\frac{2(\delta-\rho)^2}{a^2}D+o(D))$ and
+\[
+ \W\bigl(E'\cap\{X\le(I+g-\varepsilon)D\}\bigr)\le e^{(g-\varepsilon)D+o(D)}\,\U(E') .
+\]
+The bound for $c_d$ follows from the convergence $X/D\to2c_d$ under $\W$. Finally $I>\log a-1$, by taking $v=a$ in \eqref{eq:I}.
+\end{proof}
+
+\section{A positive shift}\label{sec:shift}
+
+For a set $B$ of facets let $G_B=\partial_B^{\mathsf T}\partial_B$, and let $w(S)=\det G_S$ for a hypertree $S$. On the space of all ridge chains $\partial_d\partial_d^{\mathsf T}+\partial_{d-1}^{\mathsf T}\partial_{d-1}=n$. On the image of $\partial_d$, which has dimension $s$, the second term vanishes, so
+\begin{equation}\label{eq:n}
+ \partial_d\partial_d^{\mathsf T}=n\qquad\text{on }\operatorname{im}\partial_d .
+\end{equation}
+By the formula of Cauchy and Binet $\sum_Sw(S)=n^s$, and $w(S)$ is proportional to $e^{X(S)}$ \cite{Kalai}. With \eqref{eq:kalai}
+\begin{equation}\label{eq:wX}
+ \log w(S)=X(S)+\binom{n-2}{d-1}\log n=X(S)+o(D),\qquad\W(S)=n^{-s}w(S) .
+\end{equation}
+For $t>0$ let $w_t(S)=\det(G_S+t)$. Since $G_S$ is an invertible integer matrix with diagonal entries $a$,
+\begin{equation}\label{eq:trivial}
+ 1\le w(S)\le w_t(S)\le(a+t)^s .
+\end{equation}
+
+\begin{lemma}\label{lem:shift}
+Let $\mathsf V$ be $\U$ or $\W$. There is a function $F_{\mathsf V}$ on $(0,\infty)$ such that for all $t,u>0$
+\[
+ \mathsf V\bigl(|\log w_t(S)-F_{\mathsf V}(t)D|\ge uD\bigr)\le e^{-cD}
+\]
+with $c=c(t,u)>0$ and large $n$. $F_{\mathsf V}$ is increasing and has a limit $F_{\mathsf V}(0+)\ge0$. For $\mathsf V=\U$ this limit is $h_d$, and the integral defining $h_d$ converges.
+\end{lemma}
+\begin{proof}
+We have $w_t(S)=t^{s-D}\det(t+\partial_S\partial_S^{\mathsf T})$. Adding a column $v$ to $\partial_S$ multiplies the last determinant by $1+v^{\mathsf T}(t+\partial_S\partial_S^{\mathsf T})^{-1}v\in[1,1+\frac at]$. So an exchange changes $\log w_t$ by at most
+\begin{equation}\label{eq:Ct}
+ C_t=\log(1+a/t) ,
+\end{equation}
+and by \eqref{eq:conc} it suffices to show that the means of $\frac1D\log w_t$ converge. Let $\mathbf A$ be the matrix $\bigl(\begin{smallmatrix}0&\partial_S\\\partial_S^{\mathsf T}&0\end{smallmatrix}\bigr)$, a signed adjacency matrix of the incidence graph. For a uniform ridge $o$ let $\bar\nu_n$ be the mean, over $S$ and $o$, of the spectral measure of $\mathbf A$ at $o$. Then
+\[
+ \tfrac1D\E\log\det(t+\partial_S\partial_S^{\mathsf T})=\int\log(t+x^2)\,d\bar\nu_n(x) .
+\]
+The incidence graph around $o$ converges locally in law to a random tree. On a tree the signs do not change the spectral measure at the root, by conjugation with a diagonal matrix. The adjacency operator of the limit is almost surely essentially self-adjoint, by the argument of \cite[Claim~3.3]{LPphase}. In fact facets have $d$ children, and the numbers of children of ridges have Poisson tails, uniformly over the types. So there is a $B$ such that the expected number of grandchildren of a ridge, counted only if it has more than $B$ children, is less than one for every type. By comparison with a subcritical branching process, almost surely every ball around the root lies in a finite subtree whose boundary consists of ridges with at most $B$ children. This is what the argument requires. Hence $\bar\nu_n$ converges weakly to the mean spectral measure of the tree. Moreover $\int x^2d\bar\nu_n$ is the mean degree $as/D\le a$, and $\log(t+x^2)=o(x^2)$ for $x\to\infty$. So the integrals converge. The terms $(s-D)\log t$ are $o(D)$. This defines $F_{\mathsf V}(t)=\int\log(t+x)\,d\eta_{\mathsf V}(x)$, where $\eta_{\mathsf V}$ is the image of the limit measure under $x\mapsto x^2$. It is increasing in $t$ and nonnegative by \eqref{eq:trivial}. By monotone convergence $F_{\mathsf V}(0+)=\int\log x\,d\eta_{\mathsf V}$, where the positive part has a finite integral and the negative part as well since $F_{\mathsf V}\ge0$.
+\end{proof}
+
+On trees the resolvent of the adjacency operator satisfies the recursion for matchings \cite{BLS}. So $h_d$ is also the constant obtained from the numbers of matchings which cover almost all vertices, in graphs with local limit $\T_d$. This is how the table was computed.
+
+\section{Completions}
+
+For hypertrees $S,B$ and $t>0$ let
+\[
+ K_k(S,B)=\Bigl(\frac tn\Bigr)^k\binom{|S\cap B|}{s-k}\qquad(0\le k\le s),\qquad K=\sum_kK_k .
+\]
+
+\begin{lemma}\label{lem:completion}
+For every hypertree $S$ and $t>0$, with $q=q(t)=2\sqrt{t/a}$,
+\[
+ w_t(S)=\sum_BK(S,B)\,w(B),\qquad\sum_BK(S,B)\le e^{qD},\qquad\sum_BK(B,S)\le e^{qD} ,
+\]
+where $B$ runs over all hypertrees. The part of $\sum_BK(S,B)w(B)$ with $k>\kappa D$ is at most $(t^\kappa(1+a))^D$ for $0<t<1$.
+\end{lemma}
+\begin{proof}
+Expanding the determinant in principal minors, $w_t(S)=\sum_kt^k\sum_J\det G_J$, where $J$ runs over the subsets of $S$ with $s-k$ elements. We claim that
+\begin{equation}\label{eq:J}
+ \sum_{B\supseteq J}w(B)=n^k\det G_J .
+\end{equation}
+Let $\Pi$ be the orthogonal projection of $\operatorname{im}\partial_d$ onto the complement of the span of the columns in $J$, a space of dimension $k$. For $B=J\cup R$ we have $w(B)=\det G_J\cdot\det((\Pi\partial_R)^{\mathsf T}\Pi\partial_R)$. Summing over all sets $R$ of $k$ columns, by Cauchy and Binet we get $\det G_J$ times the determinant of $\Pi\partial_d\partial_d^{\mathsf T}\Pi$ on this space, which is $n^k$ by \eqref{eq:n}. Sets $R$ that meet $J$ contribute nothing. This proves \eqref{eq:J}, and the first formula follows, since $B$ and $S$ have $\binom{|S\cap B|}{s-k}$ common subsets of size $s-k$.
+
+The kernel is symmetric. There are at most $\binom sk\binom Mk$ pairs $(J,B)$ with $J\subseteq S\cap B$ and $|J|=s-k$. As $M=ns/a$,
+\[
+ \sum_BK(S,B)\le\sum_k\Bigl(\frac tn\Bigr)^k\frac{s^k}{k!}\frac{(ns/a)^k}{k!}\le\Bigl(\sum_k\frac{(s\sqrt{t/a})^k}{k!}\Bigr)^2\le e^{qD} .
+\]
+For the last claim let $p_k\ge0$ be the coefficient of $t^k$ in $w_t(S)$. Then $\sum_{k>\kappa D}p_kt^k\le t^{\kappa D}\sum_kp_k=t^{\kappa D}w_1(S)\le t^{\kappa D}(1+a)^s$.
+\end{proof}
+
+It is essential that the factor $n^{-k}$ in $K_k$ cancels the number of possible new facets. A bound for the number of hypertrees near $S$ alone would lose a factor $n^k$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:weighted}]
+By the lemma, $\E_\W[w_t/w]=n^{-s}\sum_Sw_t(S)=n^{-s}\sum_Bw(B)\sum_SK(S,B)\le e^{qD}$. So
+\[
+ \W\bigl(\log w_t(S)-\log w(S)\ge(q+u)D\bigr)\le e^{-uD}.
+\]
+Together with $w\le w_t$, Lemma~\ref{lem:shift} and \eqref{eq:wX}, for small $t$ and $u$ this shows that $X/D$ is within $\varepsilon$ of $F_\W(0+)$ up to an event of probability $e^{-cD}$. By \cite{Mes2} the limit is $2c_d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:edge}]
+Write $h=h_d$. By \eqref{eq:wX} we may replace $X$ by $\log w$, with a slightly smaller $\varepsilon$.
+
+\emph{Upper tail.} Choose $t$ with $F_\U(t)\le h+\frac\varepsilon2$. Since $w\le w_t$, the claim follows from Lemma~\ref{lem:shift}.
+
+\emph{Neighbours.} Let $\xi>0$. Choose $v>0$ with $F_\U(v)\le h+\frac\xi3$, and then $\kappa>0$ with $\kappa C_v\le\frac\xi3$. Any smaller $\kappa$ will also do. If $|S\setminus B|\le\kappa D$, then $B$ arises from $S$ by removing at most $\kappa D$ columns and adding as many, so $\log w(B)\le\log w_v(B)\le\log w_v(S)+\kappa DC_v$. By Lemma~\ref{lem:shift}, with $\U$-probability tending to one,
+\begin{equation}\label{eq:up}
+ \log w(B)\le(h+\xi)D\quad\text{for all hypertrees $B$ with }|S\setminus B|\le\kappa D .
+\end{equation}
+Now choose $t\in(0,1)$ with $q(t)\le\xi$ and $t^\kappa(1+a)\le e^{-1}$. By Lemma~\ref{lem:shift} and $F_\U(t)\ge h$, with $\U$-probability tending to one
+\begin{equation}\label{eq:down}
+ \log w_t(S)\ge(h-\xi)D .
+\end{equation}
+Let $S$ satisfy \eqref{eq:up} and \eqref{eq:down}. Consider the sum $\sum_{k\le\kappa D}\sum_BK_k(S,B)w(B)$. If $K_k(S,B)\ne0$, then $|S\setminus B|\le k\le\kappa D$. By Lemma~\ref{lem:completion} and since $w_t(S)\ge1$, the sum is at least $w_t(S)-e^{-D}\ge\frac12e^{(h-\xi)D}$. The terms with $\log w(B)\le(h-3\xi)D$ contribute at most $e^{(h-3\xi)D}e^{qD}\le e^{(h-2\xi)D}$. Let $\mathcal B$ be the set of hypertrees with $(h-3\xi)D<\log w(B)\le(h+\xi)D$. For large $n$
+\begin{equation}\label{eq:B}
+ \sum_{B\in\mathcal B,\ |S\setminus B|\le\kappa D}K(S,B)\,w(B)\ge\tfrac14e^{(h-\xi)D} .
+\end{equation}
+In particular there is a $B\in\mathcal B$ with $|S\setminus B|\le\kappa D$. With \eqref{eq:up} this proves the last statement of the theorem.
+
+\emph{The probability of $\mathcal B$.} Let $T$ be the number of hypertrees. For large $n$ at least half of them satisfy \eqref{eq:up} and \eqref{eq:down}. Sum \eqref{eq:B} over these $S$ and use the bound for $\sum_SK(S,B)$ in Lemma~\ref{lem:completion}:
+\[
+ \tfrac T8e^{(h-\xi)D}\le\sum_{B\in\mathcal B}w(B)\sum_SK(S,B)\le|\mathcal B|\,e^{(h+\xi)D}e^{\xi D} .
+\]
+So $\U(\mathcal B)\ge\frac18e^{-3\xi D}$. With $3\xi<\varepsilon$ this is the second claim.
+
+\emph{The bound $h\le I-g$.} If $h>I-g$, then for small $\varepsilon$ the event $|X-hD|<\varepsilon D$ would have probability at most $e^{-cD}$ with a fixed $c>0$ by Theorem~\ref{thm:gap}. This event contains the corresponding events for smaller $\varepsilon$, whose probabilities are at least $e^{-\varepsilon'D}$ for every $\varepsilon'>0$, a contradiction. By Lemma~\ref{lem:shift} $h\ge0$.
+\end{proof}
+
+\paragraph{Status.} AI systems developed, wrote and reviewed this work under Sinity's direction. No human has reviewed it independently. The proofs are written proofs and have not been formalized. They use the count and the local limit in \cite{LL}, which also has not been reviewed independently. A program in the repository checks Lemma~\ref{lem:completion} exactly for all $46620$ hypertrees with $d=2$, $n=6$, with some choices of $S$ and $t$, and computes the estimates in the table. In a literature search on 28 December 2026 we found no earlier comparison of the torsion under the two measures. The search was not exhaustive.
+
+\begin{thebibliography}{99}\small
+\bibitem{BLS} C. Bordenave, M. Lelarge and J. Salez, Matchings on infinite graphs, \emph{Probab.\ Theory Related Fields} 157 (2013), 183--208, \arx{1102.0712}.
+\bibitem{KLNP} M. Kahle, F. H. Lutz, A. Newman and K. Parsons, Cohen--Lenstra heuristics for torsion in homology of random complexes, \emph{Exp.\ Math.}\ 29 (2020), \arx{1710.05683}.
+\bibitem{Kalai} G. Kalai, Enumeration of $\mathbb Q$-acyclic simplicial complexes, \emph{Israel J. Math.}\ 45 (1983), 337--351.
+\bibitem{LPphase} N. Linial and Y. Peled, On the phase transition in random simplicial complexes, \emph{Ann.\ of Math.}\ 184 (2016), 745--773, \arx{1410.1281}.
+\bibitem{Lyons} R. Lyons, Random complexes and $\ell^2$-Betti numbers, \emph{J. Topol.\ Anal.}\ 1 (2009), 153--175, \arx{0811.2933}.
+\bibitem{Mes1} A. M\'esz\'aros, The local weak limit of $k$-dimensional hypertrees, \emph{Trans.\ Amer.\ Math.\ Soc.}\ 375 (2022), 6127--6154, \arx{2101.11504}.
+\bibitem{Mes2} A. M\'esz\'aros, The homology torsion growth of determinantal hypertrees, \emph{Math.\ Ann.}\ 395 (2026), article 56, \arx{2506.14694}.
+\bibitem{PP} R. Pemantle and Y. Peres, Concentration of Lipschitz functionals of determinantal and other strong Rayleigh measures, \emph{Combin.\ Probab.\ Comput.}\ 23 (2014), 140--160, \arx{1108.0687}.
+\bibitem{LL} Sinity, \href{https://github.com/Sinity/hypertrees/blob/master/local-limit.pdf}{The local limit of uniform rational hypertrees}, 2026.
+\end{thebibliography}
+\end{document}
