@@ -26,7 +26,7 @@ samples uniform hypertrees by a basis-exchange chain for comparison
 0.7163… of all edges. [`forests/sample.py`](computations/forests/sample.py) does the same for
 forests with fewer triangles, and [`forests/check.py`](computations/forests/check.py) checks the
 formulas of the forest paper numerically. [`cubes/check.py`](computations/cubes/check.py) verifies a
-configuration of twenty squares used for torsion and counts the square trees of the 4-cube. The proofs do not use these programs.
+configuration of twenty squares used for torsion and counts the square trees of the 4-cube. The programs need Python with NumPy. The proofs do not use them.
 
 ## Proof status
 
