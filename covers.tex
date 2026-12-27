@@ -1,0 +1,467 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{174862}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Sinity},pdftitle={Covers and connected covers in regular linear hypergraphs}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Covers and connected covers in regular linear hypergraphs}
+\fancyhead[R]{\small Sinity}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pois}{\mathrm{Pois}}
+\newcommand{\Pro}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathsf A}\newcommand{\B}{\mathsf B}\newcommand{\C}{\mathsf C}
+\newcommand{\ind}{\mathbf 1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Covers and connected covers\\[4pt] in regular linear hypergraphs\par}
+\medskip
+{\large Sinity}\qquad 28 December 2026\qquad Research preprint
+\end{center}
+\begin{abstract}
+Let $\mathcal H$ be a hypergraph on $D$ vertices with edges of size $a\ge3$, regular of degree $b$, in which two vertices lie in at most one common edge. For $a$ fixed, $b\to\infty$ and $s\sim D$ we count the sets of $s$ edges which cover all vertices, and the connected ones among them, up to a factor $e^{o(D)}$. Connectedness costs a further exponential factor. All of this cost is due to components that are trees. We also find the sizes of the $2$-core and of the trees attached to it. As an application we answer a question of Kalai from 2008. He asked whether a random $d$-dimensional complex with a complete $(d-1)$-skeleton and the number of facets of a hypertree has a substantial chance to be $\mathbb Q$-acyclic, given that no $(d-1)$-face is isolated. For $d\ge2$ the probability is $e^{-cD}$ with an explicit $c=c(d)>0$, and it remains exponentially small if we also require that the complex is connected through its $(d-1)$-faces.
+\end{abstract}
+
+\section{Results}
+
+Fix $a=d+1\ge3$. A \emph{host} is a hypergraph with $D$ vertices, which we call \emph{rows}, and $M$ edges, which we call \emph{columns}, such that each column contains $a$ rows, each row lies in $b$ columns, and two rows lie in at most one common column. So $M=bD/a$ and $D\ge1+db$. We consider sequences of hosts with $b\to\infty$ and integers $s$ with $s/D\to1$. All constants and error terms may depend on $a$. For a set $S$ of columns let $G(S)$ be the bipartite incidence graph of all rows and the columns in $S$. We count each set once.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $N_s$ is the number of \emph{covers}: sets $S$ of $s$ columns such that each row lies in a member of $S$.
+\item $U_s$ is the number of sets $S$ of $s$ columns such that no component of $G(S)$ is a tree.
+\item $K_s$ is the number of sets $S$ of $s$ columns such that $G(S)$ is connected.
+\end{itemize}
+A component of $G(S)$ always contains a row, and an isolated row is a tree. A connected graph $G(S)$ has $D+s$ vertices and $as$ edges, so for large $D$ it is not a tree. Hence $K_s\le U_s\le N_s$ for large $D$. For $0<p\le\frac1{16}$ put
+\begin{equation}\label{eq:F}
+ F_0(p)=\frac{p\log p}{1-p}-d\log(1-p),\qquad F_1(p)=F_0(p)+\log(1-p^a) .
+\end{equation}
+By Lemma~\ref{lem:scalar} each $F_\sigma$ has a unique minimum on $(0,\frac1{16}]$, at an interior point $p_\sigma$. Let
+\[
+ \gamma_\sigma=1-\log a+F_\sigma(p_\sigma)\qquad(\sigma=0,1).
+\]
+
+\begin{theorem}\label{thm:main}
+As $b\to\infty$ and $s/D\to1$,
+\[
+ \log N_s=s\log b+\gamma_0D+o(D),\qquad \log U_s\le s\log b+\gamma_1D+o(D),
+\]
+and if the hosts are connected, then
+\[
+ \log U_s=\log K_s+o(D)=s\log b+\gamma_1D+o(D) .
+\]
+Moreover $-\log(1-p_0^a)\le\gamma_0-\gamma_1\le-\log(1-p_1^a)$. So a uniform cover by $s$ columns is connected with probability $e^{-(\gamma_0-\gamma_1+o(1))D}$.
+\end{theorem}
+
+The point $p_0$ satisfies $-\log p_0=a(1-p_0)$. With $t=-\log p_0$, which is the solution of $t/(1-e^{-t})=a$, we get $\gamma_0=t-d-\log a-d\log(t/a)$. For large $a$ both $p_0$ and $p_1$ are $(1+o(1))e^{-a}$, and $\gamma_0-\gamma_1=e^{-(1+o(1))a^2}$.
+
+The number of all sets of $s$ columns is $\binom Ms=\exp(s\log b+(1-\log a)D+o(D))$. So $F_\sigma(p_\sigma)$ is the exponent of the probability that a uniform set of $s$ columns is a cover, or is connected. In the complete $a$-uniform hypergraph on $D$ vertices, which is far from linear, Behrisch, Coja-Oghlan and Kang \cite{BCK} found the probability of connectedness up to a factor $1+o(1)$ for sets of $s$ edges when $s/D$ converges to a constant above $\frac1d$, and Bollob\'as and Riordan \cite{BR} did so when $s/D\to\infty$. In the form given in \cite[(1)--(3)]{BR} the exponent at average degree $a$ is $F_1(p_1)$. Theorem~\ref{thm:main} says that the exponent is the same for every connected linear regular host of large degree, without any assumption on expansion.
+
+The proof also shows the shape of a typical set. The \emph{$2$-core} of a graph is the largest subgraph with all degrees at least $2$.
+
+\begin{theorem}\label{thm:shape}
+Let the hosts be connected, and let $S$ be uniform among the connected sets of $s$ columns, or among those without tree components. Put $w=p_1$ and $x=-\log w$. For every $\varepsilon>0$ there is $c>0$ such that, with probability at least $1-e^{-cD}$ for large $D$, the number of rows outside the $2$-core of $G(S)$ is within $\varepsilon D$ of $\frac{xw}{1-w}D$, and the number of columns outside it is within $\varepsilon D$ of $\frac{xw^d}{1-w^d}D$.
+\end{theorem}
+
+\begin{center}\small
+\begin{tabular}{@{}cccccc@{}}\toprule
+$a$ & $\gamma_0$ & $\gamma_0-\gamma_1$ & $I_a+\gamma_0$ & rows outside & columns outside\\\midrule
+$3$ & $-0.154443$ & $2.146\cdot10^{-4}$ & $0.018205$ & $0.18005$ & $1.02\cdot10^{-2}$\\
+$4$ & $-0.405524$ & $1.546\cdot10^{-7}$ & $0.003115$ & $0.07931$ & $3.1\cdot10^{-5}$\\
+$5$ & $-0.616317$ & $1.65\cdot10^{-11}$ & $0.000562$ & $0.03489$ & $1.2\cdot10^{-8}$\\\bottomrule
+\end{tabular}
+
+\smallskip
+Constants in Theorems~\ref{thm:main} and~\ref{thm:shape} and Corollary~\ref{cor:kalai}. The last two columns are proportions of $D$.
+\end{center}
+
+\paragraph{Acyclic complexes.} Let $\mathcal H$ be the \emph{simplicial host}: the rows are the $d$-subsets of $[n]$ and the columns the $(d+1)$-subsets, with $d\ge2$. Then $D=\binom nd$ and $b=n-d$. Two $d$-sets lie in at most one common $(d+1)$-set. The host is connected, since one can pass from a $d$-set to another one by replacing one element at a time. Let $s=\binom{n-1}d=D-\binom{n-1}{d-1}$. A set $S$ of $s$ columns is a \emph{rational hypertree} if the complex formed by $S$ and all sets of at most $d$ vertices is $\mathbb Q$-acyclic. Kalai \cite[Question 22]{Kalai22} considers the class of all complexes with a complete $(d-1)$-skeleton and $s$ facets. He asks whether for $d>1$ a random member of this class in which every $(d-1)$-face is contained in a $d$-face has a substantial probability to be $\mathbb Q$-acyclic, and recalls that this is not the case for $d=1$. We take the uniform measure. Let
+\[
+ I_a=\max_{v>0}\Bigl(\log\frac v{1-e^{-v}}-\frac va\Bigr) .
+\]
+The number of rational hypertrees is $\exp(s\log b-I_aD+o(D))$ \cite{LL}. Its upper bound also holds for the number of all sets of $s$ columns which can be matched to distinct rows incident with them \cite[Lemma~6]{LL}.
+
+\begin{corollary}\label{cor:kalai}
+Let $d\ge2$ be fixed and let $S$ be a uniform set of $s=\binom{n-1}d$ facets which covers all ridges. Then
+\[
+ \Pro(S\text{ is a rational hypertree})=\exp\bigl(-(I_a+\gamma_0+o(1))D\bigr),\qquad I_a+\gamma_0\ge d\bigl(-p_0-\log(1-p_0)\bigr)>0 .
+\]
+The probability that the facets of $S$ can be matched to distinct ridges has the same exponent. If $S$ is uniform among the sets of $s$ facets for which $G(S)$ is connected, the probability is $\exp(-(I_a+\gamma_1+o(1))D)$, and $I_a+\gamma_1>0$.
+\end{corollary}
+
+Every rational hypertree is a connected cover, see Section~\ref{sec:cor}. So the corollary compares three nested classes. The first exponential obstruction to acyclicity of a cover is not topological: it is a set of facets with too few ridges.
+
+The same statements hold for the $k$-faces of the $n$-dimensional cube, for fixed $k\ge2$, where $s$ is the rank of the boundary matrix. See the end of Section~\ref{sec:cor}.
+
+\paragraph{About the proof.} The lower bounds fill random slots, as in \cite{LL}. For $\sigma=1$ there are three kinds of slots which force a cycle into every filled component. Then a small number of columns joins the components. Each join has about $b$ choices, and a single header records all of them, so that no factor $\log b$ is lost. The upper bounds use an entropy argument with weights that adapt to the set. Here it matters that the degrees in $S$ may vary from one part of the host to another. An inequality in one variable shows that this variation does not pay.
+
+\section{The constants}
+
+For $0<p\le\frac1{16}$ and $\sigma\in\{0,1\}$ put
+\begin{equation}\label{eq:par}
+ \begin{gathered}
+ x=-\log p,\qquad r=\frac1{1-p},\qquad q=r-1=pr,\qquad \Phi=r^a-\sigma q^a,\\
+ \lambda=\frac x{r^d-\sigma q^d},\qquad z=\sigma\lambda q^d,\qquad \mu=\frac{\lambda\Phi}a .
+ \end{gathered}
+\end{equation}
+Since $r-q=1$ we have $\Phi=r(r^d-\sigma q^d)+\sigma q^d$, hence
+\begin{equation}\label{eq:mu}
+ a\mu=xr+z .
+\end{equation}
+
+\begin{lemma}\label{lem:scalar}
+The function $\mu(p)$ is strictly decreasing on $(0,\frac1{16}]$ and takes the value $1$ at a unique point $p_\sigma$, which is interior. $F_\sigma$ is strictly decreasing before $p_\sigma$ and strictly increasing after it. We have
+\begin{equation}\label{eq:gamma}
+ \gamma_\sigma=\Bigl[1+\log(e^x-1)-xr-\log\lambda\Bigr]_{p=p_\sigma}.
+\end{equation}
+Moreover $-\log(1-p_0^a)\le\gamma_0-\gamma_1\le-\log(1-p_1^a)$, and $e^{-a}\le p_0$, $p_1\le e^{-0.93a}$.
+\end{lemma}
+\begin{proof}
+We have $\mu=\dfrac{x(1-\sigma p^a)}{a(1-p)(1-\sigma p^d)}$, with the logarithmic derivative
+\[
+ -\frac1{p\log(1/p)}+\frac1{1-p}+\sigma\frac{dp^{d-1}}{1-p^d}-\sigma\frac{ap^{a-1}}{1-p^a}<-5+\tfrac{16}{15}+\tfrac14<0 .
+\]
+As $p\to0$, $\mu\to\infty$. At $p=\frac1{16}$ we have $a\mu\le\frac{16}{15}\cdot\frac{256}{255}\log16<3$. This gives the first claim. Since $e^x-1=(1-p)/p=1/q$ and $xr-x=xq=-\frac{p\log p}{1-p}$,
+\begin{equation}\label{eq:V}
+ F_\sigma(p)=\log(e^x-1)-xr+\log\Phi .
+\end{equation}
+We use $r'=q'=r^2$, $x'=-1/p$, $\frac d{dx}\log(e^x-1)=\frac{e^x}{e^x-1}=r$ and $\Phi'=ar^2(r^d-\sigma q^d)=ar^2x/\lambda$. Thus
+\[
+ F_\sigma'=rx'-rx'-xr^2+\frac{ar^2x}{\lambda\Phi}=xr^2\Bigl(\frac1\mu-1\Bigr),
+\]
+which gives the second claim. At $p_\sigma$ we have $\Phi=a/\lambda$, and \eqref{eq:gamma} follows from \eqref{eq:V}. Next, $\gamma_1-\gamma_0\le F_1(p_0)-F_0(p_0)=\log(1-p_0^a)$ and $\gamma_0-\gamma_1\le F_0(p_1)-F_1(p_1)=-\log(1-p_1^a)$. Finally $\mu(p_0)=1$ means $-\log p_0=a(1-p_0)\le a$, and $\mu(p_1)=1$ means $-\log p_1=a(1-p_1)\frac{1-p_1^d}{1-p_1^a}\ge a\cdot\frac{15}{16}\cdot\frac{255}{256}>0.93a$.
+\end{proof}
+
+\section{Lower bounds}\label{sec:lower}
+
+\subsection{Joining at a recoverable cost}
+
+\begin{lemma}\label{lem:join}
+Let $b\ge4a$ and $s\le2D$. Let $\mathcal P$ be a family of $m$-sets of columns, and $l=s-m$.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item If the host is connected and $G(P)$ has at most $l+1$ components for every $P\in\mathcal P$, then
+\[
+ K_s\ \ge\ |\mathcal P|\,b^{\,l-2D/b}\Big/\binom sl\bigl[4a(a+2)\bigr]^l .
+\]
+\item If every $P\in\mathcal P$ leaves at most $l$ rows uncovered, then $N_s\ge|\mathcal P|\,b^{\,l}\big/\binom sl[4a(a+2)]^l$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Fix orders of the rows and columns. (i) Start with $P\in\mathcal P$, with all rows unspent. While some component has at most $\frac b2$ rows, take a smallest component $Q$, the first in case of a tie. Let its first unspent row be the \emph{pivot}, and spend it. Add any column through the pivot which contains no other row of $Q$. By linearity at most $|Q|-1$ of the $b$ columns through the pivot are excluded, so there are at least $\frac b2$ choices. The added column is new, since all rows of a column which is present lie in one component. An unspent row always exists: at first every component has one, and a step merges at least two components and spends one row. When all components have more than $\frac b2$ rows, there are at most $2D/b$ of them. While there are at least two, add the first column of the host which meets two components. It exists since the host is connected, and is new. Since $D>\frac b2$, the procedure ends with a connected graph, after at most $l$ steps in all. Finally add an arbitrary set of new columns, the \emph{fillers}, to have $s$ columns.
+
+Let a \emph{history} be $P$ with the sequence of columns added in steps and the set of fillers. A history can be recovered from the final set $S$, sorted, and the following header: the positions of the $l$ added columns in $S$, and for each of them a symbol, which is the position of the pivot among the $a$ rows of the column if the column was added in the first phase, or one of two symbols for the second phase and the fillers. Indeed the positions give $P$. At each step of the first phase the pivot is determined by the components and the spent rows so far, and only one added column names this row as its pivot, since no row is a pivot twice. The second phase is deterministic. So the number of histories is at most $K_s\binom sl(a+2)^l$.
+
+Now fix $P$ and make all choices uniformly at random. A history with $i$ steps in the first phase and $f$ fillers has probability at most $(\frac2b)^i\binom{M-s}f^{-1}$. If $f>0$, then $\binom{M-s}f\ge(\frac{M-s}f)^f\ge(\frac b{4a})^f$, since $M-s\ge\frac{bD}a-2D\ge\frac{bD}{2a}$ and $f\le2D$. As $i+f\ge l-\frac{2D}b$, each history has probability at most $(\frac{4a}b)^{l-2D/b}$, and so $P$ has at least $b^{l-2D/b}(4a)^{-l}$ histories.
+
+(ii) The same argument works, with the first uncovered row as the pivot in each step and any of its $b$ columns as the new one, and with no second phase. A row is a pivot at most once.
+\end{proof}
+
+\begin{remark}
+The second phase cannot be avoided in general. Take $k\ge3$ disjoint copies of the hypergraph of all triples $\{u,v,u+v\}$ of non-zero vectors in $\mathbb F_2^j$. In one triple of each copy replace one row by the corresponding row of the next copy, cyclically. This is a connected host with $a=3$, $b=2^{j-1}-1$ and $D=k(2b+1)$. Only $k$ columns meet two copies, and a connected set must contain at least $k-1$ of them. So about $D/(2b)$ joins have a bounded number of choices instead of order $b$.
+\end{remark}
+
+\subsection{Slots that force a cycle}
+
+Fix $\sigma$ and $p\in(p_\sigma,\frac1{16}]$, so that $\mu<1$. We use the parameters \eqref{eq:par}. Give each row independent numbers $T\ge1$ and $L\ge0$ of \emph{slots}:
+\[
+ \Pro(T=k)=\frac{x^k}{k!(e^x-1)}\quad(k\ge1),\qquad L\sim\Pois(z)
+\]
+and $L=0$ if $\sigma=0$. The $T$ slots have the letter $\A$ if $T\ge2$ and the letter $\B$ if $T=1$. The $L$ slots have the letter $\C$. A slot with letter $\A$ or $\B$ has weight $\frac1x$, a slot with letter $\C$ has weight $\frac1z$. For a large integer $B_0$ we truncate: if $T>B_0$, replace $T$ by one of the two integers next to $\E[T\mid T>B_0]$, chosen at random with the correct mean, and treat $L$ in the same way. This does not change $\Pro(T=1)$, $\E T$ or $\E L$. Let $\mathcal L=\mathcal L^{(B_0)}$ be the resulting law of $(T,L)$. The expected total weights of the slots of a row with the letters $\A,\B,\C$ are
+\begin{equation}\label{eq:slotmeans}
+ \frac{\E[T]-\Pro(T=1)}x=r-q=1,\qquad\frac{\Pro(T=1)}x=\frac1{e^x-1}=q,\qquad\frac{\E L}z=1\ (\sigma=1),
+\end{equation}
+as $\E T=xe^x/(e^x-1)=xr$.
+
+A \emph{tuple} consists of a column and one slot at each of its $a$ rows, subject to a rule for $\sigma=1$: \emph{either at least two of the slots have the letter $\A$ and the others $\B$, or one slot has the letter $\C$ and the others $\B$}. For $\sigma=0$ there is no rule. The weight of a tuple is the product of the weights of its slots. The words allowed by the rule are counted by
+\begin{equation}\label{eq:G}
+ g_1(\A,\B,\C)=(\A+\B)^a-\B^a-a\A\B^d+a\C\B^d,\qquad g_0=(\A+\B)^a .
+\end{equation}
+
+\begin{lemma}\label{lem:balance}
+The expected total weight of the tuples at a given column is $\Phi$. Given that a row has a certain slot, the expected total weight of the tuples at a given column through the row which use this slot is $1/\lambda$, whatever the letter of the slot and the other slots of the row.
+\end{lemma}
+\begin{proof}
+The rows are independent, so by \eqref{eq:slotmeans} the first expectation is $g_\sigma(1,q,1)=r^a-\sigma q^a$. The second is the weight of the slot times $\frac1a$ times the derivative of $g_\sigma$ in its letter at $(1,q,1)$. For $\sigma=1$ and the letters $\A$, $\B$, $\C$ these derivatives divided by $a$ are $r^d-q^d$, $\ r^d-q^d-dq^{d-1}+dq^{d-1}$ and $q^d$. So the products are $\frac1x(r^d-q^d)=\frac1\lambda$ and $\frac1zq^d=\frac1\lambda$. For $\sigma=0$ we get $\frac1xr^d=\frac1\lambda$.
+\end{proof}
+
+Now choose tuples one after the other. A tuple is \emph{available} if none of its slots has been used. In each step choose an available tuple with probability proportional to its weight, and use its slots. Stop after $m=\lfloor(1-\delta)\mu D\rfloor$ steps, or when no tuple is available. The same column may be chosen more than once.
+
+\begin{proposition}\label{prop:slots}
+Fix $p$ and $B_0$. There is $\delta=\delta(D)\to0$ such that with probability $1-o(1)$ the process makes $m$ steps, the total weight $W_j$ of the available tuples after $j$ steps satisfies
+\begin{equation}\label{eq:Wj}
+ W_j=(1+o(1))\,\frac{b\mu D}\lambda\Bigl(1-\frac j{\mu D}\Bigr)^a\qquad\text{uniformly in }0\le j<m,
+\end{equation}
+only $o(D)$ slots are unused at the end, only $o(D)$ steps choose a column which has been chosen before, and, if $\sigma=1$, the graph of the chosen columns has $o(D)$ components.
+\end{proposition}
+\begin{proof}
+For fixed $\delta$ the first three claims are proved exactly as \cite[Proposition~7]{LL}, where all slots have weight one, and we only say what changes. Give each possible tuple an exponential clock of rate $\lambda/b$ times its weight. Choosing a tuple when its clock rings while it is available gives the process, by the lack of memory. A column carries a ringing tuple before a fixed time with probability $O(1/b)$, and two with probability $O(1/b^2)$. In the exploration from a row, by linearity all but boundedly many of the columns through a row lead to $d$ new rows, and these sets are disjoint. So the graph of ringing tuples converges locally to a branching tree, with independent copies of $(T,L)$ at new rows. By Lemma~\ref{lem:balance} tuples which use a given slot, with their other slots present, ring at total rate $\frac\lambda b\cdot b\cdot\frac1\lambda=1$. By induction over the generations of this tree the probability that a slot is still unused at time $t$, disregarding the column towards the root, is the same number $u(t)$ for all slots, whatever the other data of the row: a ringing tuple is chosen if its $d$ other slots are unused, so $u'=-u\cdot u^d$, $u(0)=1$, and $u(t)=(1+dt)^{-1/d}$. The number of tuples chosen by time $t$ is $\frac1a$ times the number of used slots, that is $(1-u(t))\mu D+o(D)$ by \eqref{eq:mu}. The available weight at a uniform column, up to an event of probability $O(1/b)$, is a sum over products of slots at $a$ different rows, whose explorations are independent in the limit. So its mean tends to $\Phi u(t)^a$. Pairs of columns decorrelate, and $W$ is $(1+o(1))M\Phi u(t)^a$ at time $t$, where $M\Phi=b\mu D/\lambda$. As in \cite{LL} monotonicity makes this uniform for $t\le t_0$, and eliminating $t$ gives \eqref{eq:Wj}.
+
+When the process stops, there are $\delta a\mu D+o(D)$ unused slots. Let $\sigma=1$. \emph{A component all of whose slots are used contains a cycle.} If it has an edge at a slot with letter $\A$, consider the subgraph of all such edges. A row in it has at least two of them, and so has a column in it. So it contains a cycle. Otherwise every row in the component has exactly one edge with letter $\B$, and every column has exactly one with letter $\C$. Then there are as many edges as vertices, and again there is a cycle. Now let $h$ be a constant. Components with an unused slot are at most as many as the unused slots. This includes all isolated rows, since $T\ge1$. Components with more than $h$ rows are at most $D/h$. A component with at most $h$ rows and no unused slot has bounded size, so each of its rows has a cycle within bounded distance. The local limit is a tree, so there are $o(D)$ such rows. Altogether there are at most $(\delta a\mu+\frac1h+o(1))D$ components. Letting $\delta\to0$ and $h\to\infty$ slowly with $D$ gives the proposition.
+\end{proof}
+
+\subsection{Recovering the letters}
+
+\begin{lemma}\label{lem:letters}
+Let $\sigma=1$, and let $\Gamma$ be a finite bipartite multigraph with sides called rows and columns. The number of ways to give the edges letters $\A,\B,\C$ such that
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item each row has either no edge $\A$ and exactly one edge $\B$, or at least two edges $\A$ and no edge $\B$,
+\item each column has either no edge $\A$ and exactly one edge $\C$, or at least two edges $\A$ and no edge $\C$
+\end{itemize}
+is at most $3^{\kappa}$, where $\kappa$ is the number of components of $\Gamma$.
+\end{lemma}
+\begin{proof}
+Let $Q$ be the set of vertices with edges $\A$. Let every row outside $Q$ point along its edge $\B$ and every column outside $Q$ along its edge $\C$. An edge which is not $\A$ has the letter $\B$ or $\C$. If it is $\B$, its row is outside $Q$. If it is $\C$, its column is outside $Q$. So the vertices outside $Q$ correspond bijectively to the edges other than $\A$. Follow the arrows from a vertex outside $Q$. The path ends in $Q$ or runs into a directed cycle. Vertices of $Q$ have no outgoing arrow. So if a component $\Gamma'$ of $\Gamma$ has a directed cycle, then it contains no vertex of $Q$, and it has as many edges as vertices. It has a unique cycle, the arrows outside it point towards it, and there are two directions for the cycle. If there is no directed cycle, $\Gamma'$ consists of $\Gamma'\cap Q$, with edges $\A$ only, and of trees, each attached at one vertex of $Q$ and directed to it. All degrees within $\Gamma'\cap Q$ are at least $2$. So this is the $2$-core of $\Gamma'$, and the letters are determined. Hence $\Gamma'$ has at most three assignments.
+\end{proof}
+
+\subsection{Proof of the lower bounds in Theorem~\ref{thm:main}}
+
+Let $H$ be the entropy of the truncated law $\mathcal L$. Consider the event of Proposition~\ref{prop:slots} together with the event that the empirical law of the pairs $(T,L)$ over the rows is within $o(1)$ of $\mathcal L$. Any vector of pairs with this property has probability $e^{-HD+o(D)}$. Pick a number $j=o(D)$ of repeated choices with probability at least $1/(D+1)$ on this event. The probability of a sequence of choices, given the pairs, is the product of the weights of the chosen tuples divided by $\prod_{i<m}W_i$. By \eqref{eq:Wj}
+\[
+ \log\prod_{i<m}W_i=m\log\frac{b\mu D}\lambda+a\sum_{i<m}\log\Bigl(1-\frac i{\mu D}\Bigr)+o(D)=m\log\frac{b\mu D}\lambda-a\mu D+o(D) .
+\]
+All but $o(D)$ slots are used, so the product of the weights is $\exp(-D(xr\log x+z\log z)+o(D))$, with $z\log z=0$ for $\sigma=0$. So the number of pairs (vector, sequence) in the event is at least
+\[
+ \exp\Bigl(HD+m\log\frac{b\mu D}\lambda-a\mu D+D(xr\log x+z\log z)-o(D)\Bigr) .
+\]
+
+How many of them give the same set $P$ of $m-j$ distinct columns? There are $\binom{m-1}j=e^{o(D)}$ possible multiplicities. For a given multiset of columns let us bound the number of vectors $(T_i,L_i)$ and assignments of letters to the incidences. For $\sigma=0$ the vector is given by the degrees and the numbers of unused slots, which can be chosen in $e^{o(D)}$ ways. For $\sigma=1$ record the number of unused slots at each row with each letter, again $e^{o(D)}$ possibilities. Add an artificial $4$-cycle of two rows and two columns with all edges $\A$, and join each row $i$ to one of its columns by one edge for each unused slot at $i$ with letter $\A$ or $\B$. The resulting multigraph satisfies the conditions of Lemma~\ref{lem:letters}: a row has all its $T_i$ slots of letter $\A$ or $\B$ represented, and for a column the rule for tuples gives the condition. It has $o(D)$ components. So there are $e^{o(D)}$ assignments, and they determine the vector. Finally, given all this, the order of the choices and the numbering of the slots give at most $m!\prod_iT_i!L_i!$ sequences. We have $\log m!=m\log(\mu D)-\mu D+o(D)$, and $a\mu-\mu=d\mu$. Hence the number of sets $P$ obtained satisfies
+\begin{equation}\label{eq:P}
+ \log|\mathcal P|\ge m\log\frac b\lambda+D\Bigl[H-\E\log(T!L!)+xr\log x+z\log z-d\mu\Bigr]-o(D) .
+\end{equation}
+
+We apply Lemma~\ref{lem:join} with $m-j$ in place of $m$ and $l=s-m+j$. Since $\mu<1$, $l$ is at least a constant times $D$, and the numbers of components and of uncovered rows are $o(D)$. An uncovered row has an unused slot, since $T\ge1$. The terms with $\log b$ add up to $(m+l)\log b=(s+j)\log b\ge s\log b$, up to $\frac{2D}b\log b=o(D)$. So with $R_s=K_s$ for $\sigma=1$ and $R_s=N_s$ for $\sigma=0$,
+\[
+ \frac{\log R_s-s\log b}D\ \ge\ -\mu\log\lambda+H-\E\log(T!L!)+xr\log x+z\log z-d\mu-\eta(\mu)-o(1),
+\]
+where $\eta(\mu)=-\mu\log\mu-(1-\mu)\log(1-\mu)+(1-\mu)\log(4a(a+2))$. Note that we did not need any bound for $j\log b$. Now let $D\to\infty$, and then $B_0\to\infty$. For the laws without truncation
+\[
+ H-\E\log(T!L!)+xr\log x+z\log z=\log(e^x-1)+z ,
+\]
+and the truncated quantities converge to this, by the tails of the Poisson law. Since $a\mu=xr+z$ the bound becomes
+\[
+ \log(e^x-1)-xr+\mu(1-\log\lambda)-\eta(\mu) .
+\]
+Finally let $p\downarrow p_\sigma$. Then $\mu\to1$, $\eta(\mu)\to0$, and the limit is $\gamma_\sigma$ by \eqref{eq:gamma}. This proves $\log N_s\ge s\log b+\gamma_0D-o(D)$ and $\log K_s\ge s\log b+\gamma_1D-o(D)$.
+
+\section{Upper bounds}\label{sec:upper}
+
+In this section $p=p_\sigma$, so $\mu=1$, $\lambda\Phi=a$ and $a=xr+z$. Let $\mathcal U_1$ be the class of all sets $S$ of columns, of any size, for which $G(S)$ has no tree component, and $\mathcal U_0$ the class of all covers. Put
+\[
+ \theta=\frac\lambda b,\qquad Z_\sigma=\sum_{S\in\mathcal U_\sigma}\theta^{|S|} .
+\]
+We shall prove
+\begin{equation}\label{eq:Z}
+ \log Z_\sigma\le D\bigl[1+\log(e^x-1)-xr\bigr]+o(D) .
+\end{equation}
+Since the number of sets of size $s$ in $\mathcal U_\sigma$ is at most $Z_\sigma\theta^{-s}$, and $s\log\lambda=D\log\lambda+o(D)$, this and \eqref{eq:gamma} give the upper bounds for $N_s$ and $U_s$ in Theorem~\ref{thm:main}.
+
+The sets with $|S|>KD$ contribute at most $\sum_{m>KD}\binom Mm\theta^m\le\sum_{m>KD}\bigl(\frac{e\lambda D}{am}\bigr)^m$. For a large constant $K$ this is smaller than the right side of \eqref{eq:Z}, by any given factor $e^{-\zeta D}$. So we may assume $|S|\le KD$. Also $|S|\ge D/a$, since $S$ is a cover.
+
+\subsection{Letters}
+
+For $S\in\mathcal U_1$ give letters to the incidences of $G(S)$. Edges of the $2$-core have the letter $\A$. The $2$-core meets every component, and the rest consists of trees attached at one vertex of the core. Direct their edges towards the core. An edge from a row to a column has the letter $\B$, an edge from a column to a row the letter $\C$. So a row in the core has at least two $\A$, no $\B$ and any number of $\C$. A row outside has one $\B$, no $\A$ and any number of $\C$. A column in the core has at least two $\A$ and otherwise $\B$. A column outside has one $\C$ and otherwise $\B$. Let $T_i\ge1$ be the number of incidences of the row $i$ with the letters $\A$ or $\B$. If $\sigma=0$, let $T_i$ be the degree of $i$, and give the letters $\A$ or $\B$ to all incidences at $i$ if $T_i\ge2$ or $T_i=1$ respectively. In all cases a row with $T_i=1$ has one $\B$ and no $\A$, and a row with $T_i\ge2$ has $T_i$ edges $\A$ and no $\B$. We have $\sum_iT_i\le a|S|$.
+
+In this section only the $T_i$ incidences with letters $\A,\B$ use slots. For a column let a \emph{candidate} be a choice of slots at its rows which is allowed by the rule of Section~\ref{sec:lower}, except that a row with the letter $\C$ uses no slot. So a candidate uses $a$ slots, or $d$ slots if it has a row with the letter $\C$.
+
+\subsection{Entropy}
+
+Fix $m\in[D/a,KD]$ and a vector $T=(T_i)$ of positive integers with $\sum_iT_i\le aKD$. Let $\mathcal F$ be the family of all $S\in\mathcal U_\sigma$ with $|S|=m$ and this vector $T$. Let $w_i>0$ be numbers with $w_iT_i\le C_0$ for a constant $C_0$, the weight of each slot at row $i$. The weight of a candidate is the product of the weights of its slots. Let $A_0$ be the sum of the weights of all candidates at all columns of the host. In terms of \eqref{eq:G}, $A_0=\sum_eg_\sigma^{(e)}$, where $g_\sigma^{(e)}$ is the sum over the words allowed by the rule, with the factor
+\begin{equation}\label{eq:factors}
+ \alpha_i=w_iT_i\ind_{T_i\ge2},\quad\beta_i=w_iT_i\ind_{T_i=1},\quad1\qquad\text{for the letters }\A,\B,\C\text{ at the row }i\in e .
+\end{equation}
+
+\begin{lemma}\label{lem:entropy}
+For every fixed $\eta>0$, uniformly in $m$, $T$ and $w$,
+\[
+ \log\bigl(\theta^m|\mathcal F|\bigr)\le\theta(A_0+\eta M)-\sum_i\bigl[T_i+\log(T_i!\,w_i^{T_i})\bigr]+o(D) .
+\]
+\end{lemma}
+\begin{proof}
+Choose $S\in\mathcal F$ uniformly, and number the $T_i$ incidences at each row $i$ with letters $\A,\B$ by a uniform bijection to $\{1,\dots,T_i\}$. This makes $S$ a set $\Lambda$ of $m$ candidates which uses each of the $Q=\sum_iT_i$ slots exactly once. Its entropy is $\log|\mathcal F|+\sum_i\log T_i!$. Reveal the members of $\Lambda$ in a uniform random order. Consider the step at which $\ell$ members remain. Call a candidate \emph{free} if none of its slots has been used by a revealed member. The next member is free. Let $j_c$ be the number of slots of a candidate $c$ and $w_c$ its weight. For a random variable with values in a finite set and positive scores $f$, the entropy plus the mean of $\log f$ is at most the logarithm of the sum of the scores. We use this with the scores $w_c(m/\ell)^{j_c}$ and the conditional law given the past. The position of a member in the order is uniform and independent of $\Lambda$, so at each step the mean of $j_c$ for the member revealed is $Q/m$. Summing over $\ell=m,\dots,1$ and including the entropy $\log m!$ of the order, we get
+\[
+ \log|\mathcal F|+\sum_i\log(T_i!\,w_i^{T_i})+\log m!+\frac Qm\sum_{\ell=1}^m\log\frac m\ell\ \le\ \sum_{\ell=1}^m\E\log\sum_{c\text{ free}}w_c\Bigl(\frac m\ell\Bigr)^{j_c} .
+\]
+By Jensen's inequality we may take the conditional mean given $\Lambda$ inside the logarithm. Let $c$ be a candidate at a column $e\notin S$. Its $j_c$ slots belong to members of $\Lambda$. These are different, since two of them at the same column $e'$ would give two common rows of $e$ and $e'\ne e$. The remaining $\ell$ members are a uniform subset, so $c$ is free with probability at most $(\ell/m)^{j_c}$. So these candidates contribute at most $A_0$. On each of the $m$ columns in $S$ the total weight of the candidates is bounded. Thus the inner mean is at most $A_0+C(m/\ell)^am$ with a constant $C$. As $m\le KD$ and $M=bD/a$,
+\[
+ \sum_{\ell=1}^m\log\Bigl(A_0+Cm\bigl(\tfrac m\ell\bigr)^a\Bigr)\le m\log(A_0+\eta M)+m\int_0^1\log\Bigl(1+\frac{C'}{\eta b}u^{-a}\Bigr)du=m\log(A_0+\eta M)+o(D) .
+\]
+Finally $\sum_\ell\log\frac m\ell=m-O(\log m)$ and $Q\le am$, and
+\[
+ m\log(\theta(A_0+\eta M))-\log m!\le m\Bigl(1+\log\frac{\theta(A_0+\eta M)}m\Bigr)\le\theta(A_0+\eta M) .\qedhere
+\]
+\end{proof}
+
+\subsection{Weights adapted to the set}
+
+A row $i$ with a large $T_i$ should have slots of a small weight. One weight for the whole host would not do, since the mean of $T$ can be different in different regions. On the other hand we can afford only $e^{o(D)}$ different choices of weights. For a partition of the set of rows into cells, and a vector $T$, let $t_i$ be the mean of $T$ over the cell of $i$, $v_i$ the proportion of rows with $T=1$ in this cell, and $u_i=v_i/t_i$. For a constant $B\ge10$ let
+\begin{equation}\label{eq:weights}
+ w_i=r\min\Bigl(\frac1{t_i},\frac B{T_i}\Bigr) .
+\end{equation}
+
+\begin{lemma}\label{lem:partition}
+Fix $K,B$ and $\eta>0$. There are a constant $J$ and for each host a family $\mathfrak P$ of at most $e^{o(D)}$ partitions of the rows into at most $J$ cells, such that for every vector $T$ of positive integers with $\sum_iT_i\le aKD$ there is a partition in $\mathfrak P$ for which, with the weights \eqref{eq:weights},
+\begin{equation}\label{eq:reg}
+ \frac{A_0}M\le\E_e\,g_\sigma^{(e)}\bigl(r(1-u_i),\,ru_i,\,1\bigr)+\eta .
+\end{equation}
+Here $e$ is a uniform column, and at the row $i$ the letters $\A,\B,\C$ have the indicated factors.
+\end{lemma}
+\begin{proof}
+Start with the partition into one cell. Suppose that \eqref{eq:reg} fails for the current partition. The factors \eqref{eq:factors} are $\alpha_i=r\min(T_i/t_i,B)\ind_{T_i\ge2}$ and $\beta_i=r\min(T_i/t_i,B)\ind_{T_i=1}$, all in $[0,rB]$. Order the rows of $e$ at random and replace the factors by $\bar\alpha_i=r(1-u_i)$ and $\bar\beta_i=ru_i$ row by row. There is a constant $\eta_1>0$ such that for some word and some position the replacement decreases the mean by at least $\eta_1$. Since a uniform row of a uniform column is a uniform row,
+\begin{equation}\label{eq:corr}
+ \frac1D\sum_i(\zeta_i-\bar\zeta_i)\,\Psi_i\ge\eta_1,\qquad(\zeta,\bar\zeta)\in\{(\alpha,\bar\alpha),(\beta,\bar\beta)\} .
+\end{equation}
+Here $\Psi_i\ge0$ is the mean, over the $b$ columns through $i$ and the orders of their other rows, of a product of $d$ factors at these other rows. Each factor is $1$ or one of $\alpha,\beta,\bar\alpha,\bar\beta$.
+
+\emph{There are few such tables $\Psi$, approximately.} Round all factors down to multiples of a small constant. Choose a random set $X$ of rows, each independently with probability $\pi=b^{-1/(2d)}$. Estimate $\Psi_i$ by the sum of the rounded products over those columns through $i$ whose $d$ other rows all lie in $X$, divided by $b\pi^d$. For different columns through $i$ the sets of other rows are disjoint, so the events are independent and the variance is $O(1/(b\pi^d))=O(b^{-1/2})$. Hence for some $X$ with $|X|\le2\pi D$ the mean over $i$ of the absolute error is as small as we want. Truncate the estimate to the range of $\Psi$ and round it to a finite set of values. The table $\Psi'$ obtained depends only on the word and the position, on $X$ and on the rounded factors at the rows in $X$. There are $\binom D{\le2\pi D}e^{O(\pi D)}=e^{o(D)}$ possibilities. If the error is small enough, \eqref{eq:corr} holds for $\Psi'$ with $\eta_1/2$.
+
+\emph{Refinement.} Divide each cell into the level sets of $\Psi'$, a bounded number, and let $t'_i,v'_i$ be the new means and proportions. Since $\Psi'\ge0$, \eqref{eq:corr} remains true if the minimum with $B$ is omitted in $\zeta$. As $\Psi'$ is constant on the new cells, we may then replace $\zeta_i$ by its mean over the new cell. For $\beta$ the difference $\zeta_i-\bar\zeta_i$ becomes $r(v'_i-v_i)/t_i$, and for $\alpha$ it becomes $r\bigl(\frac{t'_i}{t_i}-1-\frac{v'_i-v_i}{t_i}\bigr)$. As $t_i\ge1$, there is $\eta_2>0$ with
+\[
+ \frac1D\sum_i\Bigl|\frac{t'_i}{t_i}-1\Bigr|\ge\eta_2\qquad\text{or}\qquad\frac1D\sum_i|v'_i-v_i|\ge\eta_2 .
+\]
+Consider the potential $\frac1D\sum_i(\log t_i-v_i^2)$. Its value lies between $-1$ and $\log(aK)$. The mean of $t'/t$ over an old cell is $1$, so $-\frac1D\sum_i\log(t'_i/t_i)$ is a relative entropy, and by Pinsker's inequality it is at least $\frac12(\frac1D\sum|t'_i/t_i-1|)^2$. The mean of $v'$ over an old cell is $v$, so $\frac1D\sum(v_i'^2-v_i^2)=\frac1D\sum(v'_i-v_i)^2$. Thus the potential drops by at least a constant in every refinement. So after a bounded number of refinements \eqref{eq:reg} holds. A partition reached in this way is determined by a bounded number of tables $\Psi'$, so there are $e^{o(D)}$ of them.
+\end{proof}
+
+\subsection{The sum over one cell}
+
+For $t\ge1$ let $y=y(t)\ge0$ be the solution of $y/(1-e^{-y})=t$, with $y(1)=0$. Put $\varphi(t)=e^{-y(t)}$ and
+\begin{equation}\label{eq:R}
+ R(t)=\log(e^y-1)-t\log\frac{ry}t-t,\qquad R(1)=-\log r-1 .
+\end{equation}
+
+\begin{lemma}\label{lem:cell}
+Consider a cell with $D'$ rows, a mean $t$ and a proportion $v$. The sum of $\prod_i\bigl(e^{T_i}\,T_i!\,w_i^{T_i}\bigr)^{-1}$ over all vectors $T$ on the cell with this mean and this proportion, and with the weights \eqref{eq:weights}, is at most
+\[
+ \exp\bigl(D'\bigl[R(t)-2(v-t\varphi(t))^2+o_B(1)\bigr]\bigr),
+\]
+where $o_B(1)\to0$ as $B\to\infty$, uniformly in $t$ and $v$.
+\end{lemma}
+\begin{proof}
+If $t=1$, the only vector is $(1,\dots,1)$, $v=\varphi(1)=1$, and the sum is $(er)^{-D'}$. Let $t>1$, so $y>0$. We have $w_i^{-T_i}=r^{-T_i}t^{T_i}\max(1,\frac{T_i}{Bt})^{T_i}$. Since the sum of $T$ over the cell is $tD'$, the sum in question is
+\[
+ \Bigl(\frac t{ery}\Bigr)^{tD'}\sum_T\prod_i\rho_{T_i},\qquad\rho_k=\frac{y^k}{k!}\max\Bigl(1,\frac k{Bt}\Bigr)^k .
+\]
+For $k>Bt$ we have $\rho_k\le(\frac{ey}{Bt})^k\le\frac yt(\frac eB)^k$, as $k!\ge(k/e)^k$ and $y\le t$. So $\sum_{k\ge1}\rho_k=(e^y-1)(1+o_B(1))$, since $e^y-1\ge y$. The sum over $T$ is at most $\bigl(\sum_k\rho_k\bigr)^{D'}$ times the probability that $vD'$ of $D'$ independent variables with law proportional to $\rho$ are equal to $1$. The probability of the value $1$ is $\frac y{e^y-1}+o_B(1)=t\varphi(t)+o_B(1)$, and the claim follows from Hoeffding's inequality.
+\end{proof}
+
+By \eqref{eq:R}, since the derivative with respect to $y$ vanishes, and $y/t=1-\varphi(t)$,
+\begin{equation}\label{eq:Rp}
+ R'(t)=-\log\frac{ry}t=-\log\bigl[r(1-\varphi(t))\bigr] .
+\end{equation}
+The function $\varphi$ is decreasing. So $R$ has its maximum where $1-\varphi=1/r=1-p$. There $y=x$ and $t=t_*:=xr$, and
+\begin{equation}\label{eq:Rmax}
+ R(t)\le R(t_*)=\log(e^x-1)-xr .
+\end{equation}
+
+\begin{proof}[Proof of \eqref{eq:Z} for $\sigma=0$]
+Sum over $m$, over the partitions in $\mathfrak P$ and over the possible means and proportions in the cells. These are $e^{o(D)}$ possibilities. For each of them Lemmas~\ref{lem:entropy}, \ref{lem:partition} and~\ref{lem:cell} apply. Here $\theta M=\lambda D/a$, and $g_0^{(e)}=\prod_{i\in e}(r(1-u_i)+ru_i)=r^a=\Phi=a/\lambda$. So the sum is at most $\exp(D[1+R(t_*)+O(\eta)+o_B(1)+o(1)])$. Let $D\to\infty$, then $B\to\infty$ and $\eta\to0$.
+\end{proof}
+
+\subsection{Cells with a small mean}
+
+Let now $\sigma=1$ and $w=p_1$. We shall need $t_i\ge2$ for most rows. Fix $K$, $B$, $\eta$ and $\mathfrak P$.
+
+\begin{lemma}\label{lem:lowmean}
+For every $\varepsilon>0$ the sets $S\in\mathcal U_1$ with $|S|\le KD$ for which some partition in $\mathfrak P$ has more than $\varepsilon D$ rows in cells with $t_i<2$ contribute at most $e^{-cD}Z_1$ to $Z_1$, with a constant $c>0$, for large $D$.
+\end{lemma}
+\begin{proof}
+Let every column be present independently with probability $\frac\theta{1+\theta}=\frac\lambda{b+\lambda}$, and let $\mathbf S$ be the random set. Then $\mathbf S$ conditioned on $\mathcal U_1$ has the law $\theta^{|S|}/Z_1$. The event $\mathcal U_1$ is increasing: a new column joins some components, none of which is a tree.
+
+For a constant $h$ let $\omega_i(S)$ be the number of columns $e\in S$ through the row $i$ such that at least two other rows of $e$ are the starting points of simple paths of length $h$ in $G(S)$ which avoid $e$. This is increasing in $S$.
+
+(a) \emph{For $S\in\mathcal U_1$ and every set $X$ of rows, $\sum_{i\in X}T_i\ge\sum_{i\in X}\omega_i(S)-\frac{D+|S|}{h+1}$.} If a pair $(i,e)$ is counted by $\omega_i$ but not by $T_i$, its letter is $\C$. So $e$ is in an attached tree, $i$ is its parent, and the other rows of $e$ are its children. Two of the children have descendants at distance $h$. In the forest of all attached trees consider the vertices with a descendant at distance at least $h$. They form a forest in which $e$ has at least two children. The number of such $e$ is at most the number of leaves of this forest. Below different leaves there are disjoint trees with at least $h+1$ vertices, counting the leaf.
+
+(b) \emph{$\E\omega_i(\mathbf S)\ge2.002-o(1)$, uniformly in $i$.} The graph $G(\mathbf S)$ near $i$ converges to the tree in which a row has $\Pois(\lambda)$ columns below it and a column has $d$ rows below it, uniformly in $i$, by the exploration used for Proposition~\ref{prop:slots}. The probability that a row has descendants in $j$ further generations of rows is $\rho_j$, where $\rho_0=1$ and $\rho_{j+1}=1-\exp(-\lambda(1-(1-\rho_j)^d))$. By \eqref{eq:par} and $\mu=1$ we have $\lambda=\frac a\Phi=\frac{a(1-w)^a}{1-w^a}>a(1-w)^a$. For $a=3$ this is at least $3(\frac{15}{16})^3>2.4719$. For $a\ge4$ it is at least $a(1-ae^{-0.93a})>3.6$. So $1-\exp(-\lambda(1-0.1^d))\ge1-e^{-2.447}>0.9$, and by induction $\rho_j>0.9$ for all $j$. Two given rows below a column have long paths with probability more than $0.81$. So the limit of $\E\omega_i$ is at least $0.81\lambda>2.002$.
+
+(c) \emph{There is $c>0$ such that $\Pro(\sum_{i\in X}\omega_i(\mathbf S)<2.001|X|)\le e^{-cD}$ for each $X$ with $|X|\ge\varepsilon D$ and large $D$.} Let $\omega_i^h$ be $\omega_i$ if the ball of radius $h+2$ around $i$ in $G(\mathbf S)$ has at most $H$ vertices, and $0$ otherwise. For a large constant $H$ we have $\E\omega_i^h\ge2.0015$ for all $i$, since the ball is tight and $\omega_i$ has a bounded second moment. Consider the change of $\sum_{i\in X}\omega_i^h$ if one column $e$ is added to a set $S$. If the term of $i$ changes, then the ball around $i$ is small in $S$ or in $S+e$, hence in $S$, and $G(S)$ contains a path of length at most $h+1$ from $i$ to a row of $e$. All vertices of this path have degree at most $H$ in $G(S)$. So at most $a\sum_{j\le h+1}H^j$ terms change, each by at most $H$. So the sum is a function of $M$ independent indicators, each of which changes it by at most a constant $C$. Reveal them one by one. The conditional variance of an increment of the martingale is at most $C^2\lambda/b$, and $M\lambda/b=\lambda D/a$. Hence $\Pro(\sum_X\omega_i^h\le\E\sum_X\omega_i^h-\tau D)\le\exp(-\kappa\tau D+\kappa^2C^2\lambda D/a)$ for $0<\kappa\le1/C$, and we choose $\kappa$ small. Since $\omega_i\ge\omega_i^h$, the claim follows.
+
+(d) The event in (c) is decreasing. By Harris's inequality its conditional probability given $\mathcal U_1$ is at most $e^{-cD}$. There are $e^{o(D)}$ unions $X$ of cells of partitions in $\mathfrak P$. So with conditional probability at least $1-e^{-cD/2}$ either $|\mathbf S|>KD$, or $\sum_{i\in X}\omega_i\ge2.001|X|$ for all such $X$ with $|X|\ge\varepsilon D$. In the second case (a) gives $\sum_{i\in X}T_i\ge2.001|X|-\frac{(1+K)D}{h+1}\ge2|X|$ if $h+1\ge1000(1+K)/\varepsilon$. If $X$ is the union of the cells with $t_i<2$, then $\sum_{i\in X}T_i<2|X|$, and so $|X|<\varepsilon D$.
+\end{proof}
+
+\subsection{The variation of the proportion of singletons}
+
+Let $\sigma=1$, $w=p_1$, and for a partition and a vector $T$ let $\Delta_i=u_i-w$, and
+\begin{equation}\label{eq:Pi}
+ \Pi_i=R(t_*)-R(t_i)+2(v_i-t_i\varphi(t_i))^2\ge0 .
+\end{equation}
+
+\begin{lemma}\label{lem:gain}
+If $t_i\ge2$, then $\Pi_i\ge\frac{24}{19}\Delta_i^2$. If $t_i\ge2$ for all rows $i$ of a column $e$, then
+\[
+ \frac\lambda a\,g_1^{(e)}\bigl(r(1-u_i),ru_i,1\bigr)-1\le\frac{11}{10}\cdot\frac1a\sum_{i\in e}\Delta_i^2 .
+\]
+\end{lemma}
+\begin{proof}
+From $t=y/(1-\varphi)$ and $\varphi=e^{-y}$ we get $\varphi'(t)=-\frac{\varphi(1-\varphi)}{1-t\varphi}$. For $t\ge2$ we have $y>\frac32$, since $\frac{3/2}{1-e^{-3/2}}<2$. So $\varphi<0.224$, $t\varphi=\frac y{e^y-1}<0.432$, and $|\varphi'|<\frac{0.224\cdot0.776}{0.568}<\frac13$. By \eqref{eq:Rp}, $|R'(t)|=|\log(1-\varphi(t))-\log(1-w)|\ge|\varphi(t)-w|$. We have $t_*=xr>\log16>2$ and $\varphi(t_*)=w$. Integrating from $t_i$ to $t_*$ and substituting $\varphi$, $R(t_*)-R(t_i)\ge3\int|\varphi-w|\,d\varphi=\frac32(\varphi(t_i)-w)^2$. Moreover $2(v_i-t_i\varphi(t_i))^2=2t_i^2(u_i-\varphi(t_i))^2\ge8(u_i-\varphi(t_i))^2$. For real $\xi$ we have $\frac32(\xi-w)^2+8(u-\xi)^2\ge(\frac23+\frac18)^{-1}(u-w)^2=\frac{24}{19}(u-w)^2$.
+
+For the second claim, by \eqref{eq:G} and $1/r=1-w$,
+\[
+ g_1^{(e)}=r^a\Bigl[1-\prod_{i\in e}u_i-\sum_{i\in e}(1-u_i)\prod_{j\ne i}u_j+(1-w)\sum_{i\in e}\prod_{j\ne i}u_j\Bigr]
+ =r^a\Bigl[1+d\prod_{i\in e}u_i-w\sum_{i\in e}\prod_{j\ne i}u_j\Bigr] ,
+\]
+and $\frac{\lambda r^a}a=\frac{r^a}\Phi=\frac1{1-w^a}$. Expand in $\Delta$. For a set $E\subseteq e$ with $k$ elements the coefficient of $\prod_{i\in E}\Delta_i$ in the last bracket, apart from the term $1$, is $dw^{a-k}-(a-k)w^{a-k}=(k-1)w^{a-k}$. For $k=0$ this gives $-w^a$ and for $k=1$ it vanishes. Hence
+\begin{equation}\label{eq:expand}
+ \frac\lambda ag_1^{(e)}-1=\frac1{1-w^a}\sum_{k=2}^a(k-1)w^{a-k}\sum_{E\subseteq e,\,|E|=k}\ \prod_{i\in E}\Delta_i .
+\end{equation}
+As $t_i\ge2$ and $v_i\le1$, we have $0\le u_i\le\frac12$ and $|\Delta_i|\le\nu:=\frac12-w$. By the inequality of the means $\prod_{i\in E}|\Delta_i|\le\nu^{k-2}\cdot\frac1k\sum_{i\in E}\Delta_i^2$. The mean over all $E$ with $k$ elements gives $\nu^{k-2}\frac1a\sum_{i\in e}\Delta_i^2$. So \eqref{eq:expand} is at most $\frac1a\sum_{i\in e}\Delta_i^2$ times
+\[
+ \frac{\sum_{k=2}^a(k-1)\binom akw^{a-k}\nu^k}{\nu^2(1-w^a)}=\frac{a\nu(w+\nu)^d-(w+\nu)^a+w^a}{\nu^2(1-w^a)}=\frac{d2^{-a}-aw2^{-d}+w^a}{\nu^2(1-w^a)} .
+\]
+For $a=3$ the numerator is $(1+w)\nu^2$, and the value is $\frac{1+w}{1-w^3}<1.07$. For $a\ge4$ we have $w^a\le aw2^{-d}$, $d2^{-a}\le\frac3{16}$ and $\nu\ge\frac7{16}$, and the value is below $1$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:Z} for $\sigma=1$]
+By Lemma~\ref{lem:lowmean} it suffices to consider the sets $S$ with $|S|\le KD$ for which the partition chosen for $T$ in Lemma~\ref{lem:partition} has at most $\varepsilon D$ rows with $t_i<2$. Again sum over the $e^{o(D)}$ possible sizes, partitions, means and proportions. By Lemmas~\ref{lem:entropy}, \ref{lem:partition} and~\ref{lem:cell} and $\theta M=\lambda D/a$ the contribution of one possibility is at most the exponential of
+\[
+ D\Bigl[\frac\lambda a\E_eg_1^{(e)}\bigl(r(1-u_i),ru_i,1\bigr)+R(t_*)\Bigr]-\sum_i\Pi_i+D\bigl(O(\eta)+o_B(1)+o(1)\bigr) .
+\]
+At most a proportion $a\varepsilon$ of the columns has a row with $t_i<2$, and $\frac\lambda ag_1^{(e)}$ is bounded. For the other columns use Lemma~\ref{lem:gain}. The host is regular, so the sum over them of $\frac1a\sum_{i\in e}\Delta_i^2$ is at most $\frac MD\sum_{i:t_i\ge2}\Delta_i^2\le\frac MD\cdot\frac{19}{24}\sum_i\Pi_i$. Since $\frac{11}{10}\cdot\frac{19}{24}=1-\frac{31}{240}$, the exponent is at most
+\begin{equation}\label{eq:margin}
+ D\bigl[1+R(t_*)\bigr]-\frac{31}{240}\sum_i\Pi_i+D\bigl(O(\eta)+O(\varepsilon)+o_B(1)+o(1)\bigr) .
+\end{equation}
+Let $D\to\infty$, then $B\to\infty$ and $\eta,\varepsilon\to0$. With \eqref{eq:Rmax} this is \eqref{eq:Z}.
+\end{proof}
+
+This completes the proof of Theorem~\ref{thm:main}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:shape}]
+Let $\mathcal K$ be the class of sets of size $s$ from which $S$ is drawn. Then $\log(\theta^s|\mathcal K|)=D[1+R(t_*)]+o(D)$ by Theorem~\ref{thm:main}. Let $D\bar v$ be the number of rows outside the $2$-core. These are the rows with $T_i=1$, so $\bar v$ is the mean of the $v_i$ for any partition. The columns outside the core correspond to the incidences with the letter $\C$. Their number is $as-\sum_iT_i=as-D\bar t$, where $\bar t$ is the mean of the $t_i$. We have $a-t_*=z$ and $t_*w=xrw$, and these are the values in the theorem.
+
+Let $\Pi(t,v)$ be the function in \eqref{eq:Pi} on $t\ge1$, $0\le v\le1$. It is continuous. It vanishes only at $(t_*,t_*w)$, since $R$ has a unique maximum. As $t\to\infty$, $R'(t)\to-\log r<0$, so $\Pi$ grows at least linearly in $t$. Hence for each $\varepsilon'>0$ there is $c_1>0$ such that $\frac1D\sum_i\Pi_i\ge c_1$ whenever $|\bar t-t_*|\ge\varepsilon'$ or $|\bar v-t_*w|\ge\varepsilon'$: indeed $|t-t_*|+|v-t_*w|\le\frac{\varepsilon'}2+C\,\Pi(t,v)$ with $C=C(\varepsilon')$. By \eqref{eq:margin} the sets of size $s$ with such a deviation have a total weight of at most $\exp(D[1+R(t_*)]-\frac{31}{240}c_1D+D(O(\eta)+O(\varepsilon)+o_B(1)+o(1)))$, apart from those in Lemma~\ref{lem:lowmean}, which contribute at most $e^{-cD}Z_1$. Choose $B$ large and $\eta,\varepsilon$ small, and divide by $\theta^s|\mathcal K|$.
+\end{proof}
+
+\section{Acyclic complexes}\label{sec:cor}
+
+\begin{proof}[Proof of Corollary~\ref{cor:kalai}]
+\emph{Hypertrees are connected covers.} Let $\partial$ be the signed boundary matrix with rows and columns as in the simplicial host. The hypertrees are the bases of its column space \cite[Section~4]{LL}. No row of $\partial$ is zero, so a basis covers all rows. Suppose that $S$ is a basis and that $G(S)$ is not connected. Since the host is connected, there is a column $e$ whose rows do not all lie in one component. Let $Y$ be the set of rows of one component which meets $e$. Write $\partial e=\sum_{f\in S}c_f\partial f$. The part of this sum with $f\subseteq Y$ is the restriction $y$ of $\partial e$ to $Y$. So $y$ is a boundary, and hence a cycle. But the boundary of a proper non-empty part of the terms of $\partial e$ is not zero: if $\rho\in Y$ and $\rho'\notin Y$ are two $d$-subsets of $e$, then $\rho\cap\rho'$ is contained in no other $d$-subset of $e$, and it has the coefficient $\pm1$ in $\partial y$. This is a contradiction.
+
+\emph{Counts.} The number of rational hypertrees is $\exp(s\log b-I_aD+o(D))$ by \cite{Count,LL}, and by \cite[Lemma~6]{LL} the same upper bound holds for the sets which can be matched to distinct rows. A hypertree can be matched, since a non-zero minor of $\partial$ contains a non-zero product. Dividing by $N_s$ and by $K_s$ we get the three probabilities from Theorem~\ref{thm:main}.
+
+\emph{Positivity.} Let $t=-\log p_0=a(1-p_0)$. Taking $v=t$ in the definition of $I_a$ we get $I_a\ge\log\frac t{1-p_0}-\frac ta=\log a-(1-p_0)$. Moreover $\frac{p_0\log p_0}{1-p_0}=-ap_0$, so $\gamma_0=1-\log a-ap_0-d\log(1-p_0)$. The sum is $d(-p_0-\log(1-p_0))\ge\frac d2p_0^2$. By Lemma~\ref{lem:scalar}, $\gamma_0-\gamma_1\le-\log(1-p_1^a)\le2p_1^a$. If $a=3$, this is at most $2e^{-8.37}<0.0005$, while $\frac d2p_0^2\ge e^{-6}>0.002$. If $a\ge4$, it is at most $2e^{-0.93a^2}\le2e^{-3.72a}<e^{-2a}\le\frac d2p_0^2$. So $I_a+\gamma_1>0$.
+\end{proof}
+
+\emph{Cubes.} Let the rows be the $(k-1)$-faces and the columns the $k$-faces of the $n$-cube, with $k\ge2$ fixed, so $a=2k$. This is a connected host, and by \cite[Theorem~5]{Cubes} the number of bases and the number of sets which can be matched are both $\exp(s\log b-I_aD+o(D))$. The proof above applies with one change. In the first step choose the rows $\rho\in Y$, $\rho'\notin Y$ of $e$ such that they are not opposite faces of the cube $e$. This is possible, since the graph of the facets of a $k$-cube in which opposite facets are not joined is connected for $k\ge2$. Then $\rho\cap\rho'$ is a $(k-2)$-face which lies in no other facet of $e$.
+
+\paragraph{Status.} AI systems developed, wrote and reviewed this work under Sinity's direction. No human has reviewed it independently. The proofs are written proofs and have not been formalized. The constants in the table were computed in floating point arithmetic. A program in the repository also checks the expansion \eqref{eq:expand} and, on small graphs, Lemma~\ref{lem:letters}. In a literature search on 27 and 28 December 2026 we found no earlier count of covers or of connected sets in linear hosts and no earlier answer to Kalai's question. The search was not exhaustive.
+
+\begin{thebibliography}{9}\small
+\bibitem{BCK} M. Behrisch, A. Coja-Oghlan and M. Kang, The asymptotic number of connected $d$-uniform hypergraphs, \emph{Combin.\ Probab.\ Comput.}\ 23 (2014), 367--385.
+\bibitem{BR} B. Bollob\'as and O. Riordan, Counting dense connected hypergraphs via the probabilistic method, \emph{Random Structures Algorithms} 53 (2018), \arx{1511.04739}.
+\bibitem{Kalai22} G. Kalai, From Helly to Cayley IV: Probability questions, \emph{Combinatorics and more}, 6 July 2008, \href{https://gilkalai.wordpress.com/2008/07/06/from-helly-to-cayley-iv-probability-questions/}{gilkalai.wordpress.com}.
+\bibitem{Count} Sinity, \href{https://github.com/Sinity/hypertrees/blob/master/hypertrees.pdf}{Counting labelled rational hypertrees and the exponential cost of collapsibility}, 2026.
+\bibitem{LL} Sinity, \href{https://github.com/Sinity/hypertrees/blob/master/local-limit.pdf}{The local limit of uniform rational hypertrees}, 2026.
+\bibitem{Cubes} Sinity, \href{https://github.com/Sinity/hypertrees/blob/master/cubes.pdf}{Uniform cubical trees and the probability of collapse}, 2026.
+\end{thebibliography}
+\end{document}
