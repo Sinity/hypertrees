@@ -32,8 +32,12 @@ configuration of twenty squares used for torsion and counts the square trees of 
 
 AI systems developed, wrote and reviewed the proofs under Sinity's direction.
 There has been no independent human review. The proofs are written proofs.
-For the counting paper, a separate Lean check covers only the finite counting
-inequalities of Section 2 under their stated hypotheses, and is not included here.
+The directory [lean](lean/) contains Lean 4 proofs of finite statements used in
+them: the finite upper bounds for the counts, the rank of the simplicial
+boundary, the extension inequalities, the code for collapsible sets, the
+reverse count for torsion and the certificate for the twenty squares. Its
+[README](lean/README.md) lists them. The asymptotic statements, the local
+limits and the bounds for collapse probabilities are not formalized.
 
 ## Building
 
