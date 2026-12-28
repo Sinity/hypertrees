@@ -1,0 +1,436 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{174862}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Sinity},pdftitle={The binary homology of determinantal hypertrees}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape The binary homology of determinantal hypertrees}
+\fancyhead[R]{\small Sinity}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pois}{\mathrm{Pois}}
+\newcommand{\Pro}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\F}{\mathbb F_2}\newcommand{\Ho}{\mathcal H}
+\DeclareMathOperator{\tr}{tr}\DeclareMathOperator{\Aut}{Aut}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} The binary homology of determinantal hypertrees\par}
+\medskip
+{\large Sinity}\qquad 28 December 2026\qquad Research preprint
+\end{center}
+\begin{abstract}
+Choose a two-dimensional rational hypertree $T$ on $n$ vertices with probability proportional to $|H_1(T;\mathbb Z)|^2$. We determine the limiting distribution of $\dim H_1(T;\F)$. The cohomology $H^1(T;\F)$ has a subspace spanned by classes with small support, whose dimension $R$ tends to a Poisson variable. Its mean $\Lambda=0.000545\ldots$ is given in closed form. Conditionally on $R=r$ the remaining dimension is asymptotically distributed as the corank of a large uniform binary matrix with $r$ more columns than rows. In particular the probability that $|H_1(T;\mathbb Z)|$ is odd tends to $e^{-\Lambda}\prod_{i\ge1}(1-2^{-i})$. We also show that, for all primes simultaneously, the supports of cocycles have no small components other than those found by M\'esz\'aros, up to maximum degree $\eta n$. If $tn^2$ random triangles are added, the dimension becomes Poisson with an explicit mean depending on $t$. A law for the whole $2$-primary part was announced earlier in a preprint that is no longer available.
+\end{abstract}
+
+\section{Results}\label{sec:results}
+
+A (two-dimensional) \emph{hypertree} on $[n]$ is a set $T$ of $s=\binom{n-1}2$ triangles whose columns in the signed boundary matrix $\partial=\partial_2$ are linearly independent over $\mathbb Q$. Together with the complete graph on $[n]$ it is a complex with finite $H_1(T;\mathbb Z)$. Let $T=T_n$ be random with
+\begin{equation}\label{eq:law}
+ \Pro(T_n=T)=n^{-\binom{n-2}2}\,|H_1(T;\mathbb Z)|^2 .
+\end{equation}
+This is a probability measure by Kalai's theorem \cite{Kalai}, and it is determinantal \cite{Lyons}. Kahle and Newman \cite{KN} conjectured that the $p$-primary part of $H_1(T_n;\mathbb Z)$ has the Cohen--Lenstra distribution in the limit. Jung \cite{Jung} proved this for odd $p$. For $p=2$ it is false, as M\'esz\'aros \cite{Mes2} showed. The reason is that cocycles supported on a pentagon occur with positive probability. We determine the limiting distribution of the dimension of $H_1(T_n;\F)$, which equals that of $\Ho=H^1(T_n;\F)$.
+
+An element of $\Ho$ is represented by a graph $f$ on $[n]$ such that every triangle in $T_n$ contains an even number of edges of $f$. Two graphs represent the same class if they differ by a cut. Let $|f|$ be the smallest number of edges among the representatives of the class of $f$. For $r\ge0$ let
+\[
+ p_r(d)=2^{-d(d+r)}\,\frac{\prod_{i>d+r}(1-2^{-i})}{\prod_{i=1}^d(1-2^{-i})}\qquad(d\ge0).
+\]
+This is the limit for $N\to\infty$ of the distribution of the corank of a uniform $N\times(N+r)$ matrix over $\F$. The Cohen--Lenstra prediction for $\dim\Ho$ is $p_0$.
+
+\begin{theorem}\label{thm:law}
+Let $M_n\to\infty$ with $M_n=o(n^2)$. With probability tending to one, the classes in $\Ho$ with $|f|\le M_n$ form a subspace. Let $R_n$ be its dimension and $D_n$ its codimension in $\Ho$. Then $(R_n,D_n)$ converges in distribution to $(R,D)$, where
+\[
+ R\sim\Pois(\Lambda),\qquad \Pro(D=d\mid R=r)=p_r(d).
+\]
+Here, with the smallest positive solution $\tau$ of $\tau=e^{2\tau-2}$ and $V=\tau/(1-\tau)$,
+\begin{equation}\label{eq:Lambda}
+ \Lambda=-\log(1-2\tau)-2V-\tfrac23V^3(1-\tau^3)=0.000545123\ldots .
+\end{equation}
+Moreover $\E|\Ho|\to1+e^\Lambda$.
+\end{theorem}
+
+So $R_n$ and $D_n$ are not asymptotically independent, and the small classes decrease the number of the other ones. For instance
+\[
+ \Pro\bigl(|H_1(T_n;\mathbb Z)|\text{ is odd}\bigr)\longrightarrow e^{-\Lambda}\prod_{i\ge1}(1-2^{-i})=0.288630\ldots,
+\]
+instead of $0.288788\ldots$ for $p_0$. The correction is small, but it dominates the tail: $\Pro(D=d\mid R=r)$ decreases like $2^{-d(d+r)}$, whereas $\Pro(R=r)=e^{-\Lambda}\Lambda^r/r!$.
+
+\paragraph{Small supports.} A \emph{nice unicyclic graph} is a connected graph with exactly one cycle, such that this cycle has odd length and, if it is a triangle, its three vertices have degree at least three. M\'esz\'aros \cite{Mes3} proved that these are the connected graphs which occur, with probability bounded below, as supports of cocycles in $Z^1(T_n;\mathbb F_p)$, and only for $p=2$. He also proved that with high probability a component of a support has more than $c\log n$ vertices or is of this kind, and asked whether $c\log n$ can be improved. Here a component of the support of $f$ is a component, with at least one edge, of the graph of the edges on which $f$ does not vanish.
+
+\begin{theorem}\label{thm:components}
+There is an $\eta>0$ such that with probability tending to one the following holds for all primes $p$ and all cocycles $f\in Z^1(T_n;\mathbb F_p)$. If a component of the support of $f$ has maximum degree at most $\eta n$, then $p=2$ and the component is a nice unicyclic graph. The number of edges of the largest such component is bounded in probability.
+\end{theorem}
+
+In particular $c\log n$ can be replaced by $\eta n$. The order of magnitude is optimal, since the edges at a vertex are the support of a coboundary. The variable $R$ in Theorem~\ref{thm:law} is the limit of the number of nice unicyclic graphs which are cocycles modulo $2$. For each such graph $F$ with $m$ edges, the number of copies has a Poisson limit with mean
+\begin{equation}\label{eq:lambdaF}
+ \lambda_F=\frac{e^{-2m}\det Q_F}{|\Aut F|},\qquad\Lambda=\sum_F\lambda_F ,
+\end{equation}
+where $Q_F=\sum_\sigma v_\sigma v_\sigma^{\mathsf T}$. The sum is over the triangles $\sigma$ with exactly two edges in $F$, and $v_\sigma\in\mathbb R^{F}$ is the restriction of the column of $\sigma$ to the rows in $F$. The formula \eqref{eq:Lambda} follows by summation over all $F$ (Proposition~\ref{prop:Lambda}).
+
+\paragraph{Adding triangles.} Let $T_n^{(j)}$ be $T_n$ together with a uniform set of $j$ triangles not in $T_n$.
+
+\begin{theorem}\label{thm:add}
+Let $j\to\infty$ and $j/n^2\to t\in[0,\infty)$. Then $\dim H_1(T_n^{(j)};\F)$ converges in distribution to $\Pois(\Lambda(t))$, where $\Lambda(t)=\sum_Fe^{-6mt}\lambda_F$. This is the expression in \eqref{eq:Lambda} with $\tau$ replaced by the smallest positive solution of $\tau=e^{2\tau-2-6t}$. If $j/n^2\to\infty$, the dimension is zero with probability tending to one.
+\end{theorem}
+
+So a slowly growing number of triangles kills all classes except those with small support. The latter disappear when the number of triangles is of order $n^2$.
+
+\paragraph{Previous work.} The preprint \cite{He} by Z.~He, deposited on 13 December 2026, announced an explicit limit law for the whole $2$-primary part of $H_1(T_n;\mathbb Z)$ described by a Poisson variable and a Cohen--Lenstra group. The repository removed the record on 18 December. We could see only its title and excerpts of its abstract in search results, not the text. We therefore do not claim priority for the law in Theorem~\ref{thm:law}, which concerns only dimensions over $\F$, and give an independent proof. We take from Jung \cite{Jung} the expansion of the determinant for cochains without structure and the restriction of the determinant to a support, and from M\'esz\'aros \cite{Mes4} the use of the equation $W=W*W$. For odd $p$ small supports have asymptotically no effect. Here one has to control small and dense classes jointly. The main estimate for this is Proposition~\ref{prop:tail}.
+
+\section{Determinants}\label{sec:det}
+
+Write $E$ for the set of edges of the complete graph and $\partial\sigma\in\mathbb R^E$ for the column of a triangle $\sigma$. For a set $W$ of triangles let
+\[
+ C(W)=\frac1n\sum_{\sigma\in W}\partial\sigma\,\partial\sigma^{\mathsf T},
+\]
+and let $P$ be the orthogonal projection of $\mathbb R^E$ onto the space of coboundaries, $P=\frac1n\partial_1^{\mathsf T}\partial_1$. This space has dimension $n-1$, and its complement $Z$ is the space of cycles, of dimension $s$. A calculation of the entries shows $C(W)+P=I$ if $W$ contains all triangles. As $|H_1(T;\mathbb Z)|^2=n^{-(n-2)}\det(\partial_T^{\mathsf T}\partial_T)$ \cite{Kalai}, \eqref{eq:law} and the Cauchy--Binet formula in $Z$ give
+\begin{equation}\label{eq:det}
+ \Pro(T_n\subseteq W)=\det(C(W)+P).
+\end{equation}
+
+\paragraph{Tuples.} Fix $k\ge0$, put $G=\F^k$, $b=2^k$ and $q=b-1$. A $k$-tuple of graphs is a colouring $x\in G^E$. For $a\in G\setminus0$ let $\chi_a(g)=(-1)^{a\cdot g}$, and let $A_a$ be the symmetric matrix with entries $\chi_a(x_{ij})$ for $i\ne j$ and zero diagonal. Addition of a cut to the $k$-tuple conjugates $A_a$ by a diagonal matrix of signs and does not change its norm. We always use the operator norm $\|\cdot\|$. Let $W(x)$ be the set of triangles on which the three colours have sum $0$. The classes of $x_1,\dots,x_k$ all lie in $\Ho$ if and only if $T_n\subseteq W(x)$. There are $b^{\binom n2-(n-1)}=b^s$ tuples modulo cuts. For a uniform $x\in G^E$ and any event $\mathcal E$ invariant under cuts, and any set $W$, the sum of $\Pro(T_n\subseteq W\cap W(x))$ over the tuples modulo cuts in $\mathcal E$ is therefore
+\begin{equation}\label{eq:sum}
+ b^s\,\E_x\mathbf 1_{\mathcal E}\det(C(W\cap W(x))+P)=\E_x\mathbf 1_{\mathcal E}\det(b\,C(W\cap W(x))+P).
+\end{equation}
+
+\paragraph{Restriction to a support.} Let $g$ be a graph with $\ell$ edges and maximum degree at most $n/8$. Let $S$ be the diagonal projection of $\mathbb R^E$ onto the coordinates outside $g$. Then for every $W$ and $b$
+\begin{equation}\label{eq:compress}
+ \det(b\,C(W)+P)\le e^{5\ell/n}\det\bigl(b\,C(W)+SPS\bigr),
+\end{equation}
+and the quotient of the two determinants is $1+O(1/n)$ if $\ell$ is fixed. To see this let $U$ have orthonormal columns that span the coboundaries. In a basis adapted to $Z$ and its complement the matrix $[V\mid SU]$, with $V$ an orthonormal basis of $Z$, is block triangular, and
+\[
+ \det(b\,C(W)+SPS)=\det(b\,C(W)+P)\,\det(U^{\mathsf T}SU)^2 .
+\]
+The nonzero eigenvalues of $U^{\mathsf T}(I-S)U$ are those of $\frac1n$ times the Laplacian of $g$. They have sum $2\ell/n$ and are at most $1/4$, which gives \eqref{eq:compress}.
+
+The matrix $SPS$ vanishes in the rows of $g$. We shall bound the determinant on the right by Fischer's inequality, that is by the product of determinants of diagonal blocks.
+
+\section{Nice unicyclic graphs}\label{sec:nug}
+
+Let $F$ be a graph. A \emph{link} is the restriction $v_\sigma$ of the column of a triangle $\sigma$ with exactly two edges in $F$. We view it as a link between these two edges, which share a vertex. If the edges at this vertex are oriented outwards, the two entries of $v_\sigma$ are opposite. So a vector $y\in\mathbb R^F$, viewed as an antisymmetric function on oriented edges, is orthogonal to $v_\sigma$ if and only if $y$ has the same value on the two edges oriented outwards.
+
+\begin{lemma}\label{lem:nug}
+Let $F$ be a connected graph with at least one edge which misses a vertex of $[n]$, and let $T$ be a hypertree none of whose triangles contains exactly one edge of $F$.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(a)] $F$ is not a tree.
+\item[(b)] Let $F$ have exactly one cycle. If some $f\in Z^1(T;\mathbb F_p)$ has $F$ as a component of its support, then $p=2$ and $F$ is a nice unicyclic graph.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The restrictions to $F$ of the columns in $T$ span $\mathbb R^F$. In fact, a vector $y\in\mathbb R^F$ orthogonal to all of them, extended by zero, is a real cocycle of $T$, hence a coboundary. It vanishes on all edges at the missing vertex, so $y=0$.
+
+If $F$ is a tree, all nonzero restrictions are links. Let $\varphi$ be the vertex function which is $0$ and $1$ on the two parts of $F$. The outward values of its coboundary, restricted to $F$, are equal at every vertex, so it is orthogonal to all links. This contradicts the spanning property. The same argument excludes unicyclic graphs with an even cycle, and it excludes $T$ whose restrictions to $F$ are links if $F$ has a triangle $uvw$ with $u$ of degree two. In the latter case the edges $uv,uw$ are not linked, as the triangle $uvw$ has three edges in $F$. We can split $u$ into two leaves and apply the argument for trees.
+
+(b) The function $f$ restricted to $F$, extended by zero, is a cocycle, because two edges of a triangle in the support belong to the same component. It vanishes on no edge of $F$. A triangle of $T$ with three edges in $F$ is the unique cycle of $F$. If $p=2$, this triangle is not in $T$, since the sum of its values is $1$. So all restrictions are links, and $F$ is nice by the previous paragraph.
+
+Let $p$ be odd. Along links $f$ keeps its value up to sign. In a component of the link graph all values of $f$ are $\pm c$ with $c\ne0$, and since $2c\ne0$ the signs define a vector in $\{\pm1\}^F$, zero outside this component, which is orthogonal to all links. So the rank of the links is at most $|F|$ minus the number of components of the link graph. By the spanning property there must be exactly one component, and $T$ contains the triangle $uvw$ which is the cycle of $F$. Take a shortest path of links between two different edges of this triangle. Its inner edges are not in the triangle, so they lie in the tree attached to the triangle at the common vertex $w$ of the two edges $uw,vw$. We follow the values of $f$ along the path. In a star outward values are constant, and the path must return through an edge of the tree by which it has left a star. Hence $f(w\to u)=f(w\to v)$. As the sum of $f$ over the oriented cycle $u\to w\to v\to u$ vanishes, $f(v\to u)=0$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:basis}
+Let $F$ be the union of $r$ vertex-disjoint nice unicyclic graphs with $m$ edges in total. Let $B$ be a set of $m$ triangles with two edges in $F$ whose links are a basis of $\mathbb R^F$. The square of the determinant is $4^r$, and the full columns $\partial\sigma$, $\sigma\in B$, are linearly independent modulo $2$. If $F$ is a nice unicyclic graph with degrees $\delta_v$, then
+\begin{equation}\label{eq:detQ}
+ \det Q_F=4\prod_v\delta_v^{\delta_v-2}\qquad\text{or}\qquad
+ \det Q_F=4\prod_{v}\delta_v^{\delta_v-2}\prod_{v\in\mathrm{cycle}}\frac{\delta_v-2}{\delta_v},
+\end{equation}
+if the cycle is longer than $3$ or a triangle, respectively.
+\end{lemma}
+\begin{proof}
+Each component of the link graph of $B$ has as many links as edges of $F$, so it contains exactly one cycle. As there are no links between different components of $F$, it lies in one component $F_i$. If there were two of them in $F_i$, one would miss an edge of the cycle of $F_i$, and the links on it would be dependent by the argument for trees. So there is one for each $F_i$. The determinant of a signed cycle is $0$ or $\pm2$, and the attached trees contribute $\pm1$. The only linear relation modulo $2$ between the links in $F_i$ is the sum over the cycle of the link graph. The triangles in this cycle have different third edges, which are not in $F$, since otherwise $F_i$ would contain a cycle of length four. So their sum does not vanish, and third edges for different $i$ are disjoint.
+
+To count the bases $B$ for connected $F$, consider the links in the star of a vertex $v$. They form a graph on the $\delta_v$ edges at $v$. If it has a cycle, the links are dependent. So it is a forest with at most $\delta_v-1$ links, and since $\sum_v(\delta_v-1)=2m-m=m$, it is a tree for every $v$. Conversely, if the links form a spanning tree in every star, a vector $y$ orthogonal to all of them has a constant outward value at each vertex, with opposite values at adjacent vertices, and vanishes because the cycle is odd. All pairs of edges at $v$ can be linked, except for the two edges of a triangle at its vertices. The number of spanning trees of the complete graph on $\delta$ vertices is $\delta^{\delta-2}$, and $\delta^{\delta-2}-2\delta^{\delta-3}$ of them avoid a given edge. By the Cauchy--Binet formula $\det Q_F$ is $4$ times the number of bases.
+\end{proof}
+
+\begin{proposition}\label{prop:Lambda}
+For $0<z\le e^{-2}$ let $\tau$ be the smallest positive solution of $\tau=ze^{2\tau}$, and $V=\tau/(1-\tau)$. Then
+\[
+ \sum_F\frac{z^{|F|}\det Q_F}{|\Aut F|}=-\log(1-2\tau)-2V-\tfrac23V^3(1-\tau^3),
+\]
+where $F$ runs over the isomorphism classes of nice unicyclic graphs.
+\end{proposition}
+\begin{proof}
+We use exponential generating functions for labelled graphs. Let $\beta$ be the total weight of a tree attached by an edge to a given vertex, including the factor $z$ of this edge. If its root has $j$ further branches, its degree is $j+1$. So $\beta=z\sum_j(j+1)^{j-1}\beta^j/j!$. Let $\theta$ be the solution of $\theta=\beta e^\theta$ with $\theta<1$. We use the identities
+\[
+ \sum_{j\ge0}\frac{r(j+r)^{j-1}}{j!}\beta^j=e^{r\theta},\qquad\sum_{j\ge0}\frac{(j+r)^{j}}{j!}\beta^j=\frac{e^{r\theta}}{1-\theta}.
+\]
+The first one with $r=1$ gives $\beta=ze^\theta$, so $\theta=ze^{2\theta}$ and $\theta=\tau$. A vertex of a cycle of length at least $5$ with $j$ branches has the weight $(j+2)^j\beta^j/j!$. With the factor $z$ of a cycle edge, the sum over $j$ is $ze^{2\tau}/(1-\tau)=V$. For a triangle the weight is $((j+2)^j-2(j+2)^{j-1})\beta^j/j!$, and the sum is $ze^{2\tau}(\frac1{1-\tau}-1)=\tau V$. There are $c$ rotations and $c$ reflections of a cycle of length $c$. So the sum is
+\[
+ 4\Bigl(\frac{(\tau V)^3}6+\sum_{c\ge5\text{ odd}}\frac{V^c}{2c}\Bigr)=2\Bigl(\operatorname{artanh}V-V-\frac{V^3}3\Bigr)+\frac23\tau^3V^3 ,
+\]
+and $2\operatorname{artanh}V=\log\frac{1+V}{1-V}=-\log(1-2\tau)$.
+\end{proof}
+
+\section{The middle range}\label{sec:middle}
+
+Call a graph $f$ \emph{$\theta$-regular} if the matrix $A$ of its signs, $-1$ on edges and $1$ on non-edges with zero diagonal, satisfies $\|A\|\le\theta n$. This property depends only on the class of $f$. If $|f|\le\rho n^2$ and $\rho,\theta$ are small, then $f$ is not $\theta$-regular, since for a representative with $|f|$ edges the constant vector shows $\|A\|\ge(1-2\rho)n-1$.
+
+\begin{proposition}\label{prop:middle}
+Let $k\ge1$ and $\theta,\rho>0$. There is $c>0$ such that for large $n$ the sum of $\Pro(T_n\subseteq W(x))$ over all $k$-tuples $x$ of graphs, for which some nonzero linear combination $f$ of $x_1,\dots,x_k$ is not $\theta$-regular and has $|f|>\rho n^2$, is at most $e^{-cn^2}$.
+\end{proposition}
+\begin{proof}
+The diagonal entry of $C(W(x))+P$ at $ij$ is $q_{ij}(x_{ij})$, where $q_{ij}(g)=\frac1n\#\{w\in[n]:x_{iw}+x_{wj}=g\}$ with $x_{ii}=0$. The vertices $w=i,j$ account for $P$. By \eqref{eq:det} and Hadamard's inequality
+\begin{equation}\label{eq:Hadamard}
+ \Pro(T_n\subseteq W(x))\le\prod_{i<j}q_{ij}(x_{ij}).
+\end{equation}
+Put $S_a=I+A_a$. Then $q_{ij}(g)=\frac1b\bigl(1+\sum_{a\ne0}\chi_a(g)(S_a^2)_{ij}/n\bigr)$.
+
+\emph{There is $\gamma>0$ such that $\|S-S^2/n\|\ge\gamma n$ for the matrix $S=I+A$ of every $f$ as in the proposition, if $n$ is large.} Otherwise there is a sequence of such $f$ for which the eigenvalues $\mu$ of $S/n$ satisfy $\mu-\mu^2\to0$ uniformly. One of them has absolute value at least $\theta/2$, so it tends to $1$. The sum of the squares of all eigenvalues is $1$. If $u$ is the unit eigenvector, $\|S-nuu^{\mathsf T}\|_{\mathrm F}=o(n)$. Conjugation by the signs of the entries of $u$ corresponds to the addition of a cut, and afterwards each edge of the new graph contributes at least $2$ to the square of this norm. So $|f|=o(n^2)$, a contradiction.
+
+Fix small $\alpha,\xi>0$. As $S_a^2/n^2$ is positive semidefinite with trace $1$, it is determined up to an error $\xi$ in the Frobenius norm by boundedly many eigenvalues and eigenvectors. So there is a set of $e^{O(n)}$ tuples $(Y_a)$ of symmetric matrices such that every $(S_a^2/n)_a$ is within $\xi n$ of one of them, for all $a$. Given $(Y_a)$, let $\hat q_{ij}$ be the point of the simplex of probability measures on $G$ closest to $\frac1b(1+\sum_a\chi_a(\cdot)(Y_a)_{ij})$, and let $\pi_{ij}=(1-\alpha)\hat q_{ij}+\alpha/b$. If $x$ is approximated by $(Y_a)$, orthogonality of characters gives $\sum_{i<j}\sum_g|\hat q_{ij}(g)-q_{ij}(g)|^2\le q\xi^2n^2$, and since $q_{ij}\le\pi_{ij}/(1-\alpha)+|\hat q_{ij}-q_{ij}|$,
+\[
+ \prod_{i<j}q_{ij}(x_{ij})\le\prod_{i<j}\pi_{ij}(x_{ij})\;\exp\bigl(O_b(\alpha+\xi/\alpha)\,n^2\bigr).
+\]
+The right-hand product is the probability of $x$ if the colours are independent with laws $\pi_{ij}$. In this model $S_a$ has a mean which differs from $S_a^2/n$, for the $x$ in question, by at most $O_b(\alpha+\xi)n$ in norm. For small $\alpha,\xi$ and a combination $a$ as in the proposition, $\|S_a-\E S_a\|\ge\gamma n/2$. By Hoeffding's inequality and a net on the sphere this has probability at most $e^{-\gamma^2n^2/100}$ for large $n$. Choose first $\alpha$ and then $\xi$ small and sum over $a$ and the $e^{O(n)}$ tuples $(Y_a)$.
+\end{proof}
+
+\section{Two sums over graphs}\label{sec:sums}
+
+The first lemma estimates sums of determinants of links. Let $L$ be a set of at most $n$ vertices and $a_e\ge0$ for the pairs $e$ in $L$. For a graph $g$ on $L$ consider the links of $g$, one for each pair of edges with a common vertex, with signs as in Section~\ref{sec:nug}, and for each edge $e$ of $g$ the multiple $\sqrt{a_e}\,\mathbf 1_e$ of a unit vector. For a set $B$ of $|g|$ of these vectors let $c(B)$ be the number of cycles of links in $B$, and
+\[
+ Z_b(g)=\sum_Bb^{\,c(B)}\det(B)^2 .
+\]
+
+\begin{lemma}\label{lem:cycles}
+Let $y=e^{-1.9}$, and let $t=0.243\ldots$ be the smallest positive solution of $t=ye^{2t}$. There is a constant $K$ depending on $b$ such that
+\[
+ \sum_{g}\Bigl(\frac yn\Bigr)^{|g|}Z_b(g)\le K\exp\Bigl(\frac tn\sum_ea_e\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+If $\det B\ne0$, each component of the graph of links has as many vectors as edges of $g$. So it is a tree with one unit vector, with $\det^2=a_e$, or it has one cycle and no unit vector, with $\det^2\in\{0,4\}$. We drop the condition that different components have disjoint sets of edges and get an upper bound $\exp(\Sigma_1+\Sigma_2)$ with the sums over single components of the two kinds. An edge $e$ is linked to fewer than $2n$ other edges. The total weight of the trees with a given root $e$ is at most the smallest solution $w$ of $w=\frac yne^{2nw}$, that is $w=t/n$. So $\Sigma_1\le\frac tn\sum_ea_e$.
+
+For the second kind let $e_1,\dots,e_r$ be the cycle, $r\ge3$. If each $e_i$ met both neighbours in the same vertex, all links in the cycle would belong to one star and be dependent. So we may assume that $e_1=uv$ meets $e_2$ in $u$ and $e_r$ in $v$. There are at most $n^2$ choices for $(u,v)$. Then $e_2$ does not contain $v$. Let $e_j$ be the first of the edges $e_3,\dots,e_r$ which contains $v$. It meets $e_{j-1}$, which does not contain $v$, so there are at most two choices for it. For each of the other edges there are at most $2n$ choices. So there are at most $2r\,n^2(2n)^{r-2}$ cycles. Attaching trees to the edges of the cycle we get $\Sigma_2\le4b\sum_rr(2t)^r<\infty$.
+\end{proof}
+
+The second lemma concerns dense tuples in the presence of a small graph $g$. We use the following data. Let $L\subseteq[n]$, $h=n-|L|$, let $g$ be a graph on $L$, and let $\mathcal D$ be the set of pairs in $L$ which are not edges of $g$. The pairs in $\mathcal D$ have random colours in $G=\F^k$, $k\ge1$. For a set $\mathcal D_0\subseteq\mathcal D$ these are fixed, and the others are uniform and independent. Let $I$ consist of
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item all triangles with three edges in $\mathcal D$, with $v_\sigma=\partial\sigma$ and $x(\sigma)$ the sum of the colours,
+\item for every $e\in\mathcal D$ at most $h$ further indices $\sigma$ with $v_\sigma=\pm\mathbf 1_e$, for which $x(\sigma)$ is $x_e$ plus a fixed element of $G$.
+\end{itemize}
+Let $\frac12\le A\le2$ be a symmetric matrix on $\mathbb R^{\mathcal D}$, and
+\[
+ X=A^{-1/2}\Bigl(\frac1n\sum_{\sigma\in I}\sum_{a\in G\setminus0}\chi_a(x(\sigma))\,v_\sigma v_\sigma^{\mathsf T}\Bigr)A^{-1/2}.
+\]
+We assume $\sum_{\sigma\in I}v_\sigma v_\sigma^{\mathsf T}\le nI$. Let $\mathcal R$ be an event on which the matrices $A_a$, restricted to $L$ and with the entries in $g$ replaced by $0$, have norm at most $2\theta n$ for all $a\ne0$.
+
+\begin{lemma}\label{lem:poly}
+There is $\theta_0>0$ depending on $k$ with the following property. Let $0<\theta\le\theta_0$ and $c_1,K_1>0$. There are $\rho>0$ and $K_2$ such that the following holds for large $n$. Suppose that $\Pro(\mathcal R^c)\le e^{-c_1n^2}$, and that for some $m\le\rho n^2$ we have $|g|\le m$, $hn\le K_1m$ and $\|A-I\|_*\le K_1m$ in the trace norm.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(a)] If $\mathcal D_0=\varnothing$, then $|\E\mathbf 1_{\mathcal R}\det(I+X)|\le2\exp(K_2h^3/n)$.
+\item[(b)] If $h=0$ and $|\mathcal D_0|\le K_1$, then $\E\mathbf 1_{\mathcal R}\det(I+X)=1+o(1)$, uniformly in the data.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $c_j$ be the coefficient of $z^j$ in $\det(I+zX)$ and $p=\lfloor\varepsilon n^2\rfloor$, where $\varepsilon$ will be chosen depending on $\theta,c_1,k$. We estimate the sum of the expectations of $c_j$ for $j\le p$ without the indicator, then the effect of the indicator, and finally the coefficients with $j>p$ on $\mathcal R$. Constants $K$ may depend on $k$ and $K_1$.
+
+\emph{Step 1: connected families.} By the Cauchy--Binet formula
+\begin{equation}\label{eq:coef}
+ c_j=\sum_{Y\subseteq I,|Y|=j}n^{-j}\det\bigl(v_Y^{\mathsf T}A^{-1}v_Y\bigr)\sum_{a:Y\to G\setminus0}\ \prod_{\sigma\in Y}\chi_{a(\sigma)}(x(\sigma)).
+\end{equation}
+The determinant lies between $0$ and $6^j$, and it vanishes if the vectors $v_\sigma$ are dependent. In absolute value the expectation of the product is at most one, and it vanishes unless $\sum_{\sigma\ni e}a(\sigma)=0$ for every $e\in\mathcal D\setminus\mathcal D_0$, where the sum is over the $\sigma\in Y$ with $(v_\sigma)_e\ne0$. Let $Y_0$ be the set of triangles in $Y$ and $\partial a(e)=\sum_{\sigma\in Y_0,\sigma\ni e}a(\sigma)$. By independence there is at most one unit vector for each $e$. In case (a) it is present if and only if $\partial a(e)\ne0$, and then its label is determined, so there are at most $h$ choices for it. In case (b) there are no unit vectors. Let $\Sigma$ be the sum of
+\[
+ \Bigl(\frac6n\Bigr)^{|Y_0|}\Bigl(\frac{6h}n\Bigr)^{\delta},\qquad\delta=\#\{e:\partial a(e)\ne0\},
+\]
+over all nonempty independent families $Y_0$ of triangles with labels $a$ which are connected by common edges, where in case (b) the second factor is omitted and only families with $\partial a=0$ outside $\mathcal D_0$ are admitted. Then
+\begin{equation}\label{eq:Sigma}
+ \Bigl|\sum_{j\le p}\E c_j-1\Bigr|\le e^\Sigma-1 ,
+\end{equation}
+where $\Sigma$ may be restricted to $|Y_0|\le p$. We claim that $\Sigma\le o(1)+K_2h^3/n$ in case (a) and $\Sigma=o(1)$ in case (b).
+
+There are at most $n^3(12n)^{j-1}$ connected families of $j$ triangles, since such a family can be explored along a plane tree with $j$ vertices, and each new triangle is given by one of three edges of its parent and a vertex.
+
+\emph{Case (a), $j\le j_0$} for a constant $j_0$. At each vertex the labels $\partial a(e)$ of the edges have sum $0$, so $\delta=0$ or $\delta\ge3$. The families with $\delta\ge3$ contribute at most $K n^{j+2}n^{-j}(h/n)^3=Kh^3/n$. If $\delta=0$, every edge of $Y_0$ is in at least two triangles. If there are $v$ vertices and $e$ edges, $2e\le3j$, and $j\le e-v+1$ by independence. So $v\le1+j/2$. Also $j\le\binom{v-1}2$, which implies $j\ge10$. The contribution is $O(n^{v-j})=O(n^{-4})$.
+
+\emph{Case (a), $j>j_0$ and $\delta\ge j/20$.} With $j_0\ge120$ the contribution is at most $\sum_jn^2K^j(6h/n)^{j/20}\le Kn^2(h/n)^3$, because $h/n\le K_1\rho$ is small.
+
+\emph{Case (a), $j>j_0$ and $\delta<j/20$.} Let $\Gamma$ be the graph on $Y_0$ in which triangles with a common edge are adjacent. A triangle has degree at least three in $\Gamma$ unless one of its edges is in no other triangle. Such an edge is counted by $\delta$, so there are at most $\delta$ exceptions. For each exceptional vertex of $\Gamma$ add a new complete graph on four vertices and join two of them to the exceptional vertex. The new graph is connected with minimum degree at least three, and by a theorem of Kleitman and West \cite{KW} it has a spanning tree with at least a quarter of the vertices as leaves. The tree restricts to a spanning tree of $\Gamma$. It has at least $\frac j4+\delta-4\delta\ge\frac j{10}$ leaves. Let $\mathcal X$ be a maximal set of these leaves such that every edge of $Y_0$ is in a triangle outside $\mathcal X$. Every leaf not in $\mathcal X$ has an edge which is in no other triangle outside $\mathcal X$. Either this edge is in no other triangle of $Y_0$, which happens for at most $\delta$ leaves, or it belongs to a triangle in $\mathcal X$. So $\frac j{10}\le|\mathcal X|+\delta+3|\mathcal X|$ and $|\mathcal X|\ge j/80$. Take $i=\lceil j/80\rceil$ elements of $\mathcal X$. The other triangles are a connected family, for which there are at most $n^3(12n)^{j-i-1}$ choices. It contains all edges of $Y_0$. A graph with at most $3j$ edges has at most $Kj^{3/2}$ triangles. So there are at most $(K\sqrt j)^i$ choices for the deleted ones. The contribution of $j$ is at most
+\[
+ \Bigl(\frac{6q}n\Bigr)^jn^3(12n)^{j-i-1}(K\sqrt j)^i\le n^2\Bigl(K\Bigl(\frac j{n^2}\Bigr)^{1/160}\Bigr)^j .
+\]
+If $j_0$ is large, the sum over $j_0<j\le n$ is $o(1)$. For small $\varepsilon$ the sum over $n<j\le\varepsilon n^2$ is also $o(1)$.
+
+\emph{Case (b).} Components without edges in $\mathcal D_0$ are treated as before with $\delta=0$. Consider a component with an edge in $\mathcal D_0$, and let $V_0$ be the set of the at most $2K_1$ endpoints of $\mathcal D_0$. Every edge at a vertex $w\notin V_0$ is in at least two triangles. So the triangles at $w$ form a graph of minimum degree two on the neighbours, and $w$ is in at least three triangles. A triangle with an edge in $\mathcal D_0$ has at most one vertex outside $V_0$. So the number $v'$ of vertices outside $V_0$ satisfies $3v'\le3j-2$, and $v'\le j-1$. For $j\le j_0$ the contribution is $O(1/n)$. For $j>j_0$ we argue as in the last case with $\delta$ replaced by $K_1$. This proves the claim.
+
+\emph{Step 2: the indicator.} Since $\frac1n\sum_Iv_\sigma v_\sigma^{\mathsf T}\le I$, $\|X\|\le2q$, and $|c_j|\le\binom{n^2}j(2q)^j$. So $\sum_{j\le p}|c_j|\le\exp(K\varepsilon\log(1/\varepsilon)n^2)$. If $\varepsilon$ is small enough, depending on $c_1$, then $\sum_{j\le p}\E|c_j|\mathbf 1_{\mathcal R^c}=o(1)$.
+
+\emph{Step 3: large $j$.} By Cauchy's estimate $\sum_{j>p}|c_j|\le2^{-p}\max_{|z|=2}|\det(I+zX)|$, and
+\[
+ \log|\det(I+zX)|\le2|\tr X|+2\tr X^2\qquad(|z|=2),
+\]
+as $\log|1+w|\le\operatorname{Re}w+\frac12|w|^2$. We compare $X$ with a matrix without $g$ and $h$. Give the edges of $g$ independent uniform colours, and let $X'=\sum_{a\ne0}X_a$, where $X_a=\frac1n\sum_\sigma\chi_a(x(\sigma))\partial\sigma\partial\sigma^{\mathsf T}$ is a sum over all triangles in $L$. There are at most $n|g|$ triangles with an edge in $g$ and at most $hn^2$ unit vectors, and $\|A^{-1/2}-I\|_*\le K\|A-I\|_*$. So $\|X-X'\|_*\le Km$. Since the norms of $X,X'$ are bounded, $|\tr X|$ and $\tr X^2$ differ from the corresponding terms for $X'$ by at most $Km$. Let $\mu_{a,i}$ be the eigenvalues of $\frac1nA_a$, restricted to $L$. We have $\tr X_a=\frac{n^2}2\sum_i\mu_{a,i}^3$. The diagonal entries of $X_a$ are $\frac1n(A_a)_{ij}(A_a^2)_{ij}$, and there are at most $n^3$ nonzero entries off the diagonal, all $\pm\frac1n$. So $\tr X_a^2\le\frac{n^2}2\sum_i\mu_{a,i}^4+n$, and
+\[
+ 2|\tr X|+2\tr X^2\le Km+Kn+n^2\sum_{a\ne0}\sum_i\bigl(|\mu_{a,i}|^3+q\mu_{a,i}^4\bigr).
+\]
+On $\mathcal R$ all $|\mu_{a,i}|\le2\theta+\sqrt{2\rho}\le3\theta$, for small $\rho$. Let $\kappa\in(0,1)$. As $\sum_i\mu_{a,i}^2\le1$, the double sum is at most $2q^2\kappa+4q\theta\sum_a\Theta_a$, where $\Theta_a=\sum_{|\mu_{a,i}|>\kappa}\mu_{a,i}^2$ and $\theta$ is small. At most $\kappa^{-2}$ eigenvalues occur in $\Theta_a$. So $n\sqrt{\Theta_a}$ is at most the maximum of $\langle A_a,Y\rangle$ over symmetric matrices $Y$ of rank at most $\kappa^{-2}$ and Frobenius norm at most one. This set has a $\frac14$-net with $e^{K_\kappa n}$ elements, and the difference of two of its elements is the sum of two orthogonal matrices of rank at most $\kappa^{-2}$. So the maximum over the net is at least $1-\sqrt2/4$ times the maximum. For fixed $Y$, Hoeffding's inequality bounds the probability of $\langle A_a,Y\rangle\ge u$ by $e^{-u^2/4}$, up to a constant factor in case (b), where the fixed colours shift the mean by a bounded amount and reduce the variance. So $\Pro(\Theta_a\ge u)\le e^{K_\kappa n-n^2u/32}$. If $4q^2\theta_0\le\frac1{64}$, H\"older's inequality for the $q$ characters gives
+\[
+ \E\mathbf 1_{\mathcal R}\max_{|z|=2}|\det(I+zX)|\le\exp\bigl(Km+2q^2\kappa n^2+K_\kappa n\bigr).
+\]
+Now choose $\kappa$ and then $\rho$ small compared with $\varepsilon$. The result is less than $2^{p/2}$, and the coefficients with $j>p$ contribute $o(1)$.
+\end{proof}
+
+\section{Dense tuples and sparse graphs}\label{sec:tail}
+
+For $\rho>0$ let $N_k=N_k^{(\rho)}$ be the number of $k$-tuples of classes in $\Ho$ such that every nonzero linear combination $f$ satisfies $|f|>\rho n^2$. Put $N_0=1$.
+
+\begin{proposition}\label{prop:tail}
+For every $k\ge0$ there are $\rho_k,C_k,c_k>0$ such that for large $n$ and $0\le m\le\rho_kn^2$, with $N_k=N_k^{(\rho_k)}$, the following bound holds. It also holds, with other constants, if $\rho_k$ is replaced by a smaller number.
+\[
+ \sum_{|f|=m}\E\bigl[\mathbf 1_{\{f\in\Ho\}}N_k\bigr]\le C_ke^{-m/20}+e^{-c_kn^2}.
+\]
+The sum is over classes of graphs.
+\end{proposition}
+\begin{proof}
+\emph{Parameters.} Choose $\eta$, then $\theta$, then $\rho=\rho_k$, each sufficiently small depending on $k$ and the previous ones, and let $n$ be large. By Proposition~\ref{prop:middle}, applied to $(x_1,\dots,x_k,f)$, we may restrict the count to tuples $x$ for which all nonzero combinations are $\theta$-regular. We call such $x$ regular. We represent the class $f$ by a graph with $m$ edges. All its degrees $d_i$ are at most $\frac{n-1}2$, since otherwise adding the star of $i$ would give fewer edges.
+
+Let $H=\{i:d_i>\eta n\}$, $h=|H|$ and $L=[n]\setminus H$. Let $g$ be the graph induced by $f$ on $L$, and let $\ell,t',u$ be the numbers of edges of $f$ in $L$, between $L$ and $H$, and in $H$. Then $h\le2m/(\eta n)$, so $h/n\le2\rho/\eta$, $h^2\le4\rho m/\eta^2$ and $u\le h^2/2$. In the following $\epsilon m$ stands for quantities which are at most $m/1000$ for our choice of parameters.
+
+By \eqref{eq:sum} and \eqref{eq:compress} the sum over $x$ is at most $e^{5\ell/n}\,\E_x\mathbf 1_{\{x\text{ regular}\}}\det\mathbf M$ with $\mathbf M=b\,C(W(f)\cap W(x))+SPS$. We apply Fischer's inequality to the block $\mathbf M_g$ of the edges of $g$, the block $\mathbf M_{\mathcal D}$ of the other pairs in $L$ and to the remaining diagonal entries.
+
+\emph{Pairs that meet $H$.} The entries for pairs in $H$ are at most $b+1$. Their product and the number $2^{\binom h2}$ of graphs on $H$ give a factor $e^{\epsilon m}$. Let $i\in H$, $j\in L$. Let $p_{ij}=d_i/n$ if $ij$ is an edge of $f$ and $1-d_i/n$ otherwise. There are at most $np_{ij}+d_j$ vertices $w$ with $ijw\in W(f)$. Writing $b\mathbf 1_{\{ijw\in W(x)\}}=\sum_a\chi_a$ we see that the entry at $ij$ is at most
+\[
+ p_{ij}+\frac{d_j+2}n+\frac{bh}n+\frac1n\sum_{a\ne0}|z_{j,a}|,\qquad z_{j,a}=\sum_{w\in L,\,ijw\in W(f)}\chi_a(x_{iw}+x_{jw}) .
+\]
+Let $S_f$ be the matrix of signs of $f$. The condition $ijw\in W(f)$ has the indicator $\frac12(1+(S_f)_{ij}(S_f)_{iw}(S_f)_{jw})$. So for fixed $i,a$ the vector $(z_{j,a})_j$ is, up to signs of the entries, half the sum of the images of two vectors of signs under $A_a$ and under the entrywise product $A_a\circ S_f$, restricted to $L$. The norm of the first matrix is at most $\theta n$. The second one differs from it by a matrix with Frobenius norm $2\sqrt{2\ell}$. By Cauchy--Schwarz $\sum_j|z_{j,a}|\le(\theta+\sqrt{2\rho})n^2$. As $p_{ij}\ge\eta$, the product of the entries over $i\in H$, $j\in L$ is at most
+\[
+ \prod p_{ij}\cdot\exp\Bigl(\frac h\eta\Bigl(\frac{2m}n+2+bh+qn(\theta+\sqrt{2\rho})\Bigr)\Bigr)\le e^{\epsilon m}\prod p_{ij}.
+\]
+
+\emph{The block $\mathbf M_{\mathcal D}$.} For $e\in\mathcal D$ let $a_e$ be the number of $v\in H$ joined by $f$ to exactly one end of $e$. We use the same notation for the edges of $g$, and put $J=\sum_ea_e$, summed over all pairs $e$ in $L$. For $e\in\mathcal D$ let $w_e$ be the number of triangles in $L$ which contain $e$ and two edges of $g$. A triangle in $W(f)$ with an edge $e\in\mathcal D$ is of one of three kinds. It has three edges in $\mathcal D$. Or it has a vertex in $H$ joined to both or to none of the ends of $e$, and its restriction to $\mathcal D$ is $\pm\mathbf 1_e$. Or it is counted by $w_e$. For triangles of the third kind we replace the condition $\sigma\in W(x)$ by a factor $1$, which increases the matrix. Expanding $b\mathbf 1_{W(x)}$ in characters for the others we get $\mathbf M_{\mathcal D}\le A+A^{1/2}XA^{1/2}$, with $X$ as in Lemma~\ref{lem:poly}, $\mathcal D_0=\varnothing$, and $A$ not depending on $x$. The matrix $I-A$ is $\frac1n$ times the contribution of the triangles which are not in $W(f)$, minus $\frac{b-1}n\operatorname{diag}(w_e)$. Each edge of $g$ is in at least $|L|-2-2\eta n$ triangles whose other edges are in $\mathcal D$, and these triangles are different. Also $\sum w_e\le\sum_{v\in L}\binom{d_v}2\le\eta n\ell$ and $\sum_{e\in g}a_e\le h\ell$. Hence
+\begin{equation}\label{eq:trace}
+ \log\det A\le\tr(A-I)\le-2\ell\Bigl(1-\frac{h+2}n-2\eta\Bigr)-\frac{J-h\ell}n+(b-1)\eta\ell\le-1.99\,\ell-\frac Jn .
+\end{equation}
+The sums of the absolute values in the rows of $A-I$ are at most $6\eta+3h/n+b\eta$, so $\frac12\le A\le2$. The trace norm of $A-I$ is at most $K(\ell+J/n)\le Km$, since $J\le nt'$. Let $\mathcal R$ be the event in Lemma~\ref{lem:poly}. It contains all regular $x$, and its complement has probability $e^{-c_1n^2}$ by Hoeffding's inequality. It does not depend on the colours of the edges of $g$, and neither does the bound for $\mathbf M_{\mathcal D}$. By Lemma~\ref{lem:poly}(a), conditionally on the colours of the pairs which meet $H$,
+\[
+ \E\bigl[\mathbf 1_{\mathcal R}\det(A+A^{1/2}XA^{1/2})\bigr]\le2e^{K_2h^3/n}\det A\le2e^{\epsilon m}e^{-1.99\ell-J/n},
+\]
+because $h^3/n=(h/n)^2hn\le(2\rho/\eta)^2\,2m/\eta$. For $k=0$ there is no $X$ and this step is trivial.
+
+\emph{The block $\mathbf M_g$.} The columns of the triangles in $W(f)$, restricted to $g$, are links between edges of $g$ whose third edge is in $\mathcal D$, and $a_e$ vectors $\pm\mathbf 1_e$ for each $e\in g$. So
+\[
+ \det\mathbf M_g=\Bigl(\frac bn\Bigr)^\ell\sum_B\det(B)^2\,\mathbf 1_{\{B\subseteq W(x)\}},
+\]
+where $B$ runs over sets of $\ell$ of these triangles. We take the expectation over the colours of the edges of $g$, given all other colours. If $\det B\ne0$, the rank of the restricted columns modulo $2$ is $\ell-c(B)$. In fact components with a unit vector are invertible modulo $2$, and in the others the only relation is the sum over the cycle. So the conditional probability of $B\subseteq W(x)$ is at most $b^{-\ell+c(B)}$, and the conditional expectation of $\det\mathbf M_g$ is at most $n^{-\ell}Z_b(g)$ in the notation of Lemma~\ref{lem:cycles}.
+
+\emph{Summation.} We fix $H$ and the degrees $d_i$, $i\in H$. There are at most $n^{2h}$ choices for given $h$, and $2h\log n\le\epsilon m$. We also fix the numbers $\ell,t',u$. The bounds so far give
+\[
+ e^{\epsilon m}\sum_{\text{edges between $H$ and $L$}}\ \prod p_{ij}\ \sum_gn^{-\ell}Z_b(g)\,e^{-1.99\ell-J/n} ,
+\]
+where $J$ depends only on the edges between $H$ and $L$. Lemma~\ref{lem:cycles} bounds the inner sum by $Ke^{-0.09\ell-0.7J/n}$. We have $J=\sum_{i\in H}d_i'(|L|-d_i')$, where $d_i'\le n/2$ is the number of neighbours of $i$ in $L$. So $J\ge(\frac n2-h)t'$. The sum of $\prod p_{ij}$ over all graphs between $H$ and $L$ is at most one. Since $u\le\epsilon m$, the total is at most $Ke^{\epsilon m-0.09(\ell+t')}\le Ke^{-0.08m}$. The sum over the at most $(m+1)^3$ values of $\ell,t',u$, and over $h$, proves the proposition.
+\end{proof}
+
+\section{Fixed graphs}\label{sec:fixed}
+
+\begin{proposition}\label{prop:fixed}
+Let $k\ge0$, and let $\rho>0$ be sufficiently small. Let $F$ be a fixed graph with $m$ edges on a subset of $[n]$. As $n\to\infty$:
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(a)] If $\mathcal A$ is the event that no triangle of $T_n$ has exactly one edge in $F$, then $\E[\mathbf 1_{\mathcal A}N_k]=O(n^{-m})$.
+\item[(b)] If $F$ is the union of disjoint nice unicyclic graphs $F_1,\dots,F_r$, $r\ge0$, then
+\[
+ \E\bigl[\mathbf 1_{\{F_1,\dots,F_r\in\Ho\}}N_k\bigr]=(1+o(1))\,n^{-m}e^{-2m}\prod_i\det Q_{F_i}.
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+We proceed as in the proof of Proposition~\ref{prop:tail} with $g=F$, $H=\varnothing$ and an error $e^{-cn^2}$ for the tuples which are not regular. Let $V_0$ be the vertex set of $F$ and $\mathcal D_0$ the set of pairs in $V_0$ not in $F$. We condition on the colours of all pairs in $V_0$.
+
+(a) The matrix $\mathbf M_g$ has entries $O(1/n)$, since only boundedly many triangles in the allowed set touch $F$. The bound for $\mathbf M_{\mathcal D}$ is as before, and its expectation is bounded by Lemma~\ref{lem:poly}(b).
+
+(b) \emph{Upper bound.} Here $\|A-I\|=O(1/n)$ and $\tr(A-I)=-2m+O(1/n)$, so $\det A\to e^{-2m}$. By Lemma~\ref{lem:poly}(b) the conditional expectation of $\mathbf 1_{\mathcal R}\det(I+X)$ tends to $1$ uniformly. The matrix $\mathbf M_g$ depends only on colours of pairs in $V_0$. By Lemma~\ref{lem:basis} the columns of a basis $B$ are independent modulo $2$, so $\Pro(B\subseteq W(x))=b^{-m}$ and $\E\det\mathbf M_g=n^{-m}\sum_B\det(B)^2=n^{-m}\det Q_F$.
+
+\emph{Lower bound.} Consider only the event that the triangles in $T_n$ which have an edge in $F$ form a basis $B$ as in Lemma~\ref{lem:basis}. These events are disjoint for different $B$. For fixed $B$ let $W_B$ consist of $B$ and all triangles without edges in $F$. As the hypertree has at least $m$ triangles that touch $F$ (see the proof of Lemma~\ref{lem:nug}), the event is $T_n\subseteq W_B$. Let $\mathbf M=b\,C(W_B\cap W(x))+SPS$. If $B\subseteq W(x)$, only the $m$ columns of $B$ are nonzero on the rows of $F$, and elimination gives
+\[
+ \det\mathbf M=\Bigl(\frac bn\Bigr)^m\det(B)^2\det\mathbf N,
+\]
+where $\mathbf N$ is the matrix on $\mathcal D$ formed by $SPS$ and the triangles without edges in $F$. We have $\mathbf N=A'+A'^{1/2}XA'^{1/2}$ with $\det A'\to e^{-2m}$ as before. We use Lemma~\ref{lem:poly}(b) for the event that $x$ is regular, whose complement has probability at most $e^{-cn^2}$, also conditionally on the colours in $V_0$. The lower bound is asymptotically $n^{-m}e^{-2m}\sum_B\det(B)^2$.
+\end{proof}
+
+\section{Proof of the theorems}\label{sec:proofs}
+
+\paragraph{The measures $\mathsf Q_k$.} Let $k\ge0$ and $N_k=N_k^{(\rho)}$ with $\rho$ so small that Propositions~\ref{prop:tail} and~\ref{prop:fixed} hold. We may use the same $\rho$ for $k$ and $k+1$. Proposition~\ref{prop:fixed} with $r=0$ gives $\E N_k\to1$. Let $\mathsf Q_k$ be the probability measure with density $N_k/\E N_k$ with respect to $\Pro$, so $\mathsf Q_0=\Pro$. For a nice unicyclic graph $F$ let $Y_F$ be the number of copies of $F$ in the complete graph which belong to $\Ho$.
+
+\begin{lemma}\label{lem:poisson}
+Under $\mathsf Q_k$ the variables $Y_F$, for finitely many types $F$, converge jointly to independent Poisson variables with means $\lambda_F$. With $\mathsf Q_k$-probability tending to one the copies which belong to $\Ho$ are pairwise disjoint.
+\end{lemma}
+\begin{proof}
+We compute mixed factorial moments, that is sums over tuples of distinct copies. There are $(n)_v/|\Aut F|$ copies of a graph $F$ with $v$ vertices, and $v=|F|$ here. By Proposition~\ref{prop:fixed}(b) the tuples of pairwise disjoint copies contribute the corresponding products of the $\lambda_F$ in the limit. For the other tuples let $F'$ be the union. Each component of $F'$ contains a cycle. A triangle in $T_n$ cannot contain exactly one edge of $F'$, because then it would contain exactly one edge of some copy. If a component of $F'$ has more edges than vertices, the contribution is $O(1/n)$ by Proposition~\ref{prop:fixed}(a). Otherwise two different copies in the same component have the same cycle. Their sum belongs to $\Ho$ and is a nonempty forest, whose components are again cocycles. This is impossible by Lemma~\ref{lem:nug}(a). The Poisson distribution is determined by its moments.
+\end{proof}
+
+For $M\ge1$ let $\mathcal G_M$ be the event that every class $f\in\Ho$ with $|f|\le\rho n^2$ has $|f|\le M$ and is a sum of pairwise disjoint nice unicyclic graphs belonging to $\Ho$, and that any two different nice unicyclic graphs with at most $M$ edges in $\Ho$ are disjoint. \emph{We have}
+\begin{equation}\label{eq:good}
+ \limsup_{n\to\infty}\mathsf Q_k(\mathcal G_M^c)\le K_ke^{-M/20}.
+\end{equation}
+The classes with $M<|f|\le\rho n^2$ are covered by Proposition~\ref{prop:tail}. For large $n$ a graph with at most $M$ edges is the only representative of its class with so few edges. If it belongs to $\Ho$, so do its components. By Lemma~\ref{lem:nug} none of them is a tree, and those with one cycle are nice. The expected number of graphs with a component with more edges than vertices is $O(1/n)$ by Proposition~\ref{prop:fixed}(a).
+
+On $\mathcal G_M$, for large $n$, the classes with $|f|\le\rho n^2$ form a subspace $\Ho_0$ of $\Ho$, since the sum of two of them has at most $2M$ edges. The nice unicyclic graphs with at most $M$ edges in $\Ho$ form a basis of $\Ho_0$. Let $R_n$ be the dimension of $\Ho_0$ and $D_n$ its codimension. A $k$-tuple is counted in $N_k$ if and only if its image in $\Ho/\Ho_0$ is linearly independent. So
+\begin{equation}\label{eq:Nk}
+ N_k=2^{kR_n}J_k(D_n)\quad\text{on }\mathcal G_M,\qquad J_k(d)=\prod_{i=0}^{k-1}(2^d-2^i).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:law}]
+If $M\le M_n\le\rho n^2$, the classes with $|f|\le M_n$ are the same as those with $|f|\le\rho n^2$ on $\mathcal G_M$. So we may use the definition above. Let $R_n=D_n=0$ if the classes with $|f|\le\rho n^2$ are not a subspace, which has probability $o(1)$ by \eqref{eq:good}. By Lemma~\ref{lem:poisson}, \eqref{eq:good} and $M\to\infty$, $R_n$ converges to $\Pois(\Lambda)$ under every $\mathsf Q_k$. Here $\Lambda=\sum_F\lambda_F$ is given by Proposition~\ref{prop:Lambda} with $z=e^{-2}$. By \eqref{eq:Nk} and $\E N_k\to1$, for all $r,k\ge0$
+\begin{equation}\label{eq:mom}
+ \lim_{M\to\infty}\limsup_{n\to\infty}\Bigl|\E\bigl[\mathbf 1_{\mathcal G_M}\mathbf 1_{\{R_n=r\}}J_k(D_n)\bigr]-2^{-kr}e^{-\Lambda}\frac{\Lambda^r}{r!}\Bigr|=0 .
+\end{equation}
+With $k=1$ we see that the sequence $(R_n,D_n)$ is tight. Let $(R,D)$ be a limit in distribution along a subsequence. For fixed $r$ the variables $\mathbf 1_{\mathcal G_M}\mathbf 1_{\{R_n=r\}}J_k(D_n)$ are uniformly integrable, uniformly in $M$, since the expectations with $k+1$ instead of $k$ are bounded. The event $\mathcal G_M^c$ changes the expectation of a bounded function of $D_n$ by little if $M$ is large. So \eqref{eq:mom} implies
+\[
+ \E\bigl[J_k(D)\mid R=r\bigr]=2^{-kr}\qquad(k\ge0).
+\]
+These moments determine the distribution. In fact, $J_i(D)/J_i(i)$ is the number of $i$-dimensional subspaces of $\F^D$, and by M\"obius inversion
+\[
+ \mathbf 1_{\{D=d\}}=\sum_{i\ge d}(-1)^{i-d}\,2^{\binom{i-d}2}{i\brack d}_2\frac{J_i(D)}{J_i(i)} .
+\]
+The sum of the expectations of the absolute values converges, as $J_i(i)\ge c2^{i^2}$ and ${i\brack d}_2\le K2^{d(i-d)}$. The corank of a uniform $N\times(N+r)$ matrix has $\E J_k=J_k(N)2^{-k(N+r)}\to2^{-kr}$, because $J_k(N)$ is the number of independent $k$-tuples of vectors of length $N$, and each is annihilated with probability $2^{-k(N+r)}$. So the law is $p_r$.
+
+Finally, $\E|\Ho|$ is the sum of $\Pro(f\in\Ho)$ over all classes $f$. The classes with $|f|>\rho n^2$ contribute $\E N_1\to1$. The others contribute the sum over $m\le\rho n^2$ of terms which are dominated as in Proposition~\ref{prop:tail}. For fixed $m$ the limit is the sum of $\prod_F\lambda_F^{y_F}/y_F!$ over the disjoint unions of $y_F$ copies of $F$ with $m$ edges in total. The sum over $m$ is $e^\Lambda$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:components}]
+Let $F$ be a component of the support of a cocycle modulo $p$. A triangle of $T_n$ cannot contain exactly one edge of $F$. Otherwise its other edges are not in the support, as they would be in the same component, and the cocycle condition fails. So it suffices to consider the event $\mathcal A_F$ that no triangle of $T_n$ contains exactly one edge of $F$. This event does not involve $p$. We claim that for $\eta=10^{-3}$ and large $n$
+\begin{equation}\label{eq:free}
+ \sum_{F}\Pro(\mathcal A_F)\le Ke^{-0.08m},
+\end{equation}
+where $F$ runs over the graphs with $m$ edges and maximum degree at most $\eta n$. We follow the proof of Proposition~\ref{prop:tail} with $k=0$, $H=\varnothing$ and $g=F$. The bound $\det\mathbf M_{\mathcal D}\le e^{-1.99m}$ is \eqref{eq:trace} with $h=J=0$ and $b=1$. In $\mathbf M_g$ we now also have the columns of triangles with three edges in $F$. If the edges of such a triangle are oriented cyclically, its column is $(1,1,1)=\frac12\bigl((1,1,0)+(1,0,1)+(0,1,1)\bigr)$. By Cauchy--Schwarz its Gram matrix is at most $\frac34$ times the sum of those of the three vectors on the right. These are the links, in the sense of Lemma~\ref{lem:cycles}, of the three pairs of edges, and each pair of edges with a common vertex belongs to only one triangle. So $\det\mathbf M_g\le n^{-m}Z_1(F)$ with all $a_e=0$. The factor $e^{5m/n}$ in \eqref{eq:compress} is at most $e^{0.005m}$, and Lemma~\ref{lem:cycles} proves \eqref{eq:free}.
+
+By \eqref{eq:free}, the probability that $\mathcal A_F$ occurs for some $F$ with more than $M$ edges and maximum degree at most $\eta n$ is at most $Ke^{-0.08M}$. For the finitely many types of connected graphs with at most $M$ edges we use Proposition~\ref{prop:fixed}(a) with $k=0$ and Lemma~\ref{lem:nug}. Types with more edges than vertices have probability $O(1/n)$, trees do not occur, and unicyclic graphs occur as components of supports only if $p=2$ and the graph is nice. Let $M\to\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:add}]
+We have $H^1(T_n^{(j)};\F)\subseteq\Ho$. A class $f$ survives if no added triangle contains an odd number of edges of $f$. There are $N\sim n^3/6$ triangles not in $T_n$, and they contain all triangles that are odd for a given $f\in\Ho$.
+
+Fix a small $\theta>0$. By Proposition~\ref{prop:middle} with $k=1$, with high probability all $f\in\Ho$ with $|f|>\rho n^2$ are $\theta$-regular. The number of odd triangles for such $f$ is $\frac12\binom n3-\frac1{12}\tr A^3\ge\frac13\binom n3$, as $|\tr A^3|\le\theta n^3$. So $f$ survives with probability at most $(2/3)^j$. Since $\E|\Ho|$ is bounded, with high probability none of these classes survives.
+
+On $\mathcal G_M$ the other classes are sums of nice unicyclic graphs $F_1,\dots,F_R$ in $\Ho$, which are disjoint. A triangle with an edge in $F_i$ has no edge in another $F_{i'}$, since any two edges of a triangle have a common vertex. So the surviving classes are spanned by the surviving $F_i$. The number of triangles with an odd number of edges in $F_i$ is $|F_i|n+O(1)$. The graphs in a given subset, with $m$ edges in total, survive with probability
+\[
+ \prod_{i<j}\Bigl(1-\frac{mn+O(1)}{N-i}\Bigr)\longrightarrow e^{-6mt}.
+\]
+So in the limit each $F_i$ survives independently with probability $e^{-6|F_i|t}$, and the numbers of surviving copies are independent Poisson variables with means $e^{-6|F|t}\lambda_F$. Let $n\to\infty$ and then $M\to\infty$. The sum is given by Proposition~\ref{prop:Lambda} with $z=e^{-2-6t}$. If $j/n^2\to\infty$, the survival probability tends to zero by monotonicity in $j$.
+\end{proof}
+
+\paragraph{Status.} AI systems developed, wrote and reviewed this work under Sinity's direction. No human has reviewed it independently. The proofs are written proofs and have not been formalized. A program in the repository checks \eqref{eq:detQ} and the coefficients of the series in Proposition~\ref{prop:Lambda} exactly for graphs with at most seven vertices, and compares \eqref{eq:det} with a complete enumeration for $n\le6$. It also samples $T_n$. For small $n$ the distribution is far from the limit. For $n=24$ the proportions of dimension $0,1,2,3$ in $600$ samples were $0.308,0.562,0.127,0.003$, and the limits are $0.289,0.578,0.128,0.005$. In a literature search on 28 December 2026 we found, besides the works cited, no other determination of the binary law. The search was not exhaustive.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
+\bibitem{He} Z. He, The dyadic homology law of determinantal hypertrees, preprint, version 1.0, 13 December 2026, \href{https://doi.org/10.5281/zenodo.25147874}{doi:10.5281/zenodo.25147874}. Record removed by the repository on 18 December 2026.
+\bibitem{Jung} J. Jung, Cohen--Lenstra statistics for determinantal 2-hypertrees, 2026, \arx{2612.16909}.
+\bibitem{KN} M. Kahle and A. Newman, Topology and geometry of random 2-dimensional hypertrees, \emph{Discrete Comput.\ Geom.}\ 67 (2022), \arx{2004.13572}.
+\bibitem{Kalai} G. Kalai, Enumeration of $\mathbb Q$-acyclic simplicial complexes, \emph{Israel J. Math.}\ 45 (1983), 337--351.
+\bibitem{KW} D. J. Kleitman and D. B. West, Spanning trees with many leaves, \emph{SIAM J. Discrete Math.}\ 4 (1991), 99--106.
+\bibitem{Lyons} R. Lyons, Random complexes and $\ell^2$-Betti numbers, \emph{J. Topol.\ Anal.}\ 1 (2009), 153--175, \arx{0811.2933}.
+\bibitem{Mes2} A. M\'esz\'aros, The 2-torsion of determinantal hypertrees is not Cohen--Lenstra, \emph{Israel J. Math.}\ (2025), \arx{2404.02308}.
+\bibitem{Mes4} A. M\'esz\'aros, Using dense graph limit theory to count cocycles of random simplicial complexes, 2025, \arx{2509.06559}.
+\bibitem{Mes3} A. M\'esz\'aros, Cocycles of determinantal hypertrees with small support, 2026, \arx{2608.22255}.
+\end{thebibliography}
+\end{document}
