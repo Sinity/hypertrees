@@ -314,7 +314,12 @@ For $d=2$, $\lambda>2.1$ by the derivative test using $e^{2.1}>8$. Then $\tau<1/
 
 
 \section*{Proof status and use of AI}
-AI systems developed the arguments, wrote the text and checked the reasoning. No human verification is claimed. The paper presents hand proofs. A separate Lean check covers the two finite inequalities in \S\,2 for any family of distinct facet sets admitting matchings onto the fixed rows avoiding one vertex ($d<n$, $m>0$, \textsf{HallCount.simplex}). The companion statement \textsf{HallCount.spanning} assumes sets of size $s$ spanning the star columns over a field, with nonzero entries exactly at incidences. These files are in the directory \textsf{lean} of the repository. The homological reduction, limits, lower bound and collapse estimate are hand arguments.
+AI systems developed the arguments, wrote the text and checked the reasoning. No human verification is claimed. The paper presents hand proofs. Two parts of the Theorem also have a proof in Lean~4, in the directory \textsf{lean-rarity} of the \href{https://github.com/Sinity/hypertrees}{repository}.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item The second conclusion for every fixed $d\ge2$, with the constant $\gamma_d$, and the bound $\exp(-\Omega_d(n^d))$ for the probability. The theorems are \textsf{Rarity.linial\_peled} and \textsf{Rarity.linial\_peled\_power}. They have no further hypotheses.
+\item The lower half $\log T\ge s(\log n-I_a-o(1))$ of the first conclusion, \textsf{Dense.treeLower}. This proof uses a determinant integral in place of \S\S\,3--5. Those sections are not verified by it.
+\end{itemize}
+A second AI session repeated the Lean check and proved that the definitions used there agree with those of \S\,1. The upper half of the first conclusion is a hand argument as a limit. For it the directory \textsf{lean} covers the two finite inequalities in \S\,2, for any family of distinct facet sets admitting matchings onto the fixed rows avoiding one vertex ($d<n$, $m>0$, \textsf{HallCount.simplex}) and for bases over a field (\textsf{SignedSimplex.finite\_bound}). The comparison in \S\,7 is a hand argument.
 
 \begin{thebibliography}{9}
 \bibitem{BLS} C. Bordenave, M. Lelarge and J. Salez.

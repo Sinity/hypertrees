@@ -324,7 +324,12 @@ This is \eqref{eq:goal}, and the proof of Theorem~\ref{thm:bounds} is complete. 
 
 \section{Status}
 
-AI systems developed, wrote and reviewed this work under Sinity's direction. No human has reviewed it independently. The proofs are written proofs. The \emph{lean} folder of the repository contains a formal proof of a version of the bijection behind Lemma~\ref{lem:codes} for fixed roots (theorem \emph{Collapse.fixed}). Nothing else in this paper is formalized. Theorem~\ref{thm:rate} does not depend on \cite{count}. The formula \eqref{eq:count} and the lower bound for $J_d$ with $d\ge3$ are taken from there. A program in the repository checks the bijection in Lemma~\ref{lem:codes} for small $n$ and computes the constants. In a literature search on 28 December 2026 we found no earlier formula or improved bound for the growth rate of $C$. The search was not exhaustive.
+AI systems developed, wrote and reviewed this work under Sinity's direction. No human has reviewed it independently. The proofs are written proofs. The \emph{lean} folder of the repository contains a formal proof of a version of the bijection behind Lemma~\ref{lem:codes} for fixed roots (theorem \emph{Collapse.fixed}). The folder \emph{lean-rarity} proves for every $\varepsilon>0$ and all large $n$ that
+\[
+ \log C\le s(\log n-I_a-\gamma_d+\varepsilon)\quad(d\ge2),\qquad
+ \log C\le s(\log n-(3-4\log2)+\varepsilon)\quad(d=2)
+\]
+(theorems \emph{Rarity.collapsible\_upper} and \emph{Rarity.Two.collapsible\_upper\_two}). By Theorem~\ref{thm:rate} these are the two lower bounds for $J_d$ in Theorem~\ref{thm:bounds}. The proof for $d=2$ differs from the one in Section~\ref{sec:lower}. Templates and $J_d$ are not defined in Lean. Theorem~\ref{thm:rate} and the upper bounds for $J_d$ are not formalized. Theorem~\ref{thm:rate} does not depend on \cite{count}. The formula \eqref{eq:count} and the lower bound for $J_d$ with $d\ge3$ are taken from there. A program in the repository checks the bijection in Lemma~\ref{lem:codes} for small $n$ and computes the constants. In a literature search on 28 December 2026 we found no earlier formula or improved bound for the growth rate of $C$. The search was not exhaustive.
 
 \begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
 \bibitem{LP} N. Linial and Y. Peled, Enumeration and randomized constructions of hypertrees, \emph{Random Structures Algorithms}\ 55 (2019), 677--695, \arx{1801.02423}.

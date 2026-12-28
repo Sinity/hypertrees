@@ -25,7 +25,7 @@ sets of faces without redundancy that need not span.
 | [Exchange and exact sampling for collapsible hypertrees](exchange.pdf) ([source](exchange.tex)) | Can one get from every collapsible hypertree to every other by exchanging one face at a time, as [Linial and Peled](https://arxiv.org/abs/1801.02423) asked? How can one sample them? | Yes for *d* = 2 and for *n* ≤ *d* + 3, by short paths. In higher dimension one component contains all but a factor of lower order. A different algorithm samples exactly in time exp(*O*(*n*^(*d*−1/4) log^(5/4) *n*)), compared with exp(*O*(*n*^*d*)) for simple rejection. Rapid mixing and connectivity for *d* ≥ 3 remain open. |
 | [Entropy bounds for the number of bases](bases.pdf) ([source](bases.tex)) | How many hypertrees are there when the dimension grows with *n*? How many patterns of entries determine a generic low-rank matrix up to finitely many completions? | In both cases the logarithm of the number is that of the trivial upper bound, with a polynomially small relative error for proportional dimension or rank. Also a bound for all matroids from the expected rank of a random set. |
 | [Greedy collapsible complexes](greedy.pdf) ([source](greedy.tex)) | Add random triangles as long as the complex stays collapsible to a graph. How many does this process acquire, as [Linial and Peled](https://arxiv.org/abs/1801.02423) asked? | (1 − o(1))*n*²/2, whatever the order of the triangles. This theorem is verified in [Lean](lean/). From dimension three on, some orders lose a positive proportion of the faces. For a random order in these dimensions there is a lower bound. |
-| [Counting labelled rational hypertrees and the exponential cost of collapsibility](hypertrees.pdf) ([source](hypertrees.tex)) | How many hypertrees are there, and how many can be collapsed ([Linial and Peled](https://arxiv.org/abs/1801.02423v1), Conjecture 1.3 and Question 1.6)? | The exponential constant of the count, and an exponentially small bound on the fraction that collapse. For the decay rate see [The number of collapsible hypertrees](collapsible.pdf). |
+| [Counting labelled rational hypertrees and the exponential cost of collapsibility](hypertrees.pdf) ([source](hypertrees.tex)) | How many hypertrees are there, and how many can be collapsed ([Linial and Peled](https://arxiv.org/abs/1801.02423v1), Conjecture 1.3 and Question 1.6)? | The exponential constant of the count, and an exponentially small bound on the fraction that collapse. The second result is verified in [Lean](lean-rarity/) for every fixed *d* ≥ 2. For the decay rate see [The number of collapsible hypertrees](collapsible.pdf). |
 
 ## An example
 
@@ -53,13 +53,15 @@ configuration of twenty squares used for torsion and counts the square trees of 
 AI systems developed, wrote and reviewed the proofs under Sinity's direction.
 There has been no independent human review. The theorem on greedy triangle
 complexes has a complete Lean 4 proof, and so has the connectivity of the exchange graph
-for *d* = 2. The other main theorems have written proofs.
+for *d* = 2. The project [lean-rarity](lean-rarity/) proves that collapsible hypertrees are
+exponentially rare for every fixed *d* ≥ 2, as Linial and Peled conjectured, and the lower bound in the
+count of all hypertrees. The other main theorems have written proofs.
 The directory [lean](lean/) also contains Lean proofs of finite statements used in
 them: the finite upper bounds for the counts, the rank of the simplicial
 boundary, the extension inequalities, the code for collapsible sets, the
 reverse count for torsion and the certificate for the twenty squares. The [five-cube supplement](lean/FiveCubePacking.md) checks connectivity, packing and the finite rank bound under explicit load and size assumptions. Its
 [README](lean/README.md) lists them. The other asymptotic statements, the local
-limits and the bounds for collapse probabilities are not formalized.
+limits, the exact decay rates and the collapse of cubical trees are not formalized.
 
 ## Building
 
