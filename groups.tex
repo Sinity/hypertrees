@@ -1,0 +1,210 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{174862}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Sinity},pdftitle={Finite groups in the homology of random complexes}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Finite groups in the homology of random complexes}
+\fancyhead[R]{\small Sinity}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pois}{\mathrm{Pois}}
+\newcommand{\Pro}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Finite abelian groups in the homology\\[4pt] of sparse random complexes\par}
+\medskip
+{\large Sinity}\qquad 28 December 2026\qquad Research preprint
+\end{center}
+\begin{abstract}
+Let $Y$ be the random $d$-dimensional complex of Linial and Meshulam with $n$ vertices, a complete $(d-1)$-skeleton and each $d$-face present with probability $c/n$, where $c$ is a constant larger than the critical density $c_d^*$ for real homology. We show that for each fixed finite abelian group $G$, with high probability $G$ is a direct summand of $H_{d-1}(Y;\mathbb Z)$ if $d\ge d_0(G)$. More precisely, for every $N\ge3$ there is a number $h\le2\log_2N$ such that the largest $J$ for which $(\mathbb Z/N)^J$ is a direct summand is with high probability at least of order $n^{d-2-2h}$ if this exponent is positive. If it is not positive, a summand $\mathbb Z/N$ exists with probability at least of this order. For $N=3$ we have $h=1$. The proof draws a small system of linear equations as a complex of triangles, and uses that bounded cycles modulo $N$ are boundaries in $Y$ with an explicit probability.
+\end{abstract}
+
+\section{Result}
+
+Fix $d\ge2$. We consider complexes on the vertex set $[n]$ which contain all faces of dimension at most $d-1$, and identify them with their sets of $d$-dimensional faces. The $d$-subsets of $[n]$ are called \emph{ridges} and the $(d+1)$-subsets \emph{facets}. Put $a=d+1$, $D=\binom nd$ and $M=\binom na$. Let $Y=Y_d(n,c/n)$ be the random complex in which every facet is present independently with probability $c/n$ \cite{LM,MW}. With high probability (w.h.p.) means with probability tending to $1$ as $n\to\infty$. Let $c_d^*$ be the density found by Linial and Peled \cite{LP}, above which $H_d(Y;\mathbb R)$ has dimension of order $n^d$. For $c>c_d^*$ let $y=y(c)$ be the largest solution of $y=1-e^{-cy^d}$. Then $0<y<1$.
+
+For an integer $N\ge3$ we define a number $h=h(N)$. An \emph{addition chain} for $m$ is a sequence $1=v_1<v_2<\dots<v_k=m$ in which every $v_i$ with $i\ge2$ is a sum $v_j+v_{j'}$ with $j,j'<i$, and every $v_i$ with $i<k$ is used in such a sum. For odd $N$ let $h$ be the smallest length $k$ of an addition chain for $\frac{N-1}2$. For even $N\ge6$ let $h$ be the smallest length of an addition chain for $\frac N2-1$. Put $h(4)=2$. So $h(3)=1$, $h(5)=h(6)=2$. The chain given by the binary digits shows that $h(N)\le2\log_2N$.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge2$, $c>c_d^*$ and $N\ge3$ be fixed, $h=h(N)$ and $\alpha=d-2-2h$. Let $J_N$ be the largest number such that $(\mathbb Z/N)^{J_N}$ is a direct summand of $H_{d-1}(Y;\mathbb Z)$. There is a constant $K=K(c,d,N)>0$ with the following properties.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(i)] If $\alpha>0$, then $J_N\ge(K-\varepsilon)n^\alpha$ w.h.p.\ for every $\varepsilon>0$.
+\item[(ii)] If $\alpha=0$, then $\liminf_{n\to\infty}\Pr(J_N\ge j)\ge\Pr(\Pi\ge j)$ for all $j$, where $\Pi$ is a Poisson variable with mean $K$.
+\item[(iii)] If $\alpha<0$, then $\Pr(J_N\ge1)\ge(K-o(1))n^\alpha$.
+\end{itemize}
+\end{theorem}
+
+\begin{corollary}\label{cor:all}
+Let $G$ be a finite abelian group and $d\geq 3+4\log_2|G|$, and let $c>c_d^*$ be fixed. Then w.h.p.\ $G$ is a direct summand of $H_{d-1}(Y;\mathbb Z)$.
+\end{corollary}
+\begin{proof}
+$G$ is a direct sum of groups $\mathbb Z/p^e$. Each of these groups has order at most $|G|$, and only finitely many different groups occur. For $p^e\ge3$ the number $J_{p^e}$ tends to infinity in probability by Theorem~\ref{thm:main}, as $\alpha\ge d-2-4\log_2|G|>0$. The same is true for $J_2$ by \cite[Theorem~2]{Tr}, as $d\ge3$. By the structure theorem for finitely generated abelian groups the number of summands $\mathbb Z/p^e$ in a decomposition of $H_{d-1}(Y;\mathbb Z)$ into indecomposable groups is at least $J_{p^e}$. So this decomposition contains $G$.
+\end{proof}
+
+\paragraph{Context.} \L uczak and Peled \cite{LuP} conjectured that $H_{d-1}(Y;\mathbb Z)$ is torsion-free w.h.p.\ if $c\ne c_d^*$. Xu \cite[Theorem~9.1]{Xu} disproved this for $d=2$ and $c\ge58/5$ by constructing a class of order two with probability bounded away from zero. In \cite{Tr} we proved the conjecture for $c<c_d^*$ and showed that for all $c>c_d^*$ a summand $\mathbb Z/2$ occurs with probability bounded away from zero for $d=2$, and at least a constant times $n^{d-2}$ such summands occur w.h.p.\ for $d\ge3$. We use the latter result and the rank estimate of \cite{Tr}, extending its filling argument to composite moduli. The theorem does not say that $N$-torsion with $N\ge3$ is likely in low dimension. For example, for $d=2$ and $N=3$ the lower bound for the probability is of order $n^{-2}$. We do not prove upper bounds. The constants $K$ come from counting a specific family of patterns.
+
+For complexes that are not random, Newman \cite{Ne} determined, up to constant factors, how many vertices a complex with a given torsion group needs. His construction, which extends an idea of Speyer, uses repeated doubling, as our addition chains do. The signed vertex--edge incidence matrices of random uniform hypergraphs studied in \cite{NH} have a different support structure from simplicial boundaries. Here the number of vertices is not decisive, but the difference between the number of facets and the number of vertices of a pattern.
+
+\section{Filling cycles modulo \texorpdfstring{$N$}{N}}
+
+Let $R=\mathbb Z/N$. For a complex $X$ let $\operatorname{cl}_R(X)$ be the set of facets $f$ for which $\partial f$ is the boundary of a chain on $X$ with coefficients in $R$. We say that a ridge \emph{passes} at depth $0$ in $X$ in any case, and at depth $s+1$ if there is a facet $f\in X$ containing it such that all other ridges of $f$ pass at depth $s$ in $X\setminus\{f\}$. Let $y_0=1$ and $y_{s+1}=1-\exp(-cy_s^d)$. This sequence decreases to $y$. The incidence neighbourhoods in $Y$, up to a fixed depth, of a bounded number $b$ of prescribed distinct ridges are w.h.p.\ disjoint trees, and the probability that all $b$ ridges pass at depth $s$ tends to $y_s^b$. This is still true if we condition on the event that $Y$ has no facets at some other ridges, if these are bounded in number \cite[Section~4]{Tr}.
+
+If $z$ is a chain on $Y$ with coefficients in $R$, $e$ a ridge in the support of $\partial z$, and the neighbourhoods up to depth $s$ of the ridges in this support are disjoint trees, then $e$ passes at depth $s$. In fact, $e$ is contained in a facet $f$ in the support of $z$. Every other ridge $e'$ of $f$ is outside the prescribed boundary support by disjointness (for $s\ge1$). At such a ridge the coefficient of $f$ contributes a nonzero element to the coefficient of $\partial z$ at $e'$. It has to be cancelled by the contributions of one or more other facets of $z$. Continue along the tree up to depth $s$.
+
+\begin{lemma}\label{lem:closure}
+Let $k=k(n)=o(D)$ and $\varepsilon>0$. W.h.p.\ $|\operatorname{cl}_R(Y\setminus\Delta)|\ge(y^a-\varepsilon)M$ for all sets $\Delta$ of at most $k$ facets.
+\end{lemma}
+\begin{proof}
+For a set $X$ of facets let $\Lambda(X)=\log_N|\ker_R\partial_X|$, where $\partial_X$ is the boundary matrix of $X$. If $r_{\mathbb Q},r_p$ are its ranks over $\mathbb Q$ and $\mathbb F_p$, the Smith normal form gives
+\[
+ |X|-r_{\mathbb Q}\le\Lambda(X)\le|X|-\min_{p\mid N}r_p .
+\]
+In fact, an invariant factor $t$ contributes $\log_N\gcd(t,N)$ to $\Lambda(X)$. The sum of these contributions is at most $\sum_{p\mid N}(r_{\mathbb Q}-r_p)\log_Np^{v_p(N)}$, where $v_p(N)$ is the exponent of $p$ in $N$, and $\sum_{p\mid N}\log_Np^{v_p(N)}=1$. By \cite[Theorem~3]{Tr} the difference of both bounds is $o(D)$ w.h.p.\ for a uniform random set $X$ of $O(D)$ facets. So the theorem of Linial and Peled \cite{LP} gives $\Lambda(Y)=(g(c)+o(1))D$ w.h.p.\ for $c>c_d^*$ with
+\[
+ g(c)=c(1-y)y^d+\tfrac ca y^a-y,\qquad g'(c)=\tfrac{y^a}a,
+\]
+for the derivative see \cite[Lemma~5]{Tr}.
+
+When adding a facet $f\notin X$, project the enlarged kernel onto the coefficient of $f$. The kernel of this projection is the old kernel. Thus $\Lambda$ increases by $\log_N$ of the order of the ideal of all $t\in R$ for which $t\,\partial f$ is the boundary of a chain on $X$. The increase is at most $1$, with equality if and only if $f\in\operatorname{cl}_R(X)$. If it is not equal to $1$, it is at most $1-\rho$ with $\rho=\log_N2$. If it is positive, $t\,\partial f$ is a boundary for some $t\ne0$. Then all ridges of $f$ pass at depth $s$ in $X$, if their neighbourhoods are disjoint trees.
+
+Fix $s$. Let $\gamma>0$ with $c-2\gamma>c_d^*$ and let $f_1,\dots,f_M$ be a random order of all facets, $i_0=\lfloor(c-2\gamma)D/a\rfloor$ and $i_1=\lfloor(c-\gamma)D/a\rfloor$. Take $Y$ to be the prefix of length $m\sim\operatorname{Bin}(M,c/n)$, sampled independently of the order. The event $m\ge i_1$ holds w.h.p. Let $P_sM$ be the number of facets all of whose ridges pass at depth $s$ in $Y$, or which are in $Y$, or for which the neighbourhoods of the ridges are not disjoint trees. Then $P_s\to y_s^a$ in probability. In fact, the expectation of $P_s$ converges to $y_s^a$, and the same consideration for two disjoint facets shows that the variance tends to zero.
+
+Fix $I\subseteq[i_1]$ of size at most $k$. Set $X_i=\{f_j:j\le i,\,j\notin I\}$ and $C_I=|\operatorname{cl}_R(X_{i_1})|/M$. Write $Z_i=\Lambda(X_i)-\Lambda(X_{i-1})$, zero at skipped positions. Its predictable mean $\mu_i=\E[Z_i\mid f_1,\dots,f_{i-1}]$ is computed over the $M-i+1$ remaining facets. On every realization with $m\ge i_1$, for $i\le i_1$ we have
+\[
+ \mu_i\le\frac{M}{M-i+1}\bigl((1-\rho)P_s+\rho C_I\bigr)
+       \le (1-\rho)P_s+\rho C_I+o(1).
+\]
+Indeed, every candidate giving positive increase is counted by $P_s$. If the incidence trees in $Y$ are disjoint, they remain so on restriction, and passing in $X_{i-1}$ implies passing in $Y$. Every candidate giving increase one is also in the final closure by monotonicity. This is a pathwise upper bound on the mean over all candidates, without conditioning the random order on $P_s$, $C_I$ or prefix containment.
+
+On the other hand, $\Lambda(X_{i_1})-\Lambda(X_{i_0})\ge(y(c-2\gamma)^a-o(1))(i_1-i_0)$ w.h.p.\ for all $I$, by the derivative formula, since deleting $k$ facets changes $\Lambda$ by at most $k=o(D)$. The limits at deterministic prefix lengths follow by sandwiching between binomial samples at nearby densities, as in \cite[Lemma~5]{Tr}. For a single $I$, the martingale sum $\sum_{i=i_0+1}^{i_1}(Z_i-\mu_i)$ has absolute value at most $\varepsilon'D$, except with probability $e^{-\Omega(D)}$ for every fixed $\varepsilon'>0$, by the inequality of Azuma and Hoeffding. There are $e^{o(D)}$ sets $I$. So w.h.p.\ for all $I$
+\[
+ (1-\rho)P_s+\rho\,C_I\ge y(c-2\gamma)^a-\varepsilon'' ,
+\]
+with $\varepsilon''$ as small as we like. Now $P_s$ is close to $y_s^a$, and this is close to $y^a$ if $s$ is large. If $\gamma$ is small, $y(c-2\gamma)$ is close to $y$. So $C_I\ge y^a-\varepsilon$ w.h.p.\ for all $I$.
+\end{proof}
+
+\begin{lemma}\label{lem:fill}
+Let $V_0$ be a fixed set of vertices of bounded size, $\Sigma$ a set of ridges contained in $V_0$, and $\zeta_1,\dots,\zeta_j$ nonzero $(d-1)$-cycles on $V_0$ with coefficients in $R$. Let $b$ be the number of ridges in the union of their supports, and suppose that none of them is in $\Sigma$. Let $X$ be the set of all facets of $Y$ which do not contain an element of $\Sigma$. Let $\Delta(\cdot)$ be a rule which assigns to every complex a set of its facets, commutes with permutations of the vertices, and satisfies $|\Delta(Y)|=o(D)$ w.h.p. Then the probability that $\zeta_1,\dots,\zeta_j$ are boundaries of chains with coefficients in $R$ on $X\setminus\Delta(X)$ tends to $y^b$. The same holds for $X$ instead of $X\setminus\Delta(X)$.
+\end{lemma}
+\begin{proof}
+For $N=2$ this is \cite[Lemma~6]{Tr}. The proof is the same, with Lemma~\ref{lem:closure} instead of the corresponding statement modulo $2$. We recall the main steps. Except on the $o(1)$ event of a collision in the fixed-depth exploration, a filling implies that the $b$ ridges pass. This gives the upper bound $y_s^b$ for all $s$. For the lower bound let $\mathcal E_f$ be the event that all ridges of the facet $f$ pass at depth $s$ in $Y$, but $f\notin\operatorname{cl}_R(Y\setminus\Delta(Y))$. Its probability does not depend on $f$ and is at most $y_s^a-y^a+o(1)$ by Lemma~\ref{lem:closure}, since up to $o(M)$ exceptions in expectation every facet in the closure passes the test on all its ridges. The condition that $Y$ has no facets at $\Sigma$ has probability at least some $\eta>0$, and under this condition $Y$ has the distribution of $X$. Let $v_1,\dots,v_L$ be distinct vertices outside $V_0$. Every $\zeta_i$ is the boundary of a cone with apex $v_l$, which is a combination of the facets $e\cup\{v_l\}$ with $e$ in the support of $\zeta_i$. The $b$ ridges pass, and for at least one $l$ also the at most $db$ other ridges of these facets, with a limiting probability of at least $y_s^b(1-(1-y_s^{db})^L)$. If moreover no event $\mathcal E_f$ occurs for these facets, all $\zeta_i$ are boundaries on $X\setminus\Delta(X)$. So the limit inferior is at least $y_s^b(1-(1-y_s^{db})^L)-\frac{Lb}\eta(y_s^a-y^a)$. Let $s\to\infty$ and then $L\to\infty$.
+\end{proof}
+
+\section{Drawing equations}
+
+\paragraph{The equations.} Let $N\ge3$ and $h=h(N)$. We consider $h$ linear equations in the variables $x_1,\dots,x_h$. For odd $N$ and for even $N\ge6$ let $1=v_1<\dots<v_h$ be a shortest addition chain as in the definition of $h(N)$. The equations are
+\[
+ x_j+x_{j'}-x_i=0\qquad(2\le i\le h,\ v_i=v_j+v_{j'}),
+\]
+where we choose one representation $v_i=v_j+v_{j'}$ for every $i$ in such a way that every $x_i$ with $i<h$ is used, and a last equation
+\[
+ x_h+x_h+x_1=0\quad(N\text{ odd}),\qquad x_h+x_h+x_2=0\quad(N\text{ even}).
+\]
+When $h\ge2$ in these chains, $v_2=2$. For $N=3$ there is just the equation $3x_1=0$. For $N=4$ the equations are $x_1+x_1-x_2=0$ and $x_1+x_1+x_2=0$. In all cases the group of solutions with values in an abelian group $G$ is $\{x\in G:Nx=0\}$, by the map to $x_1$. For example, for even $N\ge6$ we have $x_i=v_ix_1$ and $(2v_h+2)x_1=Nx_1=0$. Every equation has three terms, every variable occurs at least twice, and no equation contains the same variable with both signs.
+
+\paragraph{The pattern.} We construct a set $P_0$ of triangles and a set $E_0$ of edges, which are called \emph{protected}. For every equation take a \emph{base triangle} with vertices $u_0,u_1,u_2$, different ones for different equations. Its directed edges $u_0u_1$, $u_1u_2$, $u_2u_0$ are the \emph{ports}. They correspond to the three terms $\pm x_i$ of the equation. For every variable, choose one of its ports as the \emph{root}. For each other port of the same variable we add a \emph{strip}. It has two new vertices $q,q'$ and is given by a word $w_0w_1w_2w_3w_4w_5$ with $w_2=q$, $w_3=q'$, such that $\{w_0,w_1\}$ is the root and $\{w_4,w_5\}$ the other port. The triangles of the strip are the four triples of consecutive letters. The order of the letters in the ports is chosen as follows. We require that both directed edges $w_0w_1$ and $w_4w_5$ have the direction of their ports or both have the opposite direction, if the signs of the variable at both ports are equal, and that exactly one of them has the opposite direction, if the signs are different. If both ports belong to the same triangle, the signs are equal, and we name the ports $uv$ and $vw$ or $uv$ and $wu$, where $uv$ is the root. Then we choose the words $(v,u,q,q',w,v)$ and $(u,v,q,q',w,u)$, respectively. The protected edges are all ports and all pairs of consecutive letters of the words.
+
+\begin{lemma}\label{lem:pattern}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(i)] $P_0$ has $9h$ triangles, $7h$ vertices and $9h$ protected edges. The protected edges are exactly those which belong to at least two triangles.
+\item[(ii)] One can get from every triangle of $P_0$ to every other in steps between triangles with a common edge.
+\item[(iii)] If $t\ge1$ triangles are deleted from $P_0$, then the remaining ones have more than $7h-t$ vertices.
+\item[(iv)] The matrix $B$ of the coefficients of the boundaries of the triangles at the protected edges is a $9h\times9h$ matrix whose cokernel is isomorphic to $\mathbb Z/N$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(i) There are $3h$ ports and $h$ variables, hence $2h$ strips. So there are $h+4\cdot2h$ triangles, $3h+2\cdot2h$ vertices and $3h+3\cdot2h$ protected edges. Every port belongs to its base triangle and to a triangle of at least one strip, because every variable occurs at least twice. The pairs $w_1w_2$, $w_2w_3$, $w_3w_4$ belong to two consecutive triangles of the strip. The other edges are the pairs $w_iw_{i+2}$ with $0\le i\le3$. Each of them contains a new vertex of its strip. As $w_0\ne w_4$, $w_1\ne w_5$ and $w_1\ne w_4$ in all words, they are different from each other and from the protected edges, and each belongs to only one triangle.
+
+(ii) The triangles of a strip are connected with each other and with the base triangles at the ends, which may coincide. In the systems above every equation for $x_i$ with $i\ge2$ is connected by a sequence of common variables to the first one, and the last equation contains $x_h$.
+
+(iii) Consider a strip from which $t'\geq1$ triangles are deleted. The new vertex $w_2$ is in the first three triangles and $w_3$ in the last three. So the number of its new vertices that disappear is $0$ for $t'\le2$, at most $1$ for $t'=3$ and $2$ for $t'=4$. The difference of $t'$ and this number is at least $1$, and at least $2$ if the first and the last triangle are both deleted. In short, it is at least the number of deleted end triangles, and positive.
+
+A vertex of a base triangle disappears only if this triangle is deleted and at both ports containing the vertex the end triangles of all strips are deleted. We call such ports dead. As every port has two vertices and every such vertex needs two dead ports, the number of vertices that disappear in this way is at most the number of dead ports. This is at most the number of deleted end triangles of strips. Therefore $t$ minus the number of all disappearing vertices is at least the number of deleted base triangles. If no base triangle is deleted, no vertex of a base triangle disappears, and the difference is positive by the first paragraph.
+
+(iv) Let $G$ be an abelian group. The homomorphisms from the cokernel of $B$ to $G$ are the functions $\varphi$ which assign to every directed protected edge an element of $G$ with $\varphi(vu)=-\varphi(uv)$, such that for every triangle the sum over its protected edges, directed along the boundary, is zero. For the triangles of a strip this means $\varphi(w_iw_{i+1})+\varphi(w_{i+1}w_{i+2})=0$. So $\varphi(w_4w_5)=\varphi(w_0w_1)$, and the values on the other edges of the strip are determined by this. By the choice of the words, there is an $x_i\in G$ for every variable such that the value of $\varphi$ at every port of this variable is $x_i$ with the sign of the corresponding term. Then the condition for the base triangles is the system of equations. So the homomorphisms to $G$ are in bijection, naturally in $G$, with the elements $x\in G$ with $Nx=0$. Hence the cokernel is isomorphic to $\mathbb Z/N$.
+\end{proof}
+
+For $d\ge2$ let $P$ be the set of the facets $A\cup T$ with $T\in P_0$, where $A$ is a set of $d-2$ further vertices. The \emph{protected ridges} are $A\cup e$ with $e\in E_0$. Order $A$ once and place it before each oriented edge or triangle. This gives the protected boundary matrix $(-1)^{d-2}B$. When $d$ is odd reverse all the lifted facet orientations, keeping the ridge orientations. With this convention the block is exactly $B$. The other ridges in facets of $P$ are $A\cup e$ for the other edges $e$, and $(A\setminus\{v\})\cup T$ with $v\in A$. Each of them belongs to only one facet of $P$. So the protected ridges are determined by the set of facets. The pattern has $f=9h$ facets and $d-2+7h=f+\alpha$ vertices.
+
+A \emph{copy} is the image of $P$ under an injective map from its vertices to $[n]$. The number of copies is asymptotically $\kappa n^{f+\alpha}$ with $\kappa=1/|\operatorname{Aut}(P)|$, where automorphisms are vertex permutations preserving the facet set. Fix one identification with $P$ for each image in advance, transporting all orientations along it. A copy in a complex $Y$ is \emph{clean} if no other facet of $Y$ contains one of its protected ridges.
+
+By the Smith normal form there are integral matrices $U,V$ of determinant $\pm1$ with $B=U\operatorname{diag}(1,\dots,1,N)V$. Let $r$ be the last column of $V^{-1}$, and let $l$ be the last row of $U^{-1}$. Then
+\[
+ Br=NUe,\qquad lB\equiv0\pmod N,\qquad l\,Ue=1,
+\]
+where $e$ is the last unit vector. We consider $r$ as an integral chain on $P$, or on a copy of it. All coefficients of $\partial r$ at the protected ridges are divisible by $N$. So $\partial r$ modulo $N$ is a cycle $\zeta$ with coefficients in $R=\mathbb Z/N$ which is zero at the protected ridges. Let $b\ge0$ be the number of ridges in its support. Modulo $N$, $r$ generates the kernel of the protected block, free of rank one by the displayed Smith form. A change of identification preserves protected ridges and acts by signed permutations on chains. It takes this generator to a unit multiple, leaving the support of $\zeta$ and its fillability unchanged.
+
+\begin{lemma}\label{lem:split}
+Let $P^1,\dots,P^k$ be clean copies of $P$ in a complex $Y$, no two of which have a common facet. Let $W$ be $Y$ without the facets of these copies. Suppose that the corresponding cycles $\zeta_1,\dots,\zeta_k$ are boundaries of chains on $W$ with coefficients in $\mathbb Z/N$. Then $H_{d-1}(Y;\mathbb Z)$ has a direct summand $(\mathbb Z/N)^k$.
+\end{lemma}
+\begin{proof}
+Let $r_j$ be the chain $r$ on $P^j$. There is an integral chain $z_j$ on $W$ such that $\partial(r_j-z_j)$ is divisible by $N$. Then $h_j=\frac1N\partial(r_j-z_j)$ is an integral cycle and $Nh_j$ is a boundary on $Y$. For a $(d-1)$-chain let $\chi_j$ be the value of $l$ at its coefficients at the protected ridges of $P^j$, modulo $N$. It is zero on the boundaries of the facets of $P^j$, because $lB\equiv0$, and on the boundaries of all other facets of $Y$, because they do not contain protected ridges of $P^j$. So $\chi_j$ defines a homomorphism from $H_{d-1}(Y;\mathbb Z)$ to $\mathbb Z/N$. The facets of $W$ and of the other copies do not contain protected ridges of $P^j$. So $\chi_j(h_i)=0$ for $i\ne j$, and $\chi_j(h_j)=l\,Ue=1$. Hence the homomorphism $(\mathbb Z/N)^k\to H_{d-1}(Y;\mathbb Z)$ given by $h_1,\dots,h_k$ has the left inverse $(\chi_1,\dots,\chi_k)$.
+\end{proof}
+
+\section{Proof of the theorem}
+
+A copy of $P$ in $Y$ is \emph{selected} if it is clean and has no common facet with any other copy in $Y$. Let $W$ be $Y$ without the facets of all selected copies. A selected copy is \emph{good} if its cycle $\zeta$ is a boundary on $W$ with coefficients in $\mathbb Z/N$. Let $Z$ be the number of good copies. By Lemma~\ref{lem:split}, $J_N\ge Z$.
+
+Let $P^1,\dots,P^r$ be fixed copies without common vertices, and $\Sigma$ the set of their $rf$ protected ridges. The number of facets which contain an element of $\Sigma$ and do not belong to the copies is $rfn+O(1)$. So the probability that all $P^i$ are contained in $Y$ and clean is
+\[
+ \Bigl(\frac cn\Bigr)^{rf}\Bigl(1-\frac cn\Bigr)^{rfn+O(1)}\sim\Bigl(\frac{ce^{-c}}n\Bigr)^{rf}.
+\]
+Let $X$ be the set of all facets of $Y$ which do not contain an element of $\Sigma$. All facets of the copies contain elements of $\Sigma$. So $X$ is independent of this condition, and under the condition $Y$ is the union of $X$ and of the $r$ copies.
+
+We show that under this condition the probability that another copy $P'$ in $Y$ has a common facet with $P^1,\dots,P^r$ is $O(\frac1n)$. Let $j\ge1$ be the number of facets of $P'$ in $P^1\cup\dots\cup P^r$. If $j=f$, then all facets of $P'$ belong to the same $P^i$ by Lemma~\ref{lem:pattern}(ii), because facets of different $P^i$ have no common ridge. Then $P'=P^i$. If $j<f$, by Lemma~\ref{lem:pattern}(iii) with $t=f-j$ the $j$ facets have at least $(f+\alpha)-(f-j)+1=\alpha+j+1$ vertices. So $P'$ has at most $f-j-1$ further vertices, and there are $O(n^{f-j-1})$ such copies. The other $f-j$ facets are in $Y$ with conditional probability at most $(\frac cn)^{f-j}$. The sum over all $j$ is $O(\frac1n)$.
+
+For a complex $X$ let $\Delta(X)$ be the set of all facets of all copies in $X$. The expected number of copies in $Y$ is $O(n^\alpha)=o(D)$. If no other copy has a common facet with $P^1,\dots,P^r$, these are selected, and
+\[
+ X\setminus\Delta(X)\subseteq W\subseteq X,
+\]
+because the other selected copies are contained in $X$. The cycles $\zeta$ of the $r$ copies have disjoint supports, which contain $rb$ ridges together and no element of $\Sigma$. If $b=0$, they are zero, and there is nothing to fill. By Lemma~\ref{lem:fill} the conditional probability that all $P^i$ are good tends to $y^{rb}$.
+
+We sum over all ordered $r$-tuples of copies without common vertices and get
+\[
+ (1+o(1))(Kn^\alpha)^r,\qquad K=\kappa\,(ce^{-c})^{f}y^{b}.
+\]
+Different good copies have no common facets. The number of $r$-tuples of copies without common facets, but with at least one common vertex, is $O(n^{r(f+\alpha)-1})$, and each is contained in $Y$ with probability $(\frac cn)^{rf}$. Altogether
+\[
+ \mathbb E\,Z(Z-1)\cdots(Z-r+1)=(1+o(1))(Kn^\alpha)^r+O(n^{r\alpha-1})=(1+o(1))(Kn^\alpha)^r
+\]
+for every fixed $r$. For $\alpha>0$, $r\in\{1,2\}$ and Chebyshev's inequality give $Z/n^\alpha\to K$ in probability. For $\alpha=0$ all factorial moments converge to those of the Poisson distribution with mean $K$, so $Z$ converges in distribution. For $\alpha<0$ we have $\Pr(Z\ge1)\ge\mathbb EZ-\frac12\mathbb EZ(Z-1)=(K-o(1))n^\alpha$. This proves Theorem~\ref{thm:main}. \qed
+
+\section{Status}
+
+AI systems developed, wrote and reviewed this work under Sinity's direction. No human has reviewed it independently. The verification status is as follows.
+\begin{center}\small
+\begin{tabular}{ll}\toprule
+Statements & Verification\\\midrule
+Theorem~\ref{thm:main}, Corollary~\ref{cor:all}, Lemmas~\ref{lem:closure}--\ref{lem:split} & Written proofs only\\\bottomrule
+\end{tabular}
+\end{center}
+The proofs depend on \cite{Tr}, which has the same status, and through it on theorems of Linial and Peled \cite{LP}. A program in the repository checks sizes, incidences, connectivity and cokernels for $3\le N\le40$, using binary chains (not necessarily shortest) and the separate pattern for $N=4$. It also checks the orientation and splitting for $N=3$ in dimensions two through four, and the deletion bound of Lemma~\ref{lem:pattern}(iii) for $3\le N\le6$. For $N\le6$ and $d=2$ it also verifies that a clean copy with one more vertex and all facets that avoid the protected edges has a first homology group with torsion subgroup $\mathbb Z/N$. We searched the literature on 28 December 2026. The search was not exhaustive. We make no priority claim.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
+\bibitem{LM} N. Linial and R. Meshulam, Homological connectivity of random 2-complexes, \emph{Combinatorica}\ 26 (2006), 475--487.
+\bibitem{LP} N. Linial and Y. Peled, On the phase transition in random simplicial complexes, \emph{Ann.\ of Math.}\ 184 (2016), 745--773, \arx{1410.1281}.
+\bibitem{LuP} T. \L uczak and Y. Peled, Integral homology of random simplicial complexes, \emph{Discrete Comput.\ Geom.}\ 59 (2018), 131--142, \arx{1607.06985}.
+\bibitem{MW} R. Meshulam and N. Wallach, Homological connectivity of random $k$-dimensional complexes, \emph{Random Structures Algorithms}\ 34 (2009), 408--417.
+\bibitem{Ne} A. Newman, Small simplicial complexes with prescribed torsion in homology, \emph{Discrete Comput.\ Geom.}\ 62 (2019), 433--460, \arx{1707.09271}.
+\bibitem{NH} A. Newman, Abelian groups from random hypergraphs, \arx{2111.10641}.
+\bibitem{Tr} Sinity, Torsion in sparse random complexes on both sides of the transition, 28 December 2026, \href{https://github.com/Sinity/hypertrees/blob/49143a72617c1f6f1d915abe1379eaee1896dda2/transition.pdf}{companion preprint}.
+\bibitem{Xu} S. Xu, Characteristic-independent Betti curves and integral 2-torsion in Linial--Meshulam complexes, version of 9 December 2026, \href{https://doi.org/10.5281/zenodo.25005834}{doi:10.5281/zenodo.25005834}.
+\end{thebibliography}
+\end{document}
