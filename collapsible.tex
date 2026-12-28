@@ -1,0 +1,333 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{174862}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Sinity},pdftitle={The number of collapsible hypertrees}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape The number of collapsible hypertrees}
+\fancyhead[R]{\small Sinity}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pois}{\mathrm{Pois}}
+\newcommand{\Pro}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} The number of collapsible hypertrees\par}
+\medskip
+{\large Sinity}\qquad 28 December 2026\qquad Research preprint
+\end{center}
+\begin{abstract}
+Let $C$ be the number of $d$-collapsible $d$-dimensional hypertrees on $n$ labelled vertices, for a fixed $d\ge2$. We show that $C=\bigl(e^{-J_d}n+o(n)\bigr)^{\binom{n-1}d}$ for a constant $J_d$, which is given by a variational problem. For $d=2$ we prove $3-4\log2\le J_2<0.2712$. So there are between $(0.762\,n)^{n^2/2}$ and $(0.797\,n)^{n^2/2}$ collapsible hypertrees up to factors $e^{o(n^2)}$, and a uniform random two-dimensional hypertree is collapsible with probability $\exp(-(\kappa+o(1))\,n^2/2)$ where $0.054<\kappa<0.099$. This refines answers to questions of Linial and Peled and improves their lower bound for $C$.
+\end{abstract}
+
+\section{Results}
+
+All logarithms are natural. Fix $d\ge2$ and put
+\[
+ a=d+1,\qquad b=n-d,\qquad D=\binom nd,\qquad s=\binom{n-1}d .
+\]
+We call the $d$-subsets of $[n]$ \emph{ridges} and the $(d+1)$-subsets \emph{facets}. A \emph{hypertree} is a set of $s$ facets whose simplicial boundaries are linearly independent over $\mathbb Q$. It is \emph{collapsible} if we can remove all its facets one after the other such that each facet, when it is removed, contains a ridge which is in no other remaining facet. This is $d$-collapsibility of the complex which consists of the facets and all smaller faces. Let $T$ be the number of hypertrees and $C$ the number of collapsible ones.
+
+Linial and Peled \cite{LP} conjectured that $C/T\to0$, asked whether $C/T$ is exponentially small in $n^d$, and suggested to improve the lower bound for $C$. In the companion paper \cite{count} it is shown that
+\begin{equation}\label{eq:count}
+ \log T=s(\log n-I_a+o(1)),\qquad I_a=\max_{m>0}\Bigl(\log\frac m{1-e^{-m}}-\frac ma\Bigr),
+\end{equation}
+and that $\limsup\frac1s\log(C/T)<0$. Here we show that $C$ has an exponential growth rate as well.
+
+\paragraph{Templates.} Let $\Lambda$ be a finite probability space, whose elements are called labels. A \emph{template} on $\Lambda$ consists of a finite totally ordered set of times and, for every $x\in\Lambda^d$, a joint law of a \emph{threshold} $U\in[0,1]$ and a time $\tau$. These laws are the same for $x$ and for all permutations of $x$. Let $x$ consist of $d$ independent labels, and let $y$ be a further independent label. We write $x^{i\leftarrow y}$ for the result of replacing $x_i$ with $y$. Put
+\[
+ q(x,t)=\mathbb E_y\prod_{i=1}^d\Pr\bigl(\tau<t\mid x^{i\leftarrow y}\bigr).
+\]
+The \emph{cost} and the \emph{defect} of the template are
+\[
+ H=\mathbb E_x\,\mathrm{KL}\bigl(\mathcal L(U\mid x)\,\|\,\mathrm{Unif}[0,1]\bigr),\qquad
+ B=\mathbb E\bigl(U-q(x,\tau)\bigr)_+ .
+\]
+Here $\mathrm{KL}$ is relative entropy, which may be infinite. Let
+\[
+ J_d=\lim_{\varepsilon\downarrow0}\ \inf\{H:\text{templates with }B\le\varepsilon\}.
+\]
+
+\begin{theorem}\label{thm:rate}
+For every fixed $d\ge2$ we have $\log C=s(\log n-J_d+o(1))$.
+\end{theorem}
+
+\begin{theorem}\label{thm:bounds}
+We have
+\[
+ 0.2274<3-4\log2\le J_2<0.2712,\qquad
+ I_a+\gamma_d\le J_d\le J_2+\sum_{j=3}^d\frac1j,\qquad \gamma_d=\Bigl(\tfrac32\log3-\tfrac{13}9\Bigr)\Bigl(\frac29\Bigr)^d .
+\]
+\end{theorem}
+
+By \eqref{eq:count} the probability that a uniform hypertree is collapsible is $\exp(-s(J_d-I_a+o(1)))$. For $d=2$ we have $I_3=0.17264\ldots$ and
+\[
+ 0.0547<J_2-I_3<0.0986 .
+\]
+The lower bound for $J_d$ with $d\ge3$ is the result of \cite{count}, and gives $J_d>I_a$. We do not know a closed formula for $J_d$.
+
+Linial and Peled proved $J_2\le\frac12$, in the form of a lower bound for $C$, and more generally $J_d\le\sum_{j=2}^d\frac1j$. Their lower bound for $T$ is, for $d=2$, approximately $(0.751\,n)^{n^2/2}$. They suggested that $C$ could be smaller than this bound. By Theorem~\ref{thm:bounds} this is not the case for $d=2$, as $e^{-J_2}>0.762$.
+
+\paragraph{Meaning of the variational problem.} We read a collapse backwards. Then ridges become active one after the other, and a ridge with threshold $U$ can become active as soon as there are $\lceil bU\rceil$ facets which contain it and whose other ridges are active. The number $C$ is $b^s$ times the probability that this activates all ridges for independent uniform thresholds, up to a factor $e^{o(s)}$. A template describes a profile of thresholds and activation times, $q$ is the available proportion of facets, and $H$ is the price for the thresholds. The order of the activation is chosen after the thresholds are known. Theorem~\ref{thm:rate} says that this freedom has no price.
+
+\section{Codes}\label{sec:codes}
+
+Fix a set $Z$ of $D-s$ ridges, the \emph{roots}. Let every ridge $e\notin Z$ have a number $U_e\in(0,1]$. We start with the roots as active ridges. A ridge $e\notin Z$ may be activated if at least $\lceil bU_e\rceil$ facets contain $e$ and have only active ridges besides $e$. Let $\mathcal S(Z)$ be the event that all ridges can be activated. The order does not matter for this, since the number of available facets of $e$ cannot decrease. Let $\Pr$ be the law of independent uniform $U_e$.
+
+\begin{lemma}\label{lem:codes}
+For every $Z$ we have $b^s\Pr(\mathcal S(Z))\le C$, and $C\le\binom Ds\,b^s\max_Z\Pr(\mathcal S(Z))$.
+\end{lemma}
+\begin{proof}
+The number $b^s\Pr(\mathcal S(Z))$ counts the integer vectors $(j_e)_{e\notin Z}$ in $\{1,\dots,b\}^s$ for which the process with $\lceil bU_e\rceil=j_e$ activates everything. Consider on the other hand functions $\phi$ which assign to each $e\notin Z$ a facet $\phi(e)\supset e$ such that everything is activated if $e$ is activated as soon as all other ridges of $\phi(e)$ are active. These functions and the vectors are in bijection. In fact, fix an order of all pairs $(e,f)$ with $e\subset f$, $e\notin Z$. Given $\phi$ or $(j_e)$, repeat the following. Take the first pair which was not tested, for which $e$ is not active and all other ridges of $f$ are. Test it, and activate $e$ if $f=\phi(e)$, respectively if this is test number $j_e$ for the ridge $e$. By induction the two procedures correspond to each other, where $j_e$ is the number of tests for $e$ until its activation. If the procedure stops, all available facets of the ridges which are not active have been tested. So it activates everything if and only if the respective process does.
+
+Let $\phi$ be such a function and $e_1,\dots,e_s$ the order of activation. All ridges of $\phi(e_i)$ are in $Z\cup\{e_1,\dots,e_i\}$. So the facets $\phi(e_i)$ are different, and we can remove $\phi(e_s),\dots,\phi(e_1)$ in this order through $e_s,\dots,e_1$. The boundary matrix of these $s$ facets, restricted to the rows $e_i$, is triangular. Hence they form a collapsible hypertree. For given $Z$ it determines $\phi$, because a triangular matrix with nonzero diagonal has only one nonzero term in the expansion of its determinant. This proves the first inequality. Conversely a collapse of a hypertree gives $s$ different ridges, through which the facets are removed. With the set $Z$ of all other ridges we obtain a function $\phi$. This proves the second one.
+\end{proof}
+
+Since $\log\binom Ds=\log\binom D{D-s}=O(\frac{D\log n}n)=o(s)$ and $\log b=\log n+o(1)$, Theorem~\ref{thm:rate} follows from two statements:
+\begin{align}
+ -\log\Pr(\mathcal S(Z))&\ge s(J_d-o(1))\quad\text{uniformly in }Z,\label{eq:converse}\\
+ -\log\Pr(\mathcal S(Z_1))&\le s(J_d+o(1))\quad\text{for the set }Z_1\text{ of all ridges which contain the vertex }1.\label{eq:achieve}
+\end{align}
+The set $Z_1$ has $\binom{n-1}{d-1}=D-s$ elements. We have $J_d<\infty$. In fact, let $\Lambda$ have one element, let $V$ be uniform in $[0,1]$, $U=V^d$, and let $\tau$ be $V$ rounded up to a multiple of $\frac1k$. Then $q(x,\tau)\ge(V-\frac1k)_+^d$. So $B\to0$ for $k\to\infty$, while $H=d-1-\log d$ for all $k$.
+
+\section{From an activation order to a template}\label{sec:converse}
+
+In this section we prove \eqref{eq:converse}. Let the roots also have independent uniform numbers $U_e$, which are not used. Suppose that $\mathcal S(Z)$ holds. We order all $D$ ridges, first the roots and then the others in the order of an activation. A global partition of this order into boundedly many intervals would lose too much information. For example, if $d=2$ and the edges are ordered by their larger vertex, most pairs of edges with a common larger vertex are in the same interval. We therefore use separate intervals for each star.
+
+\paragraph{Colours.} Let $K,L,m\in\mathbb N$ and $\delta>0$ be constants. For every $(d-1)$-set $\sigma$ we divide the $n-d+1$ ridges which contain $\sigma$, in the given order, into $K$ groups of consecutive ridges, whose sizes differ by at most one. Let $\mathcal I_{\sigma,1},\dots,\mathcal I_{\sigma,K}$ be the intervals of positions in $\{1,\dots,D\}$ which end at the positions of the last elements of the groups, where the last interval ends at $D$. All these intervals together are called the \emph{schedule}. The number of possible schedules is at most $D^{K\binom n{d-1}}=e^{o(D)}$. Let $x=(x_1,\dots,x_d)$ consist of different elements of $[n]$. The colour of $x$ is $(\kappa_1,\dots,\kappa_d,\beta)$, where $\kappa_i$ is the number of the group of the ridge $\{x_1,\dots,x_d\}$ in the star of $\sigma=\{x_j:j\ne i\}$, and $\beta$ is the number of the interval $(\frac{\beta-1}L,\frac\beta L]$ which contains $U_e$ for this ridge $e$. The position of the ridge is contained in all intervals $\mathcal I_{\sigma,\kappa_i}$, so their intersection is not empty. All $x\in[n]^d$ with a repetition have one further colour.
+
+Let $e=\{x_1,\dots,x_d\}$ be a ridge that is not a root, and $y\notin e$. The ridge $x^{i\leftarrow y}$ is in the same star of $\{x_j:j\ne i\}$ as $e$. If its group in this star has a smaller number than that of $e$, it precedes $e$ in the order. For at least $bU_e$ vertices $y$ all $d$ ridges $x^{i\leftarrow y}$ precede $e$. For at most $d(\frac{n-d+1}K+1)$ of these $y$ one of them is in the same group as $e$. Let $z(x)$ be the proportion of all $y\in[n]$ such that $y\notin e$ and for $i=1,\dots,d$ the number of the group of $x^{i\leftarrow y}$ is smaller than $\kappa_i(x)$. Then
+\begin{equation}\label{eq:z}
+ \frac{\beta(x)}L-z(x)\le\frac1L+\frac dK+O\Bigl(\frac1n\Bigr).
+\end{equation}
+
+\paragraph{Regularization.} We consider partitions of $[n]^d$ which are invariant under permutations of the coordinates. Start with the common refinement of the following partitions: into $x$ with and without repetitions, and for each $\kappa\in[K]^d$ into $x$ for which the intersection of the $\mathcal I_{\sigma,\kappa_i}$ is empty and those for which it is not. This partition depends only on the schedule. For a colour $c$ let $f_c$ be its indicator function and $g_c$ the function which is equal to the average of $f_c$ on each cell. Suppose that for some $c$ there are $h_1,\dots,h_d:[n]^d\to\{0,1\}$, where $h_i(x)$ does not depend on $x_i$, with
+\[
+ \bigl|\mathbb E\,(f_c-g_c)h_1\cdots h_d\bigr|>\delta
+\]
+for the uniform distribution on $[n]^d$. Then we refine the partition by $h_1,\dots,h_d$ and all their images under permutations of coordinates. The product $h_1\cdots h_d$ is constant on the new cells. By the Cauchy--Schwarz inequality and orthogonality $\mathbb E g_c^2$ increases by more than $\delta^2$, and $\mathbb E g_{c'}^2$ does not decrease for the other colours. As $\sum_c\mathbb Eg_c^2\le1$, we stop after at most $\delta^{-2}$ steps. The number of cells at the end is bounded in terms of $d,K,\delta$. The number of possible partitions for a given schedule is at most $e^{O(n^{d-1})}$, since each function $h_i$ is given by $n^{d-1}$ bits.
+
+\paragraph{The template.} Let $\Lambda=[n]$ with the uniform distribution. For $x\in[n]^d$ we choose the colour $c$ with probability $g_c(x)$. If $x$ has a repetition, let $\tau=1$ and let $U$ be uniform in $[0,1]$. Otherwise the colour is $(\kappa,\beta)$. Let $U$ be uniform in $(\frac{\beta-1}L,\frac\beta L]$, and let $\tau$ be the first position in the intersection of the $d$ intervals $\mathcal I_{\sigma,\kappa_i}$. This intersection is not empty. In fact, $g_c(x)>0$ implies that the cell of $x$ contains an element of colour $c$, and by the choice of the first partition all elements of the cell have the property in question. Permutations of coordinates permute the cells and the colours, so we have a template.
+
+\begin{lemma}\label{lem:defect}
+The defect of this template is at most
+$\frac1L+\frac dK+\frac1{\sqrt m}+N\delta+O_{d}(\frac1n)$, where $N$ depends only on $d,K,L,m$.
+\end{lemma}
+\begin{proof}
+If $x$ and $x^{i\leftarrow y}$ have no repetitions and get the colours $(\kappa,\beta)$ and $(\kappa',\beta')$ with $\kappa_i'<\kappa_i$, the time of the second is smaller, because the times are contained in the disjoint intervals $\mathcal I_{\sigma,\kappa'_i}$ and $\mathcal I_{\sigma,\kappa_i}$ of the same star. Hence $q(x,\tau)\ge z^g(x,\kappa)$ with
+\[
+ z^g(x,\kappa)=\mathbb E_y\prod_{i=1}^d\ \sum_{c:\,\kappa_i(c)<\kappa_i}g_c(x^{i\leftarrow y}),
+\]
+where only colours of $x$ without repetition occur. For the defect we obtain
+\[
+ B\le O(\tfrac1n)+\mathbb E_x\sum_cg_c(x)\,\bigl(\tfrac{\beta(c)}L-z^g(x,\kappa(c))\bigr)_+ .
+\]
+Let $z^f$ be the same expression with $f_c$ in place of $g_c$. With $f_c$ in place of $g_c$ in both places, the last expectation is the average of $(\frac{\beta(x)}L-z(x))_+$ over $x$ without repetition. By \eqref{eq:z} it is at most $\frac1L+\frac dK+O(\frac1n)$, since the roots are only a proportion $\frac dn$ of all ridges.
+
+It remains to compare the two expressions. For fixed $u\in[0,1]$ the function $(u-z)_+$ differs from its Bernstein polynomial of degree $m$ on $[0,1]$ by at most $\frac1{2\sqrt m}$. We replace it by this polynomial, at the total cost $\frac1{\sqrt m}$. The moments of $z^g$ and $z^f$ can be written with independent elements $y_1,\dots,y_j$, $j\le m$. We expand all products. Then both expressions are combinations of a bounded number of terms with bounded coefficients of the kind
+\[
+ \mathbb E\ g_{c_0}(x)\prod_{l=1}^j\prod_{i=1}^dg_{c_{l,i}}(x^{i\leftarrow y_l}),
+\]
+respectively with $f$. We replace the $g$ by $f$ one after the other. Consider the change of one factor, which depends on $d$ of the variables $x_1,\dots,x_d,y_1,\dots,y_j$. No other factor depends on all these $d$ variables, because the $1+jd$ sets of variables are different $d$-sets. We fix the variables which are not in this factor. Each of the other factors is then a function which does not depend on one of the $d$ coordinates. So they can be combined to $h_1\cdots h_d$, where $h_i$ has values in $[0,1]$ and does not depend on the $i$th coordinate. If we write $h_i$ as an integral of indicator functions of its level sets, the stopping rule shows that the change is at most $\delta$.
+\end{proof}
+
+\paragraph{Probability.} Suppose that $\mathcal S(Z)$ holds. Then for the observed schedule and final partition we get a template with a defect as in Lemma~\ref{lem:defect}. Consider a fixed schedule, a fixed partition and fixed numbers of elements of each colour in the cells. For a cell $Q$ without repetitions let $p_Q$ be the distribution of $\beta$ in $Q$. Let $O$ be an orbit of cells under permutations of the coordinates, and $E_O$ the set of ridges $e$ whose orderings are in cells of $O$. All $e\in E_O$ have the same number of orderings in $Q\in O$, namely the order of the stabilizer of $Q$. So $p_Q$ is the distribution of $\lceil LU_e\rceil$ for $e\in E_O$. For independent uniform $U_e$ the probability of this is at most $\exp(-|E_O|\,\mathrm{KL}(p_Q\|\mathrm{Unif}[L]))$. The product over all orbits is $\exp(-\frac{n^d}{d!}H)$, where $H$ is the cost of the template. The number of choices for the schedule, the partition and the numbers is $e^{o(D)}$. So
+\[
+ \Pr(\mathcal S(Z))\le e^{o(D)}\exp\bigl(-D\inf\{H:B\le\varepsilon\}\bigr),
+\]
+if first $K,L,m$ are chosen large, then $\delta$ small and then $n$ large, depending on $\varepsilon$. As $D\ge s$, this proves \eqref{eq:converse}.
+
+\section{From a template to thresholds}\label{sec:achieve}
+
+In this section we prove \eqref{eq:achieve}. Let a template with $H<\infty$ and defect $B$ be given. Let $0<p<\frac12$ and $r=p^d/4$. We construct random thresholds $U'_e$ for the ridges and show that $\mathcal S(Z_1)$ holds for them with high probability.
+
+Give the vertices independent random labels. For each ridge $e$ choose a pair $(U_e,\tau_e)$ according to the template and the labels $x$ of its vertices, and a uniform number $\zeta_e\in[0,1]$, all independent given the labels. Let $\zeta_0=n^{-1/(2d)}$. Independently for the ridges let
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(a)] $U'_e$ be uniform in $[0,\frac1b]$ if $\zeta_e\le\zeta_0$,
+\item[(b)] $U'_e$ be uniform in $[0,\frac12\zeta_e^d]$ if $\zeta_0<\zeta_e\le p$,
+\item[(c)] $U'_e=(1-p^d)U_e$ if $\zeta_e>p$ and $U_e\le q(x,\tau_e)+r$,
+\item[(d)] $U'_e$ be uniform in $[0,r]$ if $\zeta_e>p$ and $U_e>q(x,\tau_e)+r$.
+\end{itemize}
+
+\paragraph{Success.} We activate the ridges with $\zeta_e\le p$ in the order of $\zeta_e$, and then the others in the order of $\tau_e$. In case (a) one facet is needed, and $e\cup\{1\}$ is available since its other ridges are roots. Let $e$ be a ridge in case (b). For different $y$ the ridges $\ne e$ in $e\cup\{y\}$ are different. Hence, given $\zeta_e$, the number of $y$ for which all these ridges $e'$ have $\zeta_{e'}<\zeta_e$ is binomial with parameters $b$ and $\zeta_e^d\ge n^{-1/2}$. It is at least half its mean except with probability $e^{-\Omega(\sqrt n)}$. For $e$ in case (c) and (d) we condition on the labels $x$ of $e$, on $U_e$, $\tau_e$ and $\zeta_e$. Consider the vertices $y$ for which every ridge $e'\ne e$ in $e\cup\{y\}$ satisfies $\zeta_{e'}\le p$ or $\tau_{e'}<\tau_e$. These events are independent for different $y\ne1$, and each has at least the probability
+\[
+ q+p^d(1-q),\qquad q=q(x,\tau_e),
+\]
+since the $d$ marks $\zeta_{e'}$ are all at most $p$ with probability $p^d$, independently of the times. This exceeds $U'_e$ by at least $p^d-r=\frac34p^d$ in both cases. By Hoeffding's inequality the number of these $y$ is at least $\lceil bU'_e\rceil$ except with probability $e^{-\Omega(n)}$. As there are only $D$ ridges, $\mathcal S(Z_1)$ holds with probability $1-o(1)$.
+
+\paragraph{Cost.} Let $\mathcal Q$ be the law of $(U'_e)_{e\notin Z_1}$. It is a mixture over the labels of product measures. As relative entropy is convex,
+\[
+ \mathrm{KL}(\mathcal Q\|\Pr)\le s\,\mathbb E_x\,\mathrm{KL}(\mathcal L(U'_e\mid x)\|\mathrm{Unif}[0,1]).
+\]
+By convexity again we can condition on $\zeta_e$. The cases (a) and (b) contribute at most
+\[
+ \zeta_0\log b+\int_0^p\log\frac2{\zeta^d}\,d\zeta .
+\]
+Let $\theta$ be the indicator of the event $U_e>q+r$. Conditioning $U_e$ on $\theta$ increases the expected relative entropy by the mutual information of $U_e$ and $\theta$, which is at most the entropy of $\theta$. In case (d) the new threshold has relative entropy $\log\frac1r$, and in case (c) the scaling adds $-\log(1-p^d)$. By Markov's inequality $\theta=1$ has a probability $\beta\le B/r$. Altogether
+\[
+ \frac1s\mathrm{KL}(\mathcal Q\|\Pr)\le H+\zeta_0\log b+\int_0^p\log\frac2{\zeta^d}\,d\zeta+h(\beta)+\beta\log\frac1r-\log(1-p^d),
+\]
+where $h(\beta)=-\beta\log\beta-(1-\beta)\log(1-\beta)$ (for $B/r\le\frac12$ we can replace $\beta$ by $B/r$ in $h$). For every event $\mathcal S$ we have $\mathcal Q(\mathcal S)\log\frac1{\Pr(\mathcal S)}\le\mathrm{KL}(\mathcal Q\|\Pr)+\log2$. Let first $n\to\infty$, then $B\to0$ along templates with $H\to J_d$, and then $p\to0$. This proves \eqref{eq:achieve} and Theorem~\ref{thm:rate}.
+
+\section{Upper bounds for \texorpdfstring{$J_d$}{J\_d}}\label{sec:upper}
+
+\paragraph{Reduction to $d=2$.} Linial and Peled \cite[(1)]{LP} use the inequality $C_{n+1,d}\ge C_{n,d}\,C_{n,d-1}$ for the numbers $C=C_{n,d}$ of collapsible hypertrees. For $d\ge3$ we obtain from Theorem~\ref{thm:rate}
+\[
+ \log C_{n,d}\ge\sum_{k<n}\log C_{k,d-1}=\sum_{k<n}\binom{k-1}{d-1}\bigl(\log k-J_{d-1}+o(1)\bigr)=s\Bigl(\log n-\frac1d-J_{d-1}+o(1)\Bigr),
+\]
+as $\int_0^1dt^{d-1}\log t\,dt=-\frac1d$. Hence $J_d\le J_{d-1}+\frac1d$.
+
+\paragraph{A template for $d=2$.} We use labels $i\in(0,1]$ with the distribution function $\frac45\sqrt i$ for $i<1$ and the mass $\frac15$ at $i=1$. For $0\le t\le1$ let
+\[
+ g_i(t)=\sqrt t\,\min\bigl(1,(t/i)^{5/2}\bigr).
+\]
+So $g_i(t)$ is $t^{1/2}$ for $t\ge i$ and $i^{-5/2}t^3$ for $t\le i$. We have
+\[
+ \mathbb E_i\,g_i(t)=\sqrt t\,\Bigl(\frac45\sqrt t+\int_t^1\Bigl(\frac ti\Bigr)^{5/2}\frac{2\,di}{5\sqrt i}+\frac15t^{5/2}\Bigr)
+ =\frac45t+\frac15(t-t^3)+\frac15t^3=t .
+\]
+Let $v_{ij}(t)=\sqrt{g_i(t)g_j(t)}$, which is an increasing function with $v_{ij}(0)=0$ and $v_{ij}(1)=1$. For a pair of labels $(i,j)$ let $\tau$ have the distribution function $v_{ij}$, and put $U=\tau v_{ij}(\tau)$. For a third label $k$ we have
+\begin{equation}\label{eq:exact}
+ \mathbb E_k\,v_{ik}(t)v_{kj}(t)=v_{ij}(t)\,\mathbb E_kg_k(t)=t\,v_{ij}(t).
+\end{equation}
+So $U$ is equal to $q$, except that labels and times are not finite. We first compute the cost. If $t$ is different from $i$ and $j$, then $\beta=tv_{ij}'/v_{ij}$ is the mean of two numbers in $\{\frac12,3\}$, which belong to the labels $i$ and $j$. The density of $U$ at $tv_{ij}(t)$ is
+\[
+ \frac{v_{ij}'}{(tv_{ij})'}=\frac{\beta}{t(1+\beta)}.
+\]
+Integration by parts gives $-\int_0^1v_{ij}'\log t\,dt=\int_0^1v_{ij}\frac{dt}t$. Hence
+\[
+ H=\int_0^1\mathbb E_{i,j}\,v_{ij}(t)\,\phi(\beta)\,\frac{dt}t,\qquad\phi(\beta)=1-\beta\log\Bigl(1+\frac1\beta\Bigr).
+\]
+Now $v_{ij}$ is a product. The contributions to $\mathbb E\sqrt{g_i(t)}$ of the labels $i\le t$ and $i>t$ are
+\[
+ \frac45t^{3/4}\qquad\text{and}\qquad\frac8{15}t^{3/4}-\frac13t^{3/2}.
+\]
+Therefore
+\[
+ H=\frac{32}{75}\,\phi\Bigl(\frac12\Bigr)+2\Bigl(\frac{64}{225}-\frac{16}{135}\Bigr)\phi\Bigl(\frac74\Bigr)
+ +\Bigl(\frac{128}{675}-\frac{64}{405}+\frac1{27}\Bigr)\phi(3)=0.27106\ldots
+\]
+
+\paragraph{Finite labels and times.} Let $i_k$ be $i$ rounded up to a multiple of $\frac1k$, and use the labels $i_k$. Let $\mu_k(t)=\mathbb Eg_{i_k}(t)$. Since $g_i(t)$ is decreasing in $i$ and larger than $t^3$, we have $t^3\le\mu_k(t)\le t$. For fixed $t$ the function $i\mapsto g_i(t)$ is continuous, so $\mu_k(t)\to t$, and this is uniform as the functions are increasing. Let $\tau$ have the distribution function $v_{ij}$ for the new labels and put $U=\mu_k(\tau)v_{ij}(\tau)$, which corresponds to \eqref{eq:exact}. The density of $U$ is
+\[
+ \frac{v_{ij}'}{(\mu_kv_{ij})'}=\Bigl(\mu_k+\mu_k'\,\frac t\beta\Bigr)^{-1},\qquad t\mu_k'=\mathbb E\,tg_{i_k}'(t)\in\bigl[\tfrac12\mu_k,3\mu_k\bigr].
+\]
+So its logarithm is bounded by $c(1+|\log t|)$ for a constant $c$, and $v_{ij}'\le3v_{ij}/t\le3t^{-1/2}$. For almost all $t,i,j$ the values converge to those above, also $\mu_k'(t)\to1$. By dominated convergence the costs converge to $H$. For fixed $k$ we round the times up to multiples of $\frac1l$ and do not change $U$. This changes $q$ by at most a quantity which tends to $0$ for $l\to\infty$, because the finitely many functions $v_{ij}$ are continuous. So the defects tend to $0$, and $J_2\le H<0.2712$.
+
+\section{The lower bound for \texorpdfstring{$d=2$}{d=2}}\label{sec:lower}
+
+Consider a template for $d=2$ with finite cost $H$ and defect $B$. We show that
+\begin{equation}\label{eq:goal}
+ H\ge3-4\log2-o(1)\qquad(B\to0).
+\end{equation}
+
+\paragraph{A continuous path.} Let $\eta>0$. We may assume that $\Pr(\tau=t\mid x)\le\eta$ for all $x$ and $t$. For this replace $\tau$ by a pair $(\tau,\tau')$ in lexicographic order, where $\tau'$ is independent and uniform in a finite set. This does not change $H$, and $q$ does not decrease. For symmetric $v:\Lambda^2\to[0,1]$ let
+\[
+ W(v)=\mathbb E\,v(X_1,X_2)v(X_1,X_3)v(X_2,X_3),\qquad
+ A(v)=\mathbb E_x\int_0^{v(x)}Q_x(z)\,dz,
+\]
+where $X_1,X_2,X_3$ are independent labels and $Q_x$ is the quantile function of $U$ given $x$. Let $v^k(x)=\Pr(\tau\le t_k\mid x)$ for the times $t_1<t_2<\cdots$, and $v^0=0$. Choose for the three pairs of $X_1,X_2,X_3$ independent times according to the template. Then $q(x,\tau)$ is the probability that the times of the other two pairs are smaller than that of the pair $x$. This can happen for only one of the three pairs. Therefore
+\[
+ A(v^k)\le\mathbb E\,U\mathbf 1_{\tau\le t_k}\le B+\mathbb E\,q(x,\tau)\mathbf 1_{\tau\le t_k}\le B+\tfrac13W(v^k).
+\]
+We connect $v^{k-1}$ and $v^k$ by a segment. As $v^k-v^{k-1}\le\eta$, all $v$ on this path from $0$ to $1$ satisfy
+\begin{equation}\label{eq:pooled}
+ A(v)\le\tfrac13W(v)+B+\eta .
+\end{equation}
+Next we replace $Q_x$ by the continuous function which agrees with it at the multiples of $\frac1l$, except that it is $0$ at $0$, and is linear between them. At $1$ we use the essential supremum of $U$. For the corresponding law of $U$ the cost is
+\[
+ H=-\mathbb E_x\int_0^1\log Q_x'(z)\,dz .
+\]
+By Jensen's inequality for the density of $U$ on the $l$ intervals it is not larger than the old cost. Every integral $\int_0^vQ_x$ increases by at most $\frac1l$. So \eqref{eq:pooled} holds with the error $e=B+\eta+\frac1l$, and now $Q_x$ is piecewise linear with positive slopes.
+
+We use the parameter $t=(\mathbb E\,v^2)^{1/2}\in[0,1]$ on the path and write $v_t$. This parameter is strictly increasing, if we omit times of probability zero. The matrix with the entries $\sqrt{p_ip_j}\,v(i,j)$, where $p_i$ are the probabilities of the labels, has the Hilbert--Schmidt norm $t$, and the trace of its third power is $W(v)$. So $W(v_t)\le t^3$. Let $T_x(z)$ be the parameter for which $v_t(x)=z$, the first one if there are several. We write $\langle g\rangle=\mathbb E_x\int_0^1g_x(z)\,dz$. For bounded measurable functions $\psi$ we have
+\begin{equation}\label{eq:measure}
+ \langle z\,\psi(T)\rangle=\int_0^1t\,\psi(t)\,dt,
+\end{equation}
+because $\langle z\mathbf 1_{T\le t}\rangle=\frac12\mathbb E v_t^2=\frac12t^2$.
+
+\paragraph{Linearization.} Let $0<\rho<1$ and
+\[
+ S(t)=\max(t,\rho),\qquad h(t)=\frac2{1+S(t)},\qquad\lambda(t)=\frac{h(t)}{S(t)} .
+\]
+These functions are bounded, and $h$ and $\lambda$ are nonincreasing. From $A(v_t)\le\frac13t^3+e$ we get by integration by parts
+\[
+ \langle\lambda(T)Q\rangle\le\int_0^1\lambda(t)t^2\,dt+e\lambda(0)\le\int_0^1t\,h(t)\,dt+e\lambda(0)=\langle z\,h(T)\rangle+e\lambda(0).
+\]
+Put $w=z\,h(T)$. The left side is $\langle w\,Y\rangle$ with $Y=Q/(z\,S(T))$. As $Y\ge1+\log Y$, it follows that
+\[
+ 0\ge\langle w\log Q\rangle-\langle w\log z\rangle-\int_0^1t\,h(t)\log S(t)\,dt-e\lambda(0).
+\]
+We add this to $H$. For fixed $x$ let
+\[
+ \xi(u)=\frac1u\int_0^uw(z)\,dz\le\frac u{1+\rho}<1 .
+\]
+With $R=-\log Q$ we have $-\log Q'=-\log(-R')+R$. Integration by parts gives
+\[
+ \int_0^1\bigl(-\log Q'+w\log Q\bigr)dz=\bigl(1-\xi(1)\bigr)R(1)+\int_0^1\bigl(-\log(-R')+u(1-\xi(u))(-R')\bigr)du .
+\]
+The boundary term at $0$ vanishes since $Q$ is linear near $0$. We have $R(1)\ge0$ and $-\log y+cy\ge1+\log c$ for $c,y>0$. As $\int_0^1(1+\log u)\,du=0$, the right side is at least $\int_0^1\log(1-\xi(u))\,du$. Let
+\[
+ \Psi(y)=-\log(1-y)-y .
+\]
+Since $\int_0^1\xi(u)\,du=-\int_0^1w\log z\,dz$, the linear parts cancel, and we obtain
+\begin{equation}\label{eq:two}
+ H\ge-\mathbb E_x\int_0^1\Psi(\xi(u))\,du-\int_0^1t\,h(t)\log S(t)\,dt-e\lambda(0).
+\end{equation}
+
+\paragraph{Rearrangement.} The function $\Psi$ is convex and increasing on $[0,1)$. We write $\xi(u)$ as the average of $\frac12u\,h(T(z))$ with respect to the probability density $2z/u^2$ on $[0,u]$. By Jensen's inequality
+\[
+ \mathbb E_x\Psi(\xi(u))\le\frac2{u^2}\,\mathbb E_x\int_0^uz\,\Psi\bigl(\tfrac12u\,h(T_x(z))\bigr)dz .
+\]
+Consider the measure $\mathbb E_x\,z\,dz$ on the pairs $(x,z)$. The set $z\le u$ has the measure $\frac12u^2$, and by \eqref{eq:measure} the set $T\le u$ has the same measure. The integrand is a nonincreasing function of $T$. So the integral does not decrease if we replace the first set by the second one. By \eqref{eq:measure}
+\[
+ \mathbb E_x\int_0^1\Psi(\xi(u))\,du\le\int_0^1\frac2{u^2}\int_0^ut\,\Psi\bigl(\tfrac12u\,h(t)\bigr)dt\,du
+ =\int_0^1t\,\mathcal K(h(t),t)\,dt,
+\]
+where
+\[
+ \mathcal K(l,t)=\int_t^1\frac2{u^2}\Psi\Bigl(\frac{ul}2\Bigr)du .
+\]
+We insert this in \eqref{eq:two}. Let first $B,\eta,\frac1l\to0$ for fixed $\rho$, so that $e\to0$, and then $\rho\to0$. The integrands converge monotonically or are dominated by $2t|\log t|$. Hence
+\[
+ J_2\ge\int_0^1t\bigl(-h(t)\log t-\mathcal K(h(t),t)\bigr)dt,\qquad h(t)=\frac2{1+t}.
+\]
+From $\Psi'(y)=\frac y{1-y}$ we get
+\[
+ \frac{\partial\mathcal K}{\partial l}(l,t)=\int_t^1\frac{l/2}{1-ul/2}\,du=\log\frac{1-tl/2}{1-l/2}.
+\]
+As $\mathcal K(0,t)=0$, the integral over $0\le l\le h(t)$ gives
+\[
+ h(t)\log t+\mathcal K(h(t),t)=\frac{2}{t}\bigl(t\log t+(1-t)\log(1+t)\bigr),
+\]
+and
+\[
+ J_2\ge-2\int_0^1\bigl(t\log t+(1-t)\log(1+t)\bigr)dt=3-4\log2 .
+\]
+This is \eqref{eq:goal}, and the proof of Theorem~\ref{thm:bounds} is complete. The choice of $h$ is optimal for this argument, since $\log t+\partial\mathcal K/\partial l$ vanishes at $l=h(t)$.
+
+\section{Status}
+
+AI systems developed, wrote and reviewed this work under Sinity's direction. No human has reviewed it independently. The proofs are written proofs. The \emph{lean} folder of the repository contains a formal proof of a version of the bijection behind Lemma~\ref{lem:codes} for fixed roots (theorem \emph{Collapse.fixed}). Nothing else in this paper is formalized. Theorem~\ref{thm:rate} does not depend on \cite{count}. The formula \eqref{eq:count} and the lower bound for $J_d$ with $d\ge3$ are taken from there. A program in the repository checks the bijection in Lemma~\ref{lem:codes} for small $n$ and computes the constants. In a literature search on 28 December 2026 we found no earlier formula or improved bound for the growth rate of $C$. The search was not exhaustive.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
+\bibitem{LP} N. Linial and Y. Peled, Enumeration and randomized constructions of hypertrees, \emph{Random Structures Algorithms}\ 55 (2019), 677--695, \arx{1801.02423}.
+\bibitem{count} Sinity, Counting labelled rational hypertrees and the exponential cost of collapsibility, 2026, \href{https://github.com/Sinity/hypertrees/blob/master/hypertrees.pdf}{github.com/Sinity/hypertrees}.
+\end{thebibliography}
+\end{document}

@@ -17,7 +17,7 @@ proofs only.
 | The two finite upper bounds for the number of hypertrees over a field | `hypertrees.pdf` Section 2 | `SignedSimplex.finite_bound` |
 | Let v sets of columns be given, each spanning the column space, with every column in at most a of them. Then a family F of independent sets of s − w columns satisfies #F·vʷ ≤ (number of bases)·C(s, w)·aʷ. For facets of a simplex the sets are the stars of the vertices | `hypertrees.pdf`, `local-limit.pdf` | `ExtensionCount.selected`, `Simplicial.extension` |
 | If a group acts transitively on the columns, an independent set lies in at least (M/s)^w bases | `cubes.pdf`, inequality (4) | `Transitive.extension` |
-| Collapsible sets on a fixed set of rows correspond one to one to locally defined codes | collapse estimates in `hypertrees.pdf` and `cubes.pdf` | `Collapse.fixed` |
+| Collapsible sets on a fixed set of rows correspond one to one to locally defined codes | collapse estimates in `hypertrees.pdf` and `cubes.pdf`, `collapsible.pdf` Section 2 | `Collapse.fixed` |
 | Hence a bound for the number of codes bounds the number of collapsible sets | the same | `Collapse.count`, `Collapse.simplex` |
 | Reverse count: planted sets with sum zero modulo 2 make a small binary corank unlikely | `cubes.pdf`, torsion of square trees | `Planting.reverse_count` |
 | The twenty squares of the 5-cube: 40 edges, each in two of the squares; sum zero modulo 2; linearly independent over the rationals | `cubes.pdf`, torsion of square trees | `FiveCube.incidence`, `FiveCube.even`, `FiveCube.independent` |
