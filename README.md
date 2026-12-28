@@ -20,6 +20,7 @@ sets of faces without redundancy that need not span.
 | [The permanent of a random 1-out complex](one-out.pdf) ([source](one-out.tex)) | Every edge chooses a triangle containing it. Is the typical number of ways to match the chosen triangles back to edges determined by the local limit, as [Linial and Peled](https://arxiv.org/abs/1801.02423v1) asked? | Yes on the exponential scale, in every dimension. The constant is an integral against a spectral measure of the limiting tree. |
 | [The number of collapsible hypertrees](collapsible.pdf) ([source](collapsible.tex)) | How many hypertrees can be collapsed, and how unlikely is it that a uniform one can? [Linial and Peled](https://arxiv.org/abs/1801.02423) asked for better bounds. | The count has an exponential growth rate, given by a variational formula. In dimension two there are between (0.762*n*)^(*n*²/2) and (0.797*n*)^(*n*²/2) collapsible hypertrees, up to factors exp(o(*n*²)). No closed formula is known. |
 | [Exchange and exact sampling for collapsible hypertrees](exchange.pdf) ([source](exchange.tex)) | Can one get from every collapsible hypertree to every other by exchanging one face at a time, as [Linial and Peled](https://arxiv.org/abs/1801.02423) asked? How can one sample them? | Yes for *d* = 2 and for *n* ≤ *d* + 3, by short paths. In higher dimension one component contains all but a factor of lower order. A different algorithm samples exactly in time exp(*O*(*n*^(*d*−1/4) log^(5/4) *n*)), compared with exp(*O*(*n*^*d*)) for simple rejection. Rapid mixing and connectivity for *d* ≥ 3 remain open. |
+| [Entropy bounds for the number of bases](bases.pdf) ([source](bases.tex)) | How many hypertrees are there when the dimension grows with *n*? How many patterns of entries determine a generic low-rank matrix up to finitely many completions? | In both cases the logarithm of the number is that of the trivial upper bound, with a polynomially small relative error for proportional dimension or rank. Also a bound for all matroids from the expected rank of a random set. |
 | [Greedy collapsible complexes](greedy.pdf) ([source](greedy.tex)) | Add random triangles as long as the complex stays collapsible to a graph. How many does this process acquire, as [Linial and Peled](https://arxiv.org/abs/1801.02423) asked? | (1 − o(1))*n*²/2, whatever the order of the triangles. This theorem is verified in [Lean](lean/). From dimension three on, some orders lose a positive proportion of the faces. For a random order in these dimensions there is a lower bound. |
 | [Counting labelled rational hypertrees and the exponential cost of collapsibility](hypertrees.pdf) ([source](hypertrees.tex)) | How many hypertrees are there, and how many can be collapsed ([Linial and Peled](https://arxiv.org/abs/1801.02423v1), Conjecture 1.3 and Question 1.6)? | The exponential constant of the count, and an exponentially small bound on the fraction that collapse. For the decay rate see [The number of collapsible hypertrees](collapsible.pdf). |
 
@@ -38,13 +39,15 @@ configuration of twenty squares used for torsion and counts the square trees of 
 [`one-out/check.py`](computations/one-out/check.py) check finite identities of the other papers and compute their numerical tables.
 [`greedy/check.py`](computations/greedy/check.py) builds two of the extremal families of the greedy paper and tests that they are maximal.
 [`collapsible/check.py`](computations/collapsible/check.py) checks the code for collapsible hypertrees on small cases and computes the bounds for their number.
-[`exchange/check.py`](computations/exchange/check.py) enumerates small exchange graphs. The programs need Python with NumPy. The proofs do not use them.
+[`exchange/check.py`](computations/exchange/check.py) enumerates small exchange graphs.
+[`bases/check.py`](computations/bases/check.py) tests the inequalities of the paper on numbers of bases. The programs need Python with NumPy. The proofs do not use them.
 
 ## Proof status
 
 AI systems developed, wrote and reviewed the proofs under Sinity's direction.
 There has been no independent human review. The theorem on greedy triangle
-complexes has a complete Lean 4 proof. The other main theorems have written proofs.
+complexes has a complete Lean 4 proof, and so has the connectivity of the exchange graph
+for *d* = 2. The other main theorems have written proofs.
 The directory [lean](lean/) also contains Lean proofs of finite statements used in
 them: the finite upper bounds for the counts, the rank of the simplicial
 boundary, the extension inequalities, the code for collapsible sets, the

@@ -1,0 +1,283 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{174862}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Sinity},pdftitle={Entropy bounds for the number of bases}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Entropy bounds for the number of bases}
+\fancyhead[R]{\small Sinity}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pois}{\mathrm{Pois}}
+\newcommand{\Pro}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Entropy bounds for the number of bases\\[4pt]\Large Hypertrees of large dimension and low-rank matrices\par}
+\medskip
+{\large Sinity}\qquad 28 December 2026\qquad Research preprint
+\end{center}
+\begin{abstract}
+A matroid with $M$ elements and rank $r$ has at most $\binom Mr$ bases. We give two conditions under which the logarithm of the number of bases is close to $\log\binom Mr$. The first one applies to the matroid of an orthogonal projection matrix with constant diagonal and small entries off the diagonal. The error is $M$ times a power of a normalized fourth moment. We apply this to $d$-dimensional hypertrees on $n$ vertices. If $d/n$ stays between two constants in $(0,1)$, their number is $\binom Mr e^{-O(Mn^{-1/89}\log n)}$ with $M=\binom n{d+1}$, $r=\binom{n-1}d$. We also obtain the mean of the logarithm of the homology torsion under the usual weighted measure. The second application is to the patterns of $r=d(a+b-d)$ entries of an $a\times b$ matrix which determine a generic matrix of rank $d$ up to finitely many possibilities. The logarithm of their number agrees with that of the number of all patterns of $r$ entries up to $o(ab)$ for $a,b\to\infty$. The second condition is for arbitrary matroids. It bounds the entropy of a random greedy basis by the area below the expected rank of a random set. It gives an error $O(M/\log n)$ for hypertrees over every field.
+\end{abstract}
+
+\section{Results}
+
+Let $\mathsf M$ be a matroid with $M\ge1$ elements and rank $r$, and let $\rho=r/M$. We write $B$ for the number of its bases. Always $B\le\binom Mr$. Logarithms are natural, $h(t)=-t\log t-(1-t)\log(1-t)$, and $\operatorname{Ent}$ is the entropy of a random variable with finitely many values. If $S$ is a random basis then $\log B\ge\operatorname{Ent}(S)$. We estimate the entropy for two different random bases.
+
+\subsection{Projections}
+
+Let $P$ be an orthogonal projection of rank $r$ on $\mathbb C^M$, that is a Hermitian $M\times M$ matrix with $P^2=P$. Its matroid has the independent sets $T$ for which the principal submatrix $P_T$ is nonsingular. Equivalently, the columns of $P$ in $T$ are linearly independent. The determinantal measure of $P$ gives the probability $\det P_T$ to the basis $T$. It is well known that this is a probability measure \cite{Lyons03}.
+
+\begin{theorem}\label{thm:proj}
+Suppose that all diagonal entries of $P$ are equal to $\rho=\frac rM>0$, and that
+\[
+ \frac1{\rho^2M}\sum_{i\ne j}|P_{ij}|^4\le\varphi\qquad\text{with }0<\varphi\le1 .
+\]
+Then the determinantal measure of $P$ has entropy at least
+\[
+ \log\binom Mr-M\varphi^{1/178}\Bigl(3+\tfrac1{178}\log\tfrac1\varphi\Bigr).
+\]
+In particular this is a lower bound for $\log B$.
+\end{theorem}
+
+The exponent is not optimized. A condition of this type is necessary. For $M/2$ pairs of equal vectors we have $\rho=\frac12$, $\varphi=\frac14$ and $B=2^{M/2}$.
+
+\paragraph{Hypertrees.} Let $1\le d\le n-2$, $M=\binom n{d+1}$ and $r=\binom{n-1}d$. A $d$-dimensional \emph{hypertree} over a field $F$ is a set of $r$ faces of dimension $d$ on the vertex set $[n]$ which, together with all faces of smaller dimension, has no reduced homology over $F$. These are the bases of the matroid of the columns of the boundary matrix $\partial_d$ over $F$. For fixed $d$ the number of hypertrees was studied by Kalai \cite{Kalai} and by Linial and Peled \cite{LP}. Then it is smaller than $\binom Mr$ by a factor $e^{-\Theta(M/n)}$ for $d\geq2$, which is of the same order in the exponent as $r$. Here we are interested in large $d$.
+
+\begin{corollary}\label{cor:trees}
+There is a constant $c$ such that the number $B$ of $d$-dimensional hypertrees on $[n]$ over $\mathbb Q$ satisfies
+\[
+ 0\le\log\binom Mr-\log B\le c\,M\,(dn)^{-1/178}\log n .
+\]
+Let $H(T)=\tilde H_{d-1}(T;\mathbb Z)$, and let $T$ be a random hypertree with probability proportional to $|H(T)|^2$. Then
+\[
+ 0\le\mathbb E\log|H(T)|-\frac12\biggl(\binom{n-2}d\log n-\log\binom Mr\biggr)\le c\,M\,(dn)^{-1/178}\log n .
+\]
+\end{corollary}
+
+If $d+1\sim\alpha n$ with fixed $0<\alpha<1$, then $\log B=(h(\alpha)+o(1))M$ with a polynomially small relative error $O(n^{-1/89}\log n)$. The first estimate still gives $\log B\sim\log\binom Mr$ if only $\min(d,n-d)\ge n^{1-1/90}$. For fixed $d$ it does not give any information. The second estimate says that $\mathbb E\log|H(T)|=(\frac12+o(1))\alpha(1-\alpha)M\log n$ in the proportional case.
+
+\paragraph{Matrix completion.} Let $1\le d<m=\min(a,b)$. The complex $a\times b$ matrices of rank at most $d$ form an irreducible variety $V_d$ of dimension $r=d(a+b-d)$. A set $E$ of positions is \emph{finitely completable} if for a generic $A\in V_d$ there are only finitely many $A'\in V_d$ which agree with $A$ in the positions $E$. This needs $|E|\ge r$. The finitely completable sets with exactly $r$ elements are the bases of a matroid on the $M=ab$ positions, see \cite{KTT,NT}.
+
+\begin{corollary}\label{cor:matrix}
+There is a constant $c$ such that for all $a,b$ and $1\le d<m$ the number $B$ of finitely completable sets with $r$ elements satisfies
+\[
+ 0\le\log\binom Mr-\log B\le c\,M\,m^{-1/178}\log m .
+\]
+\end{corollary}
+
+Hence for $a,b\to\infty$ with $\frac da\to x$ and $\frac db\to y$ we have $\frac1M\log B\to h(x+y-xy)$. This is a statement about the exponential order. It does not say that a random set of $r$ positions is likely to be finitely completable. In fact, with high probability it is not if $r=O(M/m)$, for example for fixed $d$ and $a=b$, since some row then has fewer than $d$ entries in the set. We do not treat unique completion.
+
+\subsection{Greedy bases}
+
+Let $R(p)$ be the expected rank of a random subset of the matroid $\mathsf M$ which contains every element independently with probability $p$, divided by $M$. Clearly $R(p)\le\min(p,\rho)$. Put
+\[
+ V=2\int_0^1\bigl(\min(p,\rho)-R(p)\bigr)\,dp .
+\]
+Let $G$ be the random \emph{greedy basis}. It is obtained by going through the elements in a uniformly random order and taking every element which is not in the span of the previous ones.
+
+\begin{theorem}\label{thm:greedy}
+For every matroid
+\[
+ 0\le\log\binom Mr-\log B\le M\,h(\rho)-\operatorname{Ent}(G)\le\pi\sqrt{V/3}\;M .
+\]
+\end{theorem}
+
+The order $\sqrt V$ cannot be improved in general. Take $t$ classes of $k\geq2$ parallel elements. Then $\rho=\frac1k$ and $\operatorname{Ent}(G)=\log B=t\log k$, and $h(\rho)-\frac1M\log B=-(1-\frac1k)\log(1-\frac1k)\sim\frac1k$, whereas $V=\frac{k-1}{k^2(k+1)}\sim\frac1{k^2}$, see Section~\ref{sec:greedy}.
+
+\begin{corollary}\label{cor:sym}
+Let the automorphism group of $\mathsf M$ be transitive, $0<r<M$, and let $m\ge2$ be such that the stabilizer of an element $i$ has only orbits of size at least $m$ on the other elements. Then $M\,h(\rho)-\operatorname{Ent}(G)\le cM/\log m$ with an absolute constant $c$. For $d$-dimensional hypertrees over an arbitrary field, $1\le d\le n-2$, we have
+\[
+ 0\le\log\binom Mr-\log B\le\frac{cM}{\log n} .
+\]
+\end{corollary}
+
+This is weaker than Corollary~\ref{cor:trees}, but it applies in every characteristic. The number of hypertrees depends on the field in general.
+
+\paragraph{Relation to earlier work.} Linial and Peled \cite[Section~3]{LP} estimated the number of hypertrees of fixed dimension by the entropy of the ordered greedy process. Anari, Oveis Gharan and Vinzant \cite{AOV} approximate $\log B$ by the maximum of $\sum_ih(p_i)$ over the base polytope. If the automorphism group is transitive, this maximum is $M\,h(\rho)$. Their general estimate leaves an error of order $r$, and the example of parallel pairs shows that this order is necessary for transitive matroids. The estimate for the threshold in Section~\ref{sec:greedy} is a standard application of the inequalities of Talagrand \cite{Tal} and of Friedgut and Kalai \cite{FK}. The connection between such inequalities and transitive codes is also known, see \cite{KCP}. Entropy of determinantal measures on hypertrees of fixed dimension is considered by Mészáros and Peled \cite{MP}.
+
+\section{Projections}
+
+We construct a random basis for the measure $\det P_T$ step by step. Let $P$ be a projection of rank $t\ge1$ on $m$ labels, and $x_i=P_{ii}\in[0,1]$, so $\sum_ix_i=t$. Choose the label $l$ with probability $x_l/t$. Put
+\begin{equation}\label{eq:step}
+ P'_{ij}=P_{ij}-\frac{P_{il}P_{lj}}{x_l}\qquad(i,j\ne l).
+\end{equation}
+This is a projection of rank $t-1$ on the other $m-1$ labels. In fact, before the label $l$ is omitted, we subtracted from $P$ the projection onto the line spanned by the column $l$, and the row and column $l$ became zero. After $r$ steps, starting with a projection of rank $r$, the product of the pivots $x_l$ is $\det P_T$ for the set $T$ of the chosen labels, so each order of $T$ has the probability $\det P_T/r!$.
+
+For $x_i,x_j>0$ put $a_{ij}=P_{ij}/\sqrt{x_ix_j}$. If $x_i=0$, the row and column $i$ are zero, and $i$ is omitted in all sums with $a_{ij}$, but it is counted in $m$. As $P^2=P$,
+\begin{equation}\label{eq:rows}
+ |a_{ij}|\le1,\qquad\sum_jx_j|a_{ij}|^2=1,\qquad\sum_lx_la_{il}a_{lj}=a_{ij}.
+\end{equation}
+Let
+\[
+ \Phi(P)=\sum_{i\ne j}x_ix_j|a_{ij}|^4,\qquad\Delta(P)=\sum_i\Bigl(x_i-\frac tm\Bigr)^2 .
+\]
+
+\begin{lemma}\label{lem:step}
+If $t\ge2$, then
+\[
+ \mathbb E\,\Phi(P')\le\Bigl(1+\frac{175}t\Bigr)\Phi(P),\qquad
+ \mathbb E\,\Delta(P')\le\Bigl(1+\frac1t\Bigr)\Delta(P)+\frac1t\Phi(P).
+\]
+\end{lemma}
+\begin{proof}
+For different $i,j,l$ write $a=a_{ij}$, $u=a_{il}$, $v=a_{jl}$, $w=x_ix_jx_l$, and
+\[
+ y=|a-u\bar v|^2,\qquad D=(1-|u|^2)(1-|v|^2).
+\]
+By \eqref{eq:step} the new diagonal entries are $x_i(1-|u|^2)$ and $x_j(1-|v|^2)$, and $P'_{ij}=\sqrt{x_ix_j}(a-u\bar v)$. Hence
+\[
+ t\,\mathbb E\,\Phi(P')=\sum w\,\frac{y^2}D ,
+\]
+where the sum is over all ordered triples of different labels, and terms with $D=0$ are omitted. The $3\times3$ matrix with the entries $a_{ij},a_{il},a_{jl}$ off the diagonal and ones on the diagonal is positive semidefinite. So $y\le D$. We shall often use that by \eqref{eq:rows}
+\begin{equation}\label{eq:sums}
+ \sum w|a|^4|v|^2,\ \sum w|a|^4|u|^2,\ \sum w|u|^4|v|^2,\ \sum w|u|^4|a|^2,\ \sum w|v|^4|a|^2,\ \sum w|v|^4|u|^2\ \le\ \Phi ,
+\end{equation}
+because the sum over the label which does not occur in the fourth power is at most $1$.
+
+\emph{The sum of $wy^2$.} By expansion and $4|a||u\bar v|^3\le2|a|^2|uv|^2+2|uv|^4$ we get
+\[
+ y^2\le|a|^4-4|a|^2\operatorname{Re}(\bar a\,u\bar v)+8|auv|^2+3|uv|^4 .
+\]
+The first term contributes at most $t\Phi$. By \eqref{eq:rows} we have $\sum_{l\ne i,j}x_lu\bar v=a(1-x_i-x_j)$. So the second term contributes $-4\sum_{i\ne j}x_ix_j|a_{ij}|^4(1-x_i-x_j)\le4\Phi$. As $|au|^2\le\frac12(|a|^4+|u|^4)$, the third term contributes at most $8\Phi$ by \eqref{eq:sums}, and the last one at most $3\Phi$.
+
+\emph{The sum of $w(\frac{y^2}D-y^2)$.} If $|u|^2,|v|^2\le\frac12$, then $D\ge\frac14$, $1-D\le|u|^2+|v|^2$, and $y^2\le8(|a|^4+|uv|^4)$. So the summand is at most $32w(|u|^2+|v|^2)(|a|^4+|uv|^4)$. By \eqref{eq:sums} these terms contribute at most $4\cdot32\,\Phi$. Otherwise $4(|u|^4+|v|^4)\ge1$, and
+\[
+ \frac{y^2}D\le y\le2(|a|^2+|uv|^2)\le8(|u|^4+|v|^4)(|a|^2+|uv|^2),
+\]
+which contributes at most $4\cdot8\,\Phi$. Together, $t\,\mathbb E\,\Phi(P')\le(t+4+8+3+128+32)\Phi$.
+
+\emph{The second inequality.} Let $S=\sum_ix_i^2=\Delta(P)+\frac{t^2}m$, and let $S'$ be the corresponding sum for $P'$. Since $x_i'=x_i-|P_{il}|^2/x_l$,
+\begin{align*}
+ t\,\mathbb E\,S'&=\sum_{i\ne l}x_l\Bigl(x_i^2-\frac{2x_i|P_{il}|^2}{x_l}+\frac{|P_{il}|^4}{x_l^2}\Bigr)\\
+ &\le\sum_ix_i^2(t-x_i)-2\sum_ix_i(x_i-x_i^2)+\Phi .
+\end{align*}
+Here we used $|P_{il}|^4/x_l=x_i^2x_l|a_{il}|^4\le x_ix_l|a_{il}|^4$. So $t\,\mathbb E(S'-S)\le\sum_if(x_i)+\Phi$ with $f(x)=x^3-2x^2$. On $[0,1]$ we have $f''\le2$. With $s=\frac tm$ Taylor's formula gives $\sum_if(x_i)\le mf(s)+\Delta(P)$. Finally
+\[
+ \frac{(t-1)^2}{m-1}-\frac{t^2}m=s^2-2s+\frac{(1-s)^2}{m-1}\ge\frac{mf(s)}t ,
+\]
+so $t\,\mathbb E(\Delta(P')-\Delta(P))\le\Delta(P)+\Phi(P)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:proj}]
+Let $W_t$ be the expectation of $\Phi+\Delta$ when the rank is $t$. Then $W_r=\Phi(P)\le\varphi M$, as $\Delta(P)=0$. By Lemma~\ref{lem:step} $W_{t-1}\le(1+\frac{176}t)W_t$, and since $\sum_{u=t+1}^r\frac1u\le\log\frac rt$,
+\[
+ W_t\le\Bigl(\frac rt\Bigr)^{176}\varphi M .
+\]
+Compare the sequence of the chosen labels with $r$ successive uniform choices without repetition. The difference of the entropies is $\log\binom Mr$ minus the entropy of the determinantal measure, since the order of $T$ is uniform given $T$ in both cases. By the chain rule it is the sum over the steps of the expected relative entropy of the choice with respect to the uniform choice. For given $P$ of rank $t$ with $m\leq M$ labels this is
+\[
+ \sum_i\frac{x_i}t\log\frac{mx_i}t\ \le\ \sum_i\frac{x_i}t\Bigl(\frac{mx_i}t-1\Bigr)=\frac{m\Delta(P)}{t^2},
+\]
+and also at most $\log\frac Mt$, because $x_i\le1$. Let $\beta=\frac1{178}$ and $\tau=M\varphi^\beta\le M$. The steps with $t\le\tau$ contribute at most $\tau\log\frac{eM}\tau$, because $\sum_{t\le k}\log\frac Mt\le k\log\frac{eM}k$ and the right side increases for $k\le M$. The other steps contribute at most
+\[
+ \sum_{t>\tau}\frac M{t^2}\Bigl(\frac Mt\Bigr)^{176}\varphi M\le2\varphi M\Bigl(\frac M\tau\Bigr)^{177}=2M\varphi^{1-177\beta}=2M\varphi^\beta .
+\]
+Here we used $\sum_{t>\tau}t^{-178}\le2\tau^{-177}$ for sums over positive integers. For $\tau<1$ this is clear since the sum is at most $2$. For $\tau\ge1$ the first term is at most $\tau^{-178}$ and the others are at most $\tau^{-177}/177$ together. The total is at most $M\varphi^\beta(3+\beta\log\frac1\varphi)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:trees}]
+Let $k=d+1$ and let $A$ be the matrix of $\partial_d$ with entries $0,\pm1$, whose columns are indexed by the $k$-subsets of $[n]$. The adjoint of $\partial$ is exterior multiplication with $e_1+\dots+e_n$, up to the identification of faces with products of basis vectors. So $\partial\partial^*+\partial^*\partial=n$ in every degree, and with $\partial^2=0$ it follows that $P=\frac1nA^*A$ is a projection. It has the same dependent sets of columns as $A$. Its rank is $r=\binom{n-1}{k-1}$, its diagonal entries are $\frac kn=\frac rM$, and in each row there are $k(n-k)$ further entries which are not zero, with absolute value $\frac1n$. So Theorem~\ref{thm:proj} applies with
+\[
+ \varphi=\frac{n^2}{k^2}\cdot\frac{k(n-k)}{n^4}=\frac{n-k}{kn^2}\le\frac1{dn} .
+\]
+The function $\varphi\mapsto\varphi^\beta(3+\beta\log\frac1\varphi)$ is increasing on $(0,1]$. This gives the first part, since a set of columns is independent over $\mathbb R$ if and only if it is independent over $\mathbb Q$.
+
+By Kalai \cite{Kalai} $\sum_T|H(T)|^2=n^{\binom{n-2}d}$, and the probability measure proportional to $|H(T)|^2$ is the determinantal measure of $P$ \cite{Lyons09}. So its entropy is $\binom{n-2}d\log n-2\,\mathbb E\log|H(T)|$. It is at most $\log\binom Mr$, and Theorem~\ref{thm:proj} gives the lower bound.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:matrix}]
+Let $A_0\in V_d$ be a matrix of rank $d$, and let $Q$ and $Q'$ be the orthogonal projections of $\mathbb C^a$ onto the column space of $A_0$, and of $\mathbb C^b$ onto the space of the conjugates of its rows, so $A_0=QA_0Q'$. The variety $V_d$ is smooth in $A_0$ with the tangent space
+\[
+ \mathcal T=\{X:(1-Q)X(1-Q')=0\}.
+\]
+Its dimension is $ab-(a-d)(b-d)=r$. If $E$ is a set of $r$ positions, and no $X\in\mathcal T\setminus\{0\}$ vanishes on $E$, then the restriction $V_d\to\mathbb C^E$ has an invertible differential in $A_0$. So it is dominant, and its generic fibres are finite, since both varieties are irreducible of dimension $r$. Thus $E$ is finitely completable. Let $P$ be the orthogonal projection of $\mathbb C^{ab}$ onto $\mathcal T$, that is $X\mapsto X-(1-Q)X(1-Q')$. The condition on $E$ is equivalent to $\det P_E\ne0$. So it suffices to choose $A_0$ such that Theorem~\ref{thm:proj} can be applied to $P$.
+
+Let $Q$ be the projection onto the span of $d$ different characters of $\mathbb Z/a$, with frequencies in a random $d$-set $S$, so that $Q_{ii'}=\frac1a\sum_{s\in S}e^{2\pi is(i-i')/a}$. Similarly choose $Q'$ for $\mathbb Z/b$, independently. For any such pair there is a matrix $A_0$ of rank $d$ with these spaces. The diagonal entries of $Q$ and $Q'$ are $\frac da$ and $\frac db$. So those of $P$ are $1-(1-\frac da)(1-\frac db)=\frac r{ab}=\rho$.
+
+For $i\ne i'$ the real and the imaginary part of $aQ_{ii'}$ are sums of $d$ numbers which are drawn without replacement from a list of $a$ numbers in $[-1,1]$ with sum zero. By Hoeffding \cite[Theorem~4]{Hoeffding} the fourth moment of such a sum is not larger than for drawing with replacement, where it is at most $d+3d(d-1)\le3d^2$. Hence $\mathbb E|Q_{ii'}|^4\le2\cdot2\cdot3\,d^2/a^4=12d^2/a^4$, and similarly for $Q'$. For different positions $(i,j)$ and $(i',j')$ the entry of $P$ has the absolute value $|(1-Q)_{ii'}|\,|(1-Q')_{jj'}|$, which is at most $|Q'_{jj'}|$ if $i=i'$, at most $|Q_{ii'}|$ if $j=j'$, and $|Q_{ii'}||Q'_{jj'}|$ otherwise. Hence
+\[
+ \mathbb E\sum|P_{(i,j),(i',j')}|^4\le M\Bigl(\frac{12d^2}{b^3}+\frac{12d^2}{a^3}+\frac{144d^4}{a^3b^3}\Bigr),
+\]
+where the sum is over pairs of different positions. We have $\rho\ge\frac dm$ and $d\le m\le a,b$. After division by $\rho^2M$ the right side is at most $\frac{12}m+\frac{12}m+\frac{144}{m^2}\le\frac{168}m$. So for some choice of $S$ and $S'$ the hypothesis of Theorem~\ref{thm:proj} holds with $\varphi=\frac{168}m$ if $m\ge168$. For smaller $m$ the assertion is trivial if $c$ is large enough.
+\end{proof}
+
+\section{Greedy bases}\label{sec:greedy}
+
+\begin{proof}[Proof of Theorem~\ref{thm:greedy}]
+Let the elements $i=1,\dots,M$ have independent labels $U_i$, uniform in $[0,1]$, and take $G$ for the order of increasing labels. Let $G_i$ be the indicator of $i\in G$. The elements which come before $i$ and those of them which were taken span the same set. So $i\in G$ if and only if the other elements with labels less than $U_i$ do not span $i$. Let $T_i$ be the smallest $p\in[0,1]$ such that the elements $j\ne i$ with $U_j\le p$ span $i$, or $T_i=1$ if there is no such $p$. Then $T_i$ is independent of $U_i$, and $i\in G$ if and only if $U_i<T_i$ up to an event of probability zero. Let $J$ be uniform in $\{1,\dots,M\}$ and independent of the labels, $T=T_J$, and
+\[
+ g(p)=\Pr(T>p)=\frac1M\sum_i\Pr(i\in G\mid U_i=p)\qquad(0\le p<1).
+\]
+The probability that $i$ is not spanned by the other elements with labels at most $p$ is the partial derivative of the expected rank with respect to the probability of $i$. So $R'=g$, and
+\[
+ R(p)=\int_0^pg=\mathbb E\min(p,T),\quad\mathbb ET=R(1)=\rho,\quad\int_0^1R=\mathbb E\Bigl(T-\frac{T^2}2\Bigr),\quad V=\operatorname{Var}T ,
+\]
+because $\int_0^1\min(p,\rho)\,dp=\rho-\frac{\rho^2}2$.
+
+Divide $[0,1]$ into $q$ intervals of the same length, and let $Z_i$ be the number of the interval that contains $U_i$. The variables $Z_i$ are independent. So for the mutual information $I$ we have
+\[
+ \operatorname{Ent}(G)\ge I(G;Z_1,\dots,Z_M)\ge\sum_iI(G;Z_i)\ge\sum_iI(G_i;Z_i)=M\,I(G_J;Z_J\mid J).
+\]
+As $J$ and $Z_J$ are independent, $I(G_J;Z_J\mid J)=I(G_J,J;Z_J)\ge I(G_J;Z_J)$. The probability of $G_J=1$ is $\frac rM=\rho$. Given $Z_J$ it is the mean of $g$ on the corresponding interval. As $g$ is a polynomial on $[0,1)$, we obtain for $q\to\infty$
+\[
+ \operatorname{Ent}(G)\ge M\Bigl(h(\rho)-\int_0^1h(g(p))\,dp\Bigr).
+\]
+Let $Q(u)$, $0<u<1$, be the quantile function of $T$, and $L(u)=\log\frac u{1-u}$. For almost every $u$ the set of all $p\in[0,1)$ with $\Pr(T\le p)>u$ has the length $1-Q(u)$. By $h(1-g(p))=-\int_0^{1-g(p)}L(u)\,du$, Fubini's theorem, and $\int_0^1L=0$ we get
+\[
+ \int_0^1h(g(p))\,dp=-\int_0^1(1-Q(u))L(u)\,du=\int_0^1(Q(u)-\rho)L(u)\,du\le\sqrt{V\int_0^1L^2}=\pi\sqrt{\frac V3}.
+\]
+The value $\int_0^1L^2=\frac{\pi^2}3$ is the variance of the logistic distribution. This scalar inequality is known, see \cite{KMS}. It remains to note that $\log B\ge\operatorname{Ent}(G)$ and $\log\binom Mr\le M\,h(\rho)$.
+\end{proof}
+
+For $t$ classes of $k$ parallel elements $T$ is the minimum of $k-1$ independent uniform variables, with mean $\frac1k$ and variance $\frac{k-1}{k^2(k+1)}$. In each class the element with the smallest label is taken. So $G$ is uniform on all $k^t$ bases, as claimed after Theorem~\ref{thm:greedy}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:sym}]
+Fix an element $i$. By transitivity $1-g(p)=F(p)$, where $F(p)$ is the probability that $i$ is spanned by the random subset of the other elements with density $p$. This is an increasing event. There are no loops or coloops since $0<r<M$, so $F(0)=0$ and $F(1)=1$. Let $b_j$ be the probability that the element $j\ne i$ is pivotal for this event. Then $F'=\sum_jb_j$, and $b_j$ is constant on the orbits of the stabilizer of $i$. If $b_j>m^{-1/2}$ for some $j$, then $F'\ge m^{1/2}$. Otherwise we have $F'\ge c_0\log m\,F(1-F)$ by Talagrand \cite[Corollary~1.2]{Tal}, where we use that $p(1-p)\log\frac2{p(1-p)}$ is bounded. So in every case $F'\ge\lambda F(1-F)$ with $\lambda=c_1\log m$, where $c_1>0$ is an absolute constant.
+
+Thus $\frac d{dp}L(F(p))\ge\lambda$ on $(0,1)$, and the quantile function satisfies $\lambda|Q(u)-Q(u')|\le|L(u)-L(u')|$. If $u,u'$ are independent and uniform, half of the expected square of both sides gives $\lambda^2V\le\int_0^1L^2=\frac{\pi^2}3$. By Theorem~\ref{thm:greedy} $M\,h(\rho)-\operatorname{Ent}(G)\le\frac{\pi^2}{3\lambda}M$.
+
+Now consider hypertrees, that is the matroid of the $k$-subsets of $[n]$ with $k=d+1$, $2\leq k\leq n-1$, and $r=\binom{n-1}{k-1}$ over a field. Permutations of $[n]$ act by automorphisms, since they change the boundary matrix only by permutations and signs of rows and columns. If $f$ is a $k$-set, the other $k$-sets $f'$ with $|f\setminus f'|=j$ form an orbit of the stabilizer of $f$ of size $\binom kj\binom{n-k}j$, $1\le j\le\min(k,n-k)$. If $k\ne n-k$, then $j<\max(k,n-k)$, and this is at least $\max(k,n-k)\ge\frac n2$. This proves the assertion for $k\ne\frac n2$, where we may assume that $n\ge4$.
+
+Let $n=2k$. Then the complement of $f$ is an orbit with one element. We may assume that $n$ is large. Order the rows and columns of the boundary matrix such that those which do not contain the vertex $n$ come first. A face without the vertex $n$ has no boundary faces with it. So the matrix has the block form $\bigl(\begin{smallmatrix}A_1&*\\0&A_2\end{smallmatrix}\bigr)$, where $A_1$ and $A_2$ are, up to signs, the boundary matrices for $k$-sets and for $(k-1)$-sets on $n-1$ vertices. For every set of columns the rank is at least the sum of the ranks of the corresponding columns of $A_1$ and $A_2$. Both have $\frac M2$ columns, and their densities are $\rho_1=\frac k{n-1}$ and $\rho_2=\frac{k-1}{n-1}$, with mean $\rho=\frac12$. So $R\ge\frac12(R_1+R_2)$, and with $\int_0^1\min(p,\rho)\,dp=\rho-\frac{\rho^2}2$ we get
+\[
+ V\le\frac12\sum_{\nu=1}^2\bigl(V_\nu+(\rho_\nu-\rho)^2\bigr).
+\]
+Since $n-1$ is odd, the estimate in the first case applies to both blocks and gives $V_\nu=O((\log n)^{-2})$. As $|\rho_\nu-\rho|\le\frac1n$, Theorem~\ref{thm:greedy} for the original matroid proves the assertion.
+\end{proof}
+
+\section{Status}
+
+AI systems developed, wrote and reviewed this work under Sinity's direction. No human has reviewed it independently. The proofs are written proofs and have not been formalized. A program in the repository tests Lemma~\ref{lem:step} for random projections, where the largest constant observed instead of $175$ was less than $4$. It also tests the projections used for the corollaries, and Theorem~\ref{thm:greedy} for some graphs. In a literature search on 28 December 2026 we did not find the two theorems or the asymptotic counts. The search was not exhaustive.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
+\bibitem{AOV} N. Anari, S. Oveis Gharan and C. Vinzant, Log-concave polynomials I: entropy and a deterministic approximation algorithm for counting bases of matroids, \emph{Duke Math.\ J.}\ 170 (2021), 3459--3504, \arx{1807.00929}.
+\bibitem{FK} E. Friedgut and G. Kalai, Every monotone graph property has a sharp threshold, \emph{Proc.\ Amer.\ Math.\ Soc.}\ 124 (1996), 2993--3002.
+\bibitem{Hoeffding} W. Hoeffding, Probability inequalities for sums of bounded random variables, \emph{J. Amer.\ Statist.\ Assoc.}\ 58 (1963), 13--30.
+\bibitem{Kalai} G. Kalai, Enumeration of $\mathbb Q$-acyclic simplicial complexes, \emph{Israel J. Math.}\ 45 (1983), 337--351.
+\bibitem{KTT} F. J. Király, L. Theran and R. Tomioka, The algebraic combinatorial approach for low-rank matrix completion, \emph{J. Mach.\ Learn.\ Res.}\ 16 (2015), 1391--1436, \arx{1211.4116}.
+\bibitem{KMS} I. Klein, B. Mangold and M. Doll, Cumulative paired $\phi$-entropy, \emph{Entropy}\ 18 (2016), 248.
+\bibitem{KCP} S. Kumar, R. Calderbank and H. D. Pfister, Beyond double transitivity: capacity-achieving cyclic codes on erasure channels, \emph{IEEE Information Theory Workshop} (2016), 241--245.
+\bibitem{LP} N. Linial and Y. Peled, Enumeration and randomized constructions of hypertrees, \emph{Random Structures Algorithms}\ 55 (2019), 677--695, \arx{1801.02423}.
+\bibitem{Lyons03} R. Lyons, Determinantal probability measures, \emph{Publ.\ Math.\ Inst.\ Hautes Études Sci.}\ 98 (2003), 167--212.
+\bibitem{Lyons09} R. Lyons, Random complexes and $\ell^2$-Betti numbers, \emph{J. Topol.\ Anal.}\ 1 (2009), 153--175.
+\bibitem{MP} A. Mészáros and Y. Peled, Product approximations for uniform spanning trees and determinantal processes, 2026, \arx{2610.11554}.
+\bibitem{NT} L. Nicklasson and M. C. Tsakiris, The determinantal matroid, 2025, \arx{2502.18222}.
+\bibitem{Tal} M. Talagrand, On Russo's approximate zero-one law, \emph{Ann.\ Probab.}\ 22 (1994), 1576--1587.
+\end{thebibliography}
+\end{document}
