@@ -57,7 +57,7 @@ for *d* = 2. The other main theorems have written proofs.
 The directory [lean](lean/) also contains Lean proofs of finite statements used in
 them: the finite upper bounds for the counts, the rank of the simplicial
 boundary, the extension inequalities, the code for collapsible sets, the
-reverse count for torsion and the certificate for the twenty squares. Its
+reverse count for torsion and the certificate for the twenty squares. The [five-cube supplement](lean/FiveCubePacking.md) checks connectivity, packing and the finite rank bound under explicit load and size assumptions. Its
 [README](lean/README.md) lists them. The other asymptotic statements, the local
 limits and the bounds for collapse probabilities are not formalized.
 

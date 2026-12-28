@@ -34,3 +34,5 @@ m > 0. The hypotheses of the other theorems are in their Lean statements.
 Run `lake exe cache get`, then `./check.sh`. The script compiles every file in
 a fresh directory and accepts only the axioms `propext`, `Classical.choice`
 and `Quot.sound` for the theorems listed in `Check.lean`.
+
+[Planting five-cube configurations](FiveCubePacking.md) extends the twenty-square certificate to a finite rank estimate under explicit hypotheses. It has a separate check, `lake env bash check-five-cube.sh`.
