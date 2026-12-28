@@ -1,0 +1,408 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{174862}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Sinity},pdftitle={Torsion of uniform hypertrees and permanents of 1-out complexes}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Torsion of uniform hypertrees and permanents of 1-out complexes}
+\fancyhead[R]{\small Sinity}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pois}{\mathrm{Pois}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\U}{\mathsf U}
+\newcommand{\W}{\mathsf W}
+\renewcommand{\O}{\mathsf O}
+\newcommand{\V}{\mathsf V}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Torsion of uniform hypertrees and\\[4pt] permanents of 1-out complexes\par}
+\medskip
+{\large Sinity}\qquad 28 December 2026\qquad Research preprint
+\end{center}
+\begin{abstract}
+In the random $1$-out $d$-complex on $n$ vertices each of the $D=\binom nd$ faces of dimension $d-1$ chooses a $d$-face that contains it. Linial and Peled asked whether the typical permanent of this complex, the number of ways to match its $d$-faces to distinct $(d-1)$-faces, can be bounded in terms of its local limit. We show that the local limit determines it on the exponential scale. The permanent is $\exp((L_d+o(1))D)$, where $L_d$ is the integral of a logarithm against a spectral measure of the limiting tree. A hypertree chosen with probability proportional to $|H_{d-1}|^2$ has the same local limit, and the same constant gives the size of its homology group: $|H_{d-1}|^2=\exp((L_d+o(1))D)$. In both cases deviations have exponentially small probability. If all hypertrees have the same probability, the group is smaller by an exponential factor, and $L_d$ exceeds the constant in the number of hypertrees by an explicit positive amount. For the uniform measure we find the exact upper edge $h_d$ on the exponential scale. Larger groups have exponentially small probability, groups of size $\exp(\frac12(h_d+o(1))D)$ do not, and they can be reached from a typical hypertree by exchanging a small proportion of the faces. Local convergence alone does not control these quantities. In linear systems a permanent can change by an exponential factor if three columns are replaced. The additional step is a sum over all complexes, taken before the limit.
+\end{abstract}
+
+\section{Results}
+
+\subsection{Three random complexes}
+
+Fix $d\ge2$ and put $a=d+1$. A \emph{host} has $D$ \emph{ridges} and $M=bD/a$ \emph{facets}. Each facet contains $a$ ridges, each ridge lies in $b$ facets, and two ridges lie in at most one common facet. We let $b\to\infty$, so also $D\to\infty$. The main example is the \emph{simplicial host}, where the ridges are the $d$-subsets and the facets the $(d+1)$-subsets of $[n]$. Here
+\[
+ b=n-d,\qquad D=\binom nd,\qquad M=\binom n{d+1},\qquad s:=\binom{n-1}d=D-\binom{n-1}{d-1}
+\]
+and $s$ is the rank of the signed boundary matrix $\partial=\partial_d$, whose columns are the boundaries of the facets.
+
+\paragraph{The 1-out law $\O$.} Let every ridge of a host choose one of its $b$ facets, uniformly and independently. The set $S$ of the chosen facets is the \emph{random $1$-out system}. For a set $S$ of facets let
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $P(S)$ be the number of ways to assign to all facets in $S$ distinct ridges, each contained in its facet,
+\item $F(S)$ be the number of choice functions, from ridges to facets containing them, whose image is exactly $S$.
+\end{itemize}
+So $\O(S)=F(S)/b^D$. If $F(S)>0$ then $P(S)\ge1$, and $P(S)$ is the number of maximum matchings of the bipartite incidence graph $G(S)$ of all ridges and the facets in $S$. In the simplicial host $P(S)$ is called the permanent of the complex in \cite[Section~5]{LP}.
+
+\paragraph{Hypertrees.} In the simplicial host a \emph{hypertree} is a set $S$ of $s$ facets whose columns in $\partial$ are linearly independent over $\mathbb Q$. Together with all sets of at most $d$ vertices, $S$ is a $\mathbb Q$-acyclic complex, and $H_{d-1}(S;\mathbb Z)$ is finite. Let
+\[
+ X(S)=2\log|H_{d-1}(S;\mathbb Z)| .
+\]
+Let $\U$ be the uniform measure on the set of all hypertrees and $\W$ the measure with weights $e^{X(S)}$. The latter was introduced by Kalai \cite{Kalai}, who proved
+\begin{equation}\label{eq:kalai}
+ \sum_Se^{X(S)}=n^{\binom{n-2}d} ,
+\end{equation}
+and it is a determinantal measure \cite{Lyons}. The number of hypertrees is $\exp(D(\log n-I_a)+o(D))$ by \cite[Theorem~1]{uniform}, where
+\begin{equation}\label{eq:I}
+ I_a=\max_{v>0}\Bigl(\log\frac v{1-e^{-v}}-\frac va\Bigr)>0 .
+\end{equation}
+Since $(D-\binom{n-2}d)\log n=o(D)$, we have uniformly in $S$
+\begin{equation}\label{eq:ratio}
+ \log\frac{\W(S)}{\U(S)}=X(S)-I_aD+o(D) .
+\end{equation}
+
+\subsection{One constant for two problems}
+
+Let $\T$ be the following random tree with a root \cite[Section~4.1]{LP}. Ridges are \emph{ordinary} or \emph{spent}, and the root is an ordinary ridge. An ordinary ridge has one facet below it, the one it chose, which has $d$ ordinary ridges below it. In addition every ridge, ordinary or spent, has $\Pois(d)$ facets below it, each with one spent ridge, which chose the facet, and $d-1$ ordinary ridges. This tree is the local limit of the $1$-out system, as we show in Section~\ref{sec:smooth}, and of a hypertree with the law $\W$, by M\'esz\'aros \cite{Mes1}. M\'esz\'aros and Peled \cite{MP} explain this by a coupling of the two laws for which the two complexes differ in $o(D)$ facets in expectation. Let $\nu_\T$ be the spectral measure of the adjacency operator of $\T$ at the root, let $\eta_d$ be the image of $\E\nu_\T$ under $x\mapsto x^2$, and
+\begin{equation}\label{eq:L}
+ L_d=\int\log x\;d\eta_d(x) .
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+The integral \eqref{eq:L} converges, and $0\le L_d\le\log a$. For every $h>0$ there is $c>0$ with the following properties.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(i)] For large $b$ the random $1$-out system $S$ of every host satisfies
+\[
+ \O\Bigl(\Bigl|\frac{\log P(S)}D-L_d\Bigr|>h\ \text{ or }\ \Bigl|\frac{\log F(S)}D-L_d\Bigr|>h\Bigr)\le e^{-cD} .
+\]
+\item[(ii)] For large $n$ we have $\W\bigl(|X-L_dD|>hD\bigr)\le e^{-cD}$.
+\end{itemize}
+The Shannon entropies of $\O$ and of $\W$ are $D(\log b-L_d+o(1))$.
+\end{theorem}
+
+Part (i) answers the question in the third item of \cite[Section~5]{LP}. In the simplicial host it says that a typical $1$-out complex has the permanent $e^{(L_d+o(1))D}$. For $\W$ M\'esz\'aros \cite{Mes2} proved that $X/D\to2c_d$ in probability, for a constant $c_d$ with $\frac12\log\frac ae\le c_d\le\frac12\log a$. So $L_d=2c_d$. The entropy of $\W$ was determined in \cite{MP}. New in (ii) is the exponential bound.
+
+\begin{corollary}\label{cor:typical}
+Let $\V=\O$ or $\V=\W$. For $h>0$ there is a family of at most $\exp(D(\log b-L_d+h))$ sets $S$ which has probability $1-e^{-\Omega(D)}$ under $\V$, and every family with probability at least $h$ has at least $\exp(D(\log b-L_d-h))$ members, for large $b$.
+\end{corollary}
+\begin{proof}
+We have $\O(S)=F(S)b^{-D}$ and $\W(S)=e^{X(S)-D\log b+o(D)}$ by \eqref{eq:kalai}. By the theorem, up to an event of probability $e^{-cD}$ we have $\V(S)=\exp(-D(\log b-L_d)+\xi D)$ with $|\xi|\le h/2$.
+\end{proof}
+
+\subsection{The uniform measure}
+
+Put
+\[
+ \delta=e^{I_a-d}-e^{-d},\qquad g=\frac{2\delta^2}{a^2} .
+\]
+
+\begin{theorem}\label{thm:gap}
+For every $\varepsilon>0$ there is $c>0$ such that for large $n$
+\[
+ \U\bigl(X\ge(I_a-g+\varepsilon)D\bigr)\le e^{-cD},\qquad \W\bigl(X\le(I_a+g-\varepsilon)D\bigr)\le e^{-cD} .
+\]
+In particular $L_d\ge I_a+g$.
+\end{theorem}
+
+So, whatever the coupling, the group of a weighted hypertree is larger than that of a uniform one by a factor of at least $\exp((g-\varepsilon)D)$, up to an event of exponentially small probability. The idea is that by \eqref{eq:ratio} the torsion is the likelihood ratio of the two measures, and these can be distinguished by the number of ridges that lie in exactly one facet. The bound for $L_d$ improves $L_d\ge\log\frac ae$, since $I_a>\log a-1$.
+
+Linial and Peled asked for the permanent in connection with the number of hypertrees. By Theorem~\ref{thm:gap} the typical $1$-out complexes of Corollary~\ref{cor:typical}, and the typical weighted hypertrees, are fewer than all hypertrees by a factor of at most $e^{-(g-o(1))D}$. In particular an estimate for the number of hypertrees which is based only on typical $1$-out complexes cannot give the correct exponential rate.
+
+Let $\T'$ be the local limit of a uniform hypertree, that is the tree $\T_1$ in \cite[Theorem~2]{uniform}. Let $\eta'$ be the image of its mean spectral measure at the root under $x\mapsto x^2$, and
+\[
+ h_d=\int\log x\;d\eta'(x) .
+\]
+
+\begin{theorem}\label{thm:edge}
+The integral converges, and $0\le h_d\le I_a-g$. For every $\varepsilon>0$ there is $c>0$ such that for large $n$
+\[
+ \U\bigl(X\ge(h_d+\varepsilon)D\bigr)\le e^{-cD}\qquad\text{and}\qquad\U\bigl(|X-h_dD|<\varepsilon D\bigr)\ge e^{-\varepsilon D} .
+\]
+Moreover for every $\varepsilon>0$ and every sufficiently small $\kappa>0$, with $\U$-probability tending to one as $n\to\infty$,
+\[
+ \Bigl|\max\bigl\{X(S'):\ |S\setminus S'|\le\kappa D\bigr\}-h_dD\Bigr|\le\varepsilon D ,
+\]
+where $S'$ runs over hypertrees.
+\end{theorem}
+
+The theorem does not say that $X/D\to h_d$ under $\U$. The typical value may be smaller. In terms of the eigenvalues $\lambda_i$ of $\partial_S^{\mathsf T}\partial_S$, where $\partial_S$ consists of the columns in $S$, the question is whether $\frac1D\sum_{\lambda_i<t}\log\frac1{\lambda_i}$ becomes small as $t\to0$. A few exponentially small eigenvalues can prevent this. For the measure $\W$ they do not occur. For the permanent our method also gives an upper bound. We have $\U(\log P\ge(h_d+\varepsilon)D)\le e^{-cD}$, see Section~\ref{sec:smooth}.
+
+The following table contains numerical estimates of $h_d$ and $L_d$. They were obtained from the cavity recursion for matchings \cite{BLS} on random graphs with the local limits $\T'$ and $\T$. They are not used in proofs. They suggest that $h_d>0$, which we do not prove here.
+\begin{center}\small
+\begin{tabular}{@{}ccccccc@{}}\toprule
+$d$ & $\log\frac ae$ & $I_a$ & $g$ & $h_d$ (estimate) & $L_d$ (estimate) & $\log a$\\\midrule
+2 & 0.0986 & 0.17265 & $1.4\cdot10^{-4}$ & 0.16 & 0.19 & 1.0986\\
+3 & 0.3863 & 0.40864 & $7.9\cdot10^{-5}$ & 0.40 & 0.43 & 1.3863\\
+4 & 0.6094 & 0.61688 & $2.0\cdot10^{-5}$ & 0.61 & 0.63 & 1.6094\\
+5 & 0.7918 & 0.79436 & $3.7\cdot10^{-6}$ & 0.79 & 0.81 & 1.7918\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Kahle, Lutz, Newman and Parsons \cite{KLNP} studied the torsion of uniform $\mathbb Q$-acyclic complexes in experiments and formulated conjectures of Cohen--Lenstra type for its Sylow subgroups. Our results concern only the order of the group on the exponential scale.
+
+\subsection{Why local convergence does not suffice}
+
+Let $S$ be a set of facets with $|S|\le D$ and $t>0$. The \emph{smoothed permanent} is
+\begin{equation}\label{eq:Q}
+ Q_t(S)=\sum_Jt^{D-|J|} ,
+\end{equation}
+where $J$ runs over all matchings of $G(S)$. In the simplicial host the \emph{smoothed determinant} is
+\begin{equation}\label{eq:Delta}
+ \Delta_t(S)=\det(t+\partial_S\partial_S^{\mathsf T}) .
+\end{equation}
+It is well known that $\frac1D\log Q_t$ and $\frac1D\log\Delta_t$ are continuous under local convergence. The first function, with another normalization, is used in \cite[Section~5]{MP}. But $P$ is not continuous, even if all systems are linear and can be matched.
+
+\begin{proposition}\label{prop:example}
+For every $N\ge9$ divisible by $3$ there are two systems with $N+28$ ridges and $N+28$ facets of size $3$ in which any two ridges lie in at most one common facet, which differ in three facets, and such that one has at least $2^{N/3}24^4$ perfect matchings and the other one has $24^4$.
+\end{proposition}
+\begin{proof}
+A Fano plane, for example the translates of $\{0,1,3\}$ modulo $7$, has seven ridges and seven facets, and $24$ perfect matchings. Take four disjoint Fano planes and the facets $e_i=\{i,i+1,i+3\}$ for $i\in\mathbb Z/N$. The six differences $\pm1,\pm2,\pm3$ are distinct modulo $N$, so two ridges lie in at most one common facet. The facets $e_i,e_{i+1},e_{i+2}$ can be matched to the ridges $i+1,i+2,i+3$ in the order $(i+1,i+2,i+3)$ or $(i+3,i+1,i+2)$. Use this for $i=0,3,6,\dots$ to get $2^{N/3}$ matchings.
+
+For the second system represent $\mathbb Z/N$ by $0,\dots,N-1$. The facets $e_{N-3},e_{N-2},e_{N-1}$ contain four entries $i+1$ or $i+3$ which are at least $N$ before reduction. Replace these four entries by ridges of the four planes, one in each plane. Two ridges still lie in at most one common facet. In a perfect matching the seven facets of each plane use all its ridges. So ridge $0$ can only be matched to $e_0$, then ridge $1$ only to $e_1$, and so on.
+\end{proof}
+
+So a coupling with $o(D)$ changes, like that in \cite{MP}, does not by itself give information about $P$. In the other direction $P$ and $e^X$ are easily bounded by the smoothed quantities. For lower bounds we use the laws. The mean of $Q_t(S)/F(S)$ under $\O$ is a sum over all $S$ in which $F$ cancels. In the same way the weight cancels in the mean of $\Delta_t(S)e^{-X(S)}$ under $\W$. Both sums can be estimated directly, and with the same result (Lemmas~\ref{lem:sum} and~\ref{lem:completion}). For $\U$ nothing cancels, and we compare $S$ with its neighbours.
+
+\section{Concentration and the gap}\label{sec:gap}
+
+\paragraph{Weights.} On the space of all ridge chains $\partial_d\partial_d^{\mathsf T}+\partial_{d-1}^{\mathsf T}\partial_{d-1}=n$. On the image of $\partial_d$, which has dimension $s$, the second term vanishes, so
+\begin{equation}\label{eq:n}
+ \partial_d\partial_d^{\mathsf T}=n\qquad\text{on }\operatorname{im}\partial_d .
+\end{equation}
+For a set $B$ of facets let $G_B=\partial_B^{\mathsf T}\partial_B$, and let $w(S)=\det G_S$ for a hypertree $S$. By the formula of Cauchy and Binet $\sum_Sw(S)=n^s$, and $w(S)$ is proportional to $e^{X(S)}$ \cite{Kalai}. With \eqref{eq:kalai}
+\begin{equation}\label{eq:wX}
+ \log w(S)=X(S)+\binom{n-2}{d-1}\log n=X(S)+o(D),\qquad\W(S)=n^{-s}w(S) .
+\end{equation}
+
+\paragraph{Concentration.} Let $G$ be a real function on the set of hypertrees which changes by at most $A$ when one facet is exchanged. Then for $\V=\U$ or $\W$ and $u>0$
+\begin{equation}\label{eq:conc}
+ \V(G-\E_{\V}G\ge uD)\le\exp\Bigl(-\frac{2u^2D}{A^2}\Bigr),
+\end{equation}
+and the same bound holds for $-G$. For $\U$ this is \cite[Proposition~9]{uniform}, since the hypertrees are the bases of a matroid of rank $s\le D$. The proof there applies to $\W$ as well. It uses only that the logarithm of the generating polynomial $\sum_S\W(S)\prod_{i\in S}x_i$ is concave for $x>0$, and that the same is true for the measures which arise when some elements of $S$ are prescribed. Let $v_i$ be the columns of $\partial$ in an orthonormal basis of the column space. By the formula of Cauchy and Binet and \eqref{eq:wX}, the polynomial is a multiple of $\det H(x)$ with $H(x)=\sum_ix_iv_iv_i^{\mathsf T}$, and the second derivative of $\log\det H$ in a direction $y$ is $-\operatorname{tr}\bigl((H^{-1}H(y))^2\bigr)\le0$, since $H^{-1}H(y)$ is similar to a symmetric matrix. If the elements of $J$ are prescribed, replace the $v_i$ by their projections to the orthogonal complement of $\{v_i:i\in J\}$. For determinantal measures inequalities of this kind, with other constants, are due to Pemantle and Peres \cite{PP}.
+
+Similarly let $G$ be a real function of the $1$-out system $S$ of a host which changes by at most $A$ when one ridge changes its choice. Then by the bounded difference inequality
+\begin{equation}\label{eq:bdd}
+ \O(|G-\E_\O G|\ge uD)\le2\exp\Bigl(-\frac{2u^2D}{A^2}\Bigr) .
+\end{equation}
+
+\paragraph{Leaves.} Let $\ell(S)$ be the number of ridges which lie in exactly one facet of $S$. \emph{If $S$ and $S'=S\setminus\{e\}\cup\{f\}$ are hypertrees, then $|\ell(S)-\ell(S')|\le a$.} Indeed every hypertree contains each ridge in some facet, since no row of $\partial$ vanishes. A ridge which is counted for $S'$ and not for $S$ lies in $e$, and one which is counted for $S$ and not for $S'$ lies in $f$.
+
+Under $\U$, $\frac1D\ell\to e^{I_a-d}$ in probability \cite[Corollary~3]{uniform}. In the notation there the limit is $xe^{-dx}$, and $I_a=\log x+d(1-x)$. Under $\W$, $\frac1D\ell\to e^{-d}$, since the root of $\T$ has $1+\Pois(d)$ facets. So also the means converge.
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+Let $0<\rho<\delta$, and let $E$ be the event $\ell\ge(e^{I_a-d}-\rho)D$. Then $\U(E^c)\le e^{-cD}$ for some $c>0$ by \eqref{eq:conc}, and $\W(E)\le\exp(-\frac{2(\delta-\rho)^2}{a^2}D+o(D))$. By \eqref{eq:ratio}
+\[
+ \U\bigl(E\cap\{X\ge(I_a-g+\varepsilon)D\}\bigr)\le e^{(g-\varepsilon)D+o(D)}\,\W(E) .
+\]
+For small $\rho$ this is at most $e^{-\varepsilon D/2}$ for large $n$. For the second claim let $E'$ be the event $\ell\le(e^{-d}+\rho)D$. Then $\W(E'^c)\le e^{-cD}$, $\U(E')\le\exp(-\frac{2(\delta-\rho)^2}{a^2}D+o(D))$ and
+\[
+ \W\bigl(E'\cap\{X\le(I_a+g-\varepsilon)D\}\bigr)\le e^{(g-\varepsilon)D+o(D)}\,\U(E') .
+\]
+The bound for $L_d$ follows from Theorem~\ref{thm:main}(ii), whose proof does not use this one. Finally $I_a>\log a-1$, by taking $v=a$ in \eqref{eq:I}.
+\end{proof}
+
+\section{Smoothing}\label{sec:smooth}
+
+In this section $\V$ is one of the laws $\O$, $\U$, $\W$. For $\O$ the host is arbitrary, and all statements are uniform over hosts. Let $\eta_\V$ be the measure $\eta_d$ for $\O$ and $\W$ and the measure $\eta'$ for $\U$. Put
+\[
+ \Phi_\V(t)=\int\log(t+x)\,d\eta_\V(x)\qquad(t>0).
+\]
+
+\begin{proposition}\label{prop:smooth}
+For all $t,u>0$ there is $c>0$ such that for large $b$
+\[
+ \V\bigl(|\log Q_t(S)-\Phi_\V(t)D|\ge uD\bigr)\le e^{-cD} .
+\]
+For $\U$ and $\W$ the same is true for $\Delta_t$ in place of $Q_t$. The function $\Phi_\V$ is increasing and not negative. The integral $\int\log x\,d\eta_\V(x)$ converges. It is the limit of $\Phi_\V(t)$ for $t\downarrow0$ and lies in $[0,\log a]$.
+\end{proposition}
+
+For the law $\O$ the convergence of the means can also be derived from \cite[Theorem~4, Theorem~13 and Lemma~26]{MP}. The proof below does not use determinantal measures in this case.
+
+\paragraph{Changes of one facet.} Let $S'=S\cup\{f\}$ with $f\notin S$. Then
+\begin{equation}\label{eq:Ct}
+ 1\le\frac{Q_t(S')}{Q_t(S)}\le1+\frac at,\qquad1\le\frac{\Delta_t(S')}{\Delta_t(S)}\le1+\frac at .
+\end{equation}
+In fact, deleting the edge at $f$, if there is one, maps the matchings of $G(S')$ to those of $G(S)$. A matching of $G(S)$ has at most $a$ preimages other than itself, each with the weight multiplied by $\frac1t$. If $v$ is the column of $f$, then $\Delta_t(S')/\Delta_t(S)=1+v^{\mathsf T}(t+\partial_S\partial_S^{\mathsf T})^{-1}v\le1+\frac at$. So an exchange, and a change of one choice in the $1$-out system, changes $\log Q_t$ and $\log\Delta_t$ by at most $C_t=\log(1+\frac at)$. By \eqref{eq:conc} and \eqref{eq:bdd} it suffices to show that the means of $\frac1D\log Q_t$ and $\frac1D\log\Delta_t$ converge to $\Phi_\V(t)$.
+
+\paragraph{Two spectral formulas.} The matrix $\mathbf A=\bigl(\begin{smallmatrix}0&\partial_S\\\partial_S^{\mathsf T}&0\end{smallmatrix}\bigr)$ is a signed adjacency matrix of $G(S)$. If $\nu^\pm_{S,o}$ is its spectral measure at the ridge $o$, then
+\begin{equation}\label{eq:det}
+ \log\Delta_t(S)=\sum_o\int\log(t+x^2)\,d\nu^\pm_{S,o}(x) .
+\end{equation}
+For the permanent we use a formula which goes back to Godsil \cite{Godsil}. For a finite graph $G$ and a vertex $v$ let $\mathcal P_v(G)$ be the tree of all simple paths in $G$ starting at $v$, where a path is joined to its extensions by one edge. Its root is the path of length zero. Let $\nu_{S,o}$ be the spectral measure of $\mathcal P_o(G(S))$ at the root. \emph{Then}
+\begin{equation}\label{eq:godsil}
+ \log Q_t(S)=\sum_o\int\log(t+x^2)\,d\nu_{S,o}(x) .
+\end{equation}
+For the proof let $f_G(\tau)=\sum_J\tau^{|J|}$ be the generating function of the matchings of $G$. Then $\pi_v(G)=f_{G-v}(\tau)/f_G(\tau)$ is the probability that $v$ is not covered by a random matching with weights $\tau^{|J|}$. Splitting $f_G$ according to the partner of $v$ we get
+\[
+ \pi_v(G)=\Bigl(1+\tau\sum_{u\sim v}\pi_u(G-v)\Bigr)^{-1} .
+\]
+The entry at the root of $(1-i\sqrt\tau\,A)^{-1}$, with the adjacency matrix $A$ of the path tree, satisfies the same recursion by the Schur complement formula. So it is equal to $\pi_v(G)$. Taking the real part, $\pi_v(G)$ is the integral of $(1+\tau x^2)^{-1}$ for the spectral measure at the root. For $G=G(S)$ the expected size $\tau f_G'(\tau)/f_G(\tau)$ of the random matching is the sum of $1-\pi_o(G)$ over the ridges $o$, that is $\sum_o\int\frac{\tau x^2}{1+\tau x^2}d\nu_{S,o}(x)$. Divide by $\tau$, integrate from $0$ to $\frac1t$, and use $Q_t(S)=t^Df_G(\frac1t)$.
+
+\paragraph{Local limits.} Let $o$ be a uniform ridge, independent of $S$. \emph{For every $k$ the ball of radius $2k$ around $o$ in $G(S)$ converges in law to that of $\T$ around the root under $\O$ and $\W$, and to that of $\T'$ under $\U$.} For $\W$ this is the theorem of M\'esz\'aros \cite{Mes1}, and for $\U$ it is \cite[Theorem~2]{uniform}. For $\O$ explore the graph from $o$, ridge by ridge in the order of the distance, and stop if more than $h$ ridges are discovered. To process a ridge $i$, reveal its choice, if it is not known, and ask for every other ridge which shares a facet with $i$ whether it chose this facet. Reveal the choice of a ridge only by the answers to such questions. Given the past, the choice of a ridge that is still unknown is uniform on a list of at least $b-h$ facets, since each processed ridge excludes at most one facet by linearity. At most $h$ facets through $i$ contain another discovered ridge. The probability that any of them is newly found to be in $S$ is $O_h(1/b)$. The other facets through $i$ have disjoint sets of $d$ undiscovered ridges. In each of these the $d$ answers are positive independently with probabilities between $\frac1b$ and $\frac1{b-h}$. So two positive answers for one facet occur with probability $O_h(1/b)$ in total, and the number of facets with one positive answer converges to $\Pois(d)$. If the choice of $i$ was not known, it adds one more facet, which is new and not chosen by its other ridges except with probability $O_h(1/b)$. A ridge whose choice was found while its parent facet was discovered is spent, and all others are ordinary. This is the description of $\T$. The tree $\T$ is locally finite, so the probability of stopping within a fixed distance tends to $0$ as $h\to\infty$.
+
+\paragraph{Convergence.} The adjacency operators of $\T$ and of $\T'$ are almost surely essentially self-adjoint on the functions with finite support, by the argument of \cite[Claim~3.3]{LPphase}, see also \cite[Lemma~14]{MP}. In fact facets have $d$ children, and the numbers of children of ridges have Poisson tails, uniformly over the types. So there is a $B$ such that the expected number of grandchildren of a ridge, counted only if it has more than $B$ children, is less than one for every type. By comparison with a subcritical branching process, almost surely every ball around the root lies in a finite subtree whose boundary consists of ridges with at most $B$ children. This is what the argument requires. For essentially self-adjoint operators spectral measures at the root are continuous under local convergence. In fact, for $\operatorname{Im}z\ne0$ the vectors $(z-A)g$ with $g$ of finite support are dense, and if $(z-A)g$ is close to the indicator of the root in the limiting tree, then the same is true in every graph which agrees with this tree on a large ball, so that the resolvents at the root are close.
+
+Let $\bar\nu$ be the mean of $\nu_{S,o}$ or of $\nu_{S,o}^\pm$ over $S$ and $o$. The ball of radius $2k$ in the path tree at $o$ is determined by the ball of radius $2k$ in $G(S)$, and is isomorphic to it if the latter is a tree. So the path trees have the same local limits as the graphs $G(S)$. On a tree signs do not change the spectral measure at the root, by conjugation with a diagonal matrix. Hence for $b\to\infty$ the measures $\bar\nu$ converge weakly to the mean spectral measure of the limiting tree at the root, in both cases. Moreover $\int x^2d\bar\nu$ is the mean degree $a\,\E|S|/D\le a$. As $\log(t+x^2)=o(x^2)$ for $x\to\infty$, the means of \eqref{eq:det} and \eqref{eq:godsil}, divided by $D$, converge to $\Phi_\V(t)$.
+
+\paragraph{The limit $t\downarrow0$.} Clearly $\Phi_\V$ is increasing. Next we show $\Phi_\V\ge0$. For $\U$ and $\W$ let
+\[
+ w_t(S)=\det(G_S+t)=t^{s-D}\Delta_t(S).
+\]
+Since $G_S$ is an invertible integer matrix with diagonal entries $a$,
+\begin{equation}\label{eq:trivial}
+ 1\le w(S)\le w_t(S)\le(a+t)^s ,
+\end{equation}
+and $(D-s)\log t=o(D)$. For $\O$ let $r=D-|S|$. This is at most the number of pairs of ridges which choose the same facet, so
+\begin{equation}\label{eq:r}
+ \E r\le M\binom a2b^{-2}=\frac{dD}{2b},\qquad \O(r>\kappa D)\le e^{-\kappa^2D/2}\quad\text{for }\kappa>0\text{ and large }b,
+\end{equation}
+the second statement by \eqref{eq:bdd}, as a change of one choice changes $r$ by at most $1$. A matching counted by $P(S)\ge1$ has $D-r$ edges, so
+\begin{equation}\label{eq:QP}
+ Q_t(S)\ge P(S)\,t^r\ge t^r .
+\end{equation}
+With $\E r=o(D)$ we get $\Phi_\O\ge0$. For $x\ge1$ and $0<t\le1$ we have $0\le\log(t+x)\le x$, and $\int x\,d\eta_\V\le a$. For $x<1$ the integrand decreases to $\log x$ as $t\downarrow0$. So by dominated and monotone convergence $\Phi_\V(t)\to\int\log x\,d\eta_\V$, where the integral of the negative part is finite since $\Phi_\V\ge0$. By Jensen's inequality the limit is at most $\log\int x\,d\eta_\V\le\log a$. This proves Proposition~\ref{prop:smooth}. In particular the integrals $L_d$ and $h_d$ converge and are not negative.\qed
+
+If $S$ is a hypertree, the first inequality in \eqref{eq:QP} holds with $r=D-s=o(D)$. For $t$ with $\Phi_\U(t)<h_d+\frac\varepsilon2$ the proposition gives the bound $\U(\log P\ge(h_d+\varepsilon)D)\le e^{-cD}$ mentioned after Theorem~\ref{thm:edge}. In the same way $\W(\log P\ge(L_d+\varepsilon)D)\le e^{-cD}$. In the other direction $w(S)\le P(S)^2$ for every hypertree. In fact, by Cauchy and Binet $w(S)$ is the sum of the squares of the $s\times s$ minors of $\partial_S$. A minor is in absolute value at most the number of matchings of $S$ to the ridges of its rows, and the sum of these numbers is $P(S)$.
+
+\section{Removing the smoothing: permanents}\label{sec:permanent}
+
+Here we prove Theorem~\ref{thm:main}(i). As before $r=D-|S|$.
+
+\begin{lemma}\label{lem:PF}
+If $F(S)>0$, then $a^{-r}P(S)\le F(S)\le P(S)\bigl(\tfrac{aD}r\bigr)^r$, where the last factor is $1$ for $r=0$.
+\end{lemma}
+\begin{proof}
+Consider pairs of a choice function with image $S$ and a set of representatives, that is one ridge for each facet in $S$ among the ridges that chose it. The representatives form a matching counted by $P(S)$. If the facets are chosen by $m_f\ge1$ ridges, then $\sum(m_f-1)=r$, and there are $\prod m_f\le\prod a^{m_f-1}=a^r$ sets of representatives. Conversely let a matching counted by $P(S)$ be given. The $r$ ridges which are not in it can choose any facets of $S$ containing them. Each has at least one since $F(S)>0$. The number of choices is at most the product of their degrees in $G(S)$, which is at most $(aD/r)^r$, since the sum of the degrees is $a|S|\le aD$. So the number of pairs is between $F(S)$ and $a^rF(S)$, and between $P(S)$ and $P(S)(aD/r)^r$.
+\end{proof}
+
+\begin{lemma}\label{lem:sum}
+If $b\ge2a$ and $t>0$, then $\displaystyle\E_\O\frac{Q_t(S)}{F(S)}\le(D+1)\,e^{2D\sqrt{t/a}}$.
+\end{lemma}
+\begin{proof}
+Since $\O(S)=F(S)b^{-D}$, the mean is at most $b^{-D}\sum_{|S|\le D}Q_t(S)$. Write this as a sum over $j$ and over the pairs of a matching $J$ with $D-j$ edges and a set $S$ containing the $D-j$ facets of $J$. There are at most $\binom Djb^{D-j}$ matchings $J$, and $S$ arises by adding at most $j$ facets. The number of ways is at most $\sum_{i\le j}\binom Mi\le(D+1)\binom Mj$, since $M\ge2D$. So the mean is at most
+\[
+ (D+1)\sum_{j=0}^D\binom Djb^{-j}t^j\binom Mj\le(D+1)\sum_{j\ge0}\frac{D^j}{j!}\cdot\frac{(tM/b)^j}{j!}\le(D+1)\Bigl(\sum_{j\ge0}\frac{(D\sqrt{t/a})^j}{j!}\Bigr)^2 .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(i)}]
+Let $0<h<1$. Choose $t\in(0,1)$ such that $\Phi_\O(t)-L_d$ and $2\sqrt{t/a}$ are less than $\frac h8$, then $\kappa\in(0,1)$ such that $\kappa\log\frac1t$ and $\kappa\log\frac a\kappa$ are less than $\frac h8$. For large $b$ each of the following events fails with probability $e^{-\Omega(D)}$:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $|\frac1D\log Q_t(S)-L_d|\le\frac h4$, by Proposition~\ref{prop:smooth};
+\item $r\le\kappa D$, by \eqref{eq:r};
+\item $\log F(S)\ge\log Q_t(S)-(2\sqrt{t/a}+\frac h8)D$, by Lemma~\ref{lem:sum} and Markov's inequality.
+\end{itemize}
+Assume that they hold. The function $v\mapsto v\log\frac av$ is increasing on $(0,1]$, since $a\ge3$. So by Lemma~\ref{lem:PF} $\log P$ and $\log F$ differ by at most $\kappa\log\frac a\kappa\cdot D\le\frac h8D$. By \eqref{eq:QP}, $\log P\le\log Q_t+\frac h8D$. Together
+\[
+ L_d-\tfrac h4-\tfrac h4-\tfrac h8\le\tfrac1D\log P(S),\ \tfrac1D\log F(S)\le L_d+\tfrac h4+\tfrac h8+\tfrac h8 .
+\]
+
+The entropy of $\O$ is $-\E\log(F(S)b^{-D})=D\log b-\E\log F(S)$. Since $1\le F(S)\le\prod_i\deg_{G(S)}(i)\le a^D$, where $i$ runs over the ridges, the bound just proved implies $\frac1D\E\log F(S)\to L_d$.
+\end{proof}
+
+\section{Removing the smoothing: determinants}\label{sec:completion}
+
+For hypertrees $S,B$ and $t>0$ let
+\[
+ K_k(S,B)=\Bigl(\frac tn\Bigr)^k\binom{|S\cap B|}{s-k}\qquad(0\le k\le s),\qquad K=\sum_kK_k .
+\]
+
+\begin{lemma}\label{lem:completion}
+For every hypertree $S$ and $t>0$, with $q=q(t)=2\sqrt{t/a}$,
+\[
+ w_t(S)=\sum_BK(S,B)\,w(B),\qquad\sum_BK(S,B)\le e^{qD},\qquad\sum_BK(B,S)\le e^{qD} ,
+\]
+where $B$ runs over all hypertrees. The part of $\sum_BK(S,B)w(B)$ with $k>\kappa D$ is at most $(t^\kappa(1+a))^D$ for $0<t<1$.
+\end{lemma}
+\begin{proof}
+Expanding the determinant in principal minors, $w_t(S)=\sum_kt^k\sum_J\det G_J$, where $J$ runs over the subsets of $S$ with $s-k$ elements. We claim that
+\begin{equation}\label{eq:J}
+ \sum_{B\supseteq J}w(B)=n^k\det G_J .
+\end{equation}
+Let $\Pi$ be the orthogonal projection of $\operatorname{im}\partial_d$ onto the complement of the span of the columns in $J$, a space of dimension $k$. For $B=J\cup R$ we have $w(B)=\det G_J\cdot\det((\Pi\partial_R)^{\mathsf T}\Pi\partial_R)$. Summing over all sets $R$ of $k$ facets, by Cauchy and Binet we get $\det G_J$ times the determinant of $\Pi\partial_d\partial_d^{\mathsf T}\Pi$ on this space, which is $n^k$ by \eqref{eq:n}. Sets $R$ that meet $J$ contribute nothing. This proves \eqref{eq:J}, and the first formula follows, since $B$ and $S$ have $\binom{|S\cap B|}{s-k}$ common subsets of size $s-k$.
+
+The kernel is symmetric. There are at most $\binom sk\binom Mk$ pairs $(J,B)$ with $J\subseteq S\cap B$ and $|J|=s-k$. As $M=ns/a$,
+\[
+ \sum_BK(S,B)\le\sum_k\Bigl(\frac tn\Bigr)^k\frac{s^k}{k!}\frac{(ns/a)^k}{k!}\le\Bigl(\sum_k\frac{(s\sqrt{t/a})^k}{k!}\Bigr)^2\le e^{qD} .
+\]
+For the last claim let $p_k\ge0$ be the coefficient of $t^k$ in $w_t(S)$. Then $\sum_{k>\kappa D}p_kt^k\le t^{\kappa D}\sum_kp_k=t^{\kappa D}w_1(S)\le t^{\kappa D}(1+a)^s$.
+\end{proof}
+
+It is essential that the factor $n^{-k}$ in $K_k$ cancels the number of possible new facets, like $b^{-j}$ in Lemma~\ref{lem:sum}. A bound for the number of hypertrees near $S$ alone would lose a factor $n^k$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(ii)}]
+By the lemma, $\E_\W[w_t/w]=n^{-s}\sum_Sw_t(S)=n^{-s}\sum_Bw(B)\sum_SK(S,B)\le e^{qD}$. So
+\[
+ \W\bigl(\log w_t(S)-\log w(S)\ge(q+u)D\bigr)\le e^{-uD}.
+\]
+Together with $w\le w_t$, Proposition~\ref{prop:smooth} and \eqref{eq:wX}, for small $t$ and $u$ this shows that $X/D$ is within $h$ of $L_d$ up to an event of probability $e^{-cD}$. By \eqref{eq:wX} the entropy of $\W$ is $s\log n-\E_\W\log w(S)$. As $0\le\log w\le D\log a$, it is $D(\log n-L_d+o(1))$, and $\log n=\log b+o(1)$.
+\end{proof}
+
+\section{The upper edge for the uniform measure}\label{sec:edge}
+
+\begin{proof}[Proof of Theorem~\ref{thm:edge}]
+Write $\Phi=\Phi_\U$. By \eqref{eq:wX} we may replace $X$ by $\log w$, with a slightly smaller $\varepsilon$. Since $\log w_t=\log\Delta_t+o(D)$ for fixed $t$, Proposition~\ref{prop:smooth} holds for $w_t$ in place of $\Delta_t$, and by \eqref{eq:Ct} the exchange of one facet changes $\log w_t$ by at most $C_t=\log(1+\frac at)$.
+
+\emph{Upper tail.} Choose $t$ with $\Phi(t)\le h_d+\frac\varepsilon2$. Since $w\le w_t$, the claim follows from Proposition~\ref{prop:smooth}.
+
+\emph{Neighbours.} Let $\xi>0$. Choose $v>0$ with $\Phi(v)\le h_d+\frac\xi3$, and then $\kappa>0$ with $\kappa C_v\le\frac\xi3$. Any smaller $\kappa$ will also do. If $|S\setminus B|\le\kappa D$, then $B$ arises from $S$ by removing at most $\kappa D$ facets and adding as many, so $\log w(B)\le\log w_v(B)\le\log w_v(S)+\kappa DC_v$. By Proposition~\ref{prop:smooth}, with $\U$-probability tending to one,
+\begin{equation}\label{eq:up}
+ \log w(B)\le(h_d+\xi)D\quad\text{for all hypertrees $B$ with }|S\setminus B|\le\kappa D .
+\end{equation}
+Now choose $t\in(0,1)$ with $q(t)\le\xi$ and $t^\kappa(1+a)\le e^{-1}$. By Proposition~\ref{prop:smooth} and $\Phi(t)\ge h_d$, with $\U$-probability tending to one
+\begin{equation}\label{eq:down}
+ \log w_t(S)\ge(h_d-\xi)D .
+\end{equation}
+Let $S$ satisfy \eqref{eq:up} and \eqref{eq:down}. Consider the sum $\sum_{k\le\kappa D}\sum_BK_k(S,B)w(B)$. If $K_k(S,B)\ne0$, then $|S\setminus B|\le k\le\kappa D$. By Lemma~\ref{lem:completion} and since $w_t(S)\ge1$, the sum is at least $w_t(S)-e^{-D}\ge\frac12e^{(h_d-\xi)D}$. The terms with $\log w(B)\le(h_d-3\xi)D$ contribute at most $e^{(h_d-3\xi)D}e^{qD}\le e^{(h_d-2\xi)D}$. Let $\mathcal B$ be the set of hypertrees with $(h_d-3\xi)D<\log w(B)\le(h_d+\xi)D$. For large $n$
+\begin{equation}\label{eq:B}
+ \sum_{B\in\mathcal B,\ |S\setminus B|\le\kappa D}K(S,B)\,w(B)\ge\tfrac14e^{(h_d-\xi)D} .
+\end{equation}
+In particular there is a $B\in\mathcal B$ with $|S\setminus B|\le\kappa D$. With \eqref{eq:up} this proves the last statement of the theorem.
+
+\emph{The probability of $\mathcal B$.} Let $T$ be the number of hypertrees. For large $n$ at least half of them satisfy \eqref{eq:up} and \eqref{eq:down}. Sum \eqref{eq:B} over these $S$ and use the bound for $\sum_SK(S,B)$ in Lemma~\ref{lem:completion}:
+\[
+ \tfrac T8e^{(h_d-\xi)D}\le\sum_{B\in\mathcal B}w(B)\sum_SK(S,B)\le|\mathcal B|\,e^{(h_d+\xi)D}e^{\xi D} .
+\]
+So $\U(\mathcal B)\ge\frac18e^{-3\xi D}$. With $3\xi<\varepsilon$ this is the second claim.
+
+\emph{The bound $h_d\le I_a-g$.} If $h_d>I_a-g$, then for small $\varepsilon$ the event $|X-h_dD|<\varepsilon D$ would have probability at most $e^{-cD}$ with a fixed $c>0$ by Theorem~\ref{thm:gap}. This event contains the corresponding events for smaller $\varepsilon$, whose probabilities are at least $e^{-\varepsilon'D}$ for every $\varepsilon'>0$, a contradiction. By Proposition~\ref{prop:smooth} $h_d\ge0$.
+\end{proof}
+
+By \eqref{eq:godsil} the constant $h_d$ can also be computed from the matchings which cover almost all ridges, in graphs with the local limit $\T'$. This is how the table was obtained, with the recursion for $\pi_v$ on random graphs with the local limits $\T'$ and $\T$.
+
+\section{Questions and status}
+
+What is the typical order of the group under the uniform measure, and is it $\exp(\frac12(h_d+o(1))D)$? Is $h_d>0$? Is $\log P/D$ close to $L_d$ for a typical hypertree with the law $\W$? By Section~\ref{sec:smooth} and Theorem~\ref{thm:main}(ii) it is typically between $\frac12L_d-o(1)$ and $L_d+o(1)$.
+
+\paragraph{Status.} AI systems developed, wrote and reviewed this work under Sinity's direction. No human has reviewed it independently. The proofs are written proofs and have not been formalized. Theorems~\ref{thm:gap} and~\ref{thm:edge} use the count and the local limit in \cite{uniform}, which also has not been reviewed independently. Theorem~\ref{thm:main} uses from there only the concentration inequality, for part (ii). Part (ii) also uses the local limit of \cite{Mes1}.
+
+Two programs accompany the paper. The first one checks Lemma~\ref{lem:completion} exactly for all $46620$ hypertrees with $d=2$, $n=6$, with some choices of $S$ and $t$, and computes the estimates of $h_d$ and $L_d$ in the table. The second one computes the estimates of $L_d$ again and counts the matchings in Proposition~\ref{prop:example} for $N\le18$. The proofs do not use them. The smoothing by partial matchings and the limit of the smoothed count are known methods, see \cite{BLS,MP}. In literature searches on 27 and 28 December 2026 we found no earlier limit for the permanent itself and no earlier comparison of the torsion under the two measures. The searches were not exhaustive.
+
+This paper replaces the preprints \emph{The torsion of uniform hypertrees} and \emph{The permanent of a random 1-out complex} of 28 December 2026.
+
+\begin{thebibliography}{99}\small
+\bibitem{BLS} C. Bordenave, M. Lelarge and J. Salez, Matchings on infinite graphs, \emph{Probab.\ Theory Related Fields} 157 (2013), 183--208, \arx{1102.0712}.
+\bibitem{Godsil} C. D. Godsil, Matchings and walks in graphs, \emph{J. Graph Theory} 5 (1981), 285--297.
+\bibitem{KLNP} M. Kahle, F. H. Lutz, A. Newman and K. Parsons, Cohen--Lenstra heuristics for torsion in homology of random complexes, \emph{Exp.\ Math.}\ 29 (2020), \arx{1710.05683}.
+\bibitem{Kalai} G. Kalai, Enumeration of $\mathbb Q$-acyclic simplicial complexes, \emph{Israel J. Math.}\ 45 (1983), 337--351.
+\bibitem{LPphase} N. Linial and Y. Peled, On the phase transition in random simplicial complexes, \emph{Ann.\ of Math.}\ 184 (2016), 745--773, \arx{1410.1281}.
+\bibitem{LP} N. Linial and Y. Peled, Enumeration and randomized constructions of hypertrees, \emph{Random Structures Algorithms} 55 (2019), 677--695, \arx{1801.02423}.
+\bibitem{Lyons} R. Lyons, Random complexes and $\ell^2$-Betti numbers, \emph{J. Topol.\ Anal.}\ 1 (2009), 153--175, \arx{0811.2933}.
+\bibitem{Mes1} A. M\'esz\'aros, The local weak limit of $k$-dimensional hypertrees, \emph{Trans.\ Amer.\ Math.\ Soc.}\ 375 (2022), 6127--6154, \arx{2101.11504}.
+\bibitem{Mes2} A. M\'esz\'aros, The homology torsion growth of determinantal hypertrees, \emph{Math.\ Ann.}\ 395 (2026), article 56, \arx{2506.14694}.
+\bibitem{MP} A. M\'esz\'aros and Y. Peled, Product approximations for uniform spanning trees and determinantal processes, 2026, \arx{2610.11554}.
+\bibitem{PP} R. Pemantle and Y. Peres, Concentration of Lipschitz functionals of determinantal and other strong Rayleigh measures, \emph{Combin.\ Probab.\ Comput.}\ 23 (2014), 140--160, \arx{1108.0687}.
+\bibitem{uniform} Sinity, Uniform hypertrees and simplicial forests, 28 December 2026, \href{https://github.com/Sinity/hypertrees}{github.com/Sinity/hypertrees}.
+\end{thebibliography}
+\end{document}
