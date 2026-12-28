@@ -1,0 +1,299 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{174862}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Sinity},pdftitle={Cocycles of random 1-out complexes}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Cocycles of random 1-out complexes}
+\fancyhead[R]{\small Sinity}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pois}{\mathrm{Pois}}
+\newcommand{\Pro}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Cocycles of random 1-out complexes\par}
+\medskip
+{\large Sinity}\qquad 28 December 2026\qquad Research preprint
+\end{center}
+\begin{abstract}
+In the random complex $S_d(n,1)$ of Linial and Peled every $(d-1)$-face chooses a $d$-face containing it. For a graph $G$ on $n$ vertices let $\phi_{ij}(G)$ be the proportion of vertices $k\notin\{i,j\}$ for which $i,j,k$ span an even number of edges. Then $\sum_G\prod_{i<j}\phi_{ij}(G)$ is the expected number of $1$-cocycles of $S_2(n,1)$ over $\mathbb F_2$. Linial and Peled asked for a proof that this sum is $2^{o(n^2)}$, which was given by M\'esz\'aros, and thought it conceivable that it is $2^{\Theta(n)}$. We prove this. It follows that the first Betti number of $S_2(n,1)$ over $\mathbb F_2$ is of order $n$ with high probability. The lower bound, of order $n^{d-1}$ for the Betti number in degree $d-1$, is true in all dimensions $d\ge2$ and over all fields simultaneously. We also show in all dimensions that the rank of the boundary matrix over every field differs by a constant proportion from its maximum only with probability $e^{-\omega(n^d)}$, for $S_d(n,1)$ and for determinantal hypertrees. So the expected number of cocycles with values in a fixed finite abelian group is $e^{o(n^d)}$, which M\'esz\'aros proved for $d=2$.
+\end{abstract}
+
+\section{Results}
+
+Fix $d\ge2$. The $d$-subsets of $[n]=\{1,\dots,n\}$ are called \emph{ridges} and the $(d+1)$-subsets \emph{facets}. Put
+\[
+ a=d+1,\quad b=n-d,\quad D=\binom nd,\quad M=\binom na=\frac{bD}a,\quad s=\binom{n-1}d=\frac{bD}n .
+\]
+A set $X$ of facets is identified with the complex which consists of $X$ and all faces of dimension at most $d-1$. In the random 1-out complex $S=S_d(n,1)$ of Linial and Peled \cite{LP} every ridge chooses one of the $b$ facets containing it, uniformly and independently, and $S$ is the set of all chosen facets. With high probability (w.h.p.) means with probability tending to $1$ as $n\to\infty$.
+
+Let $d=2$. We consider graphs $G$ with vertex set $[n]$. A graph is a $1$-cocycle over $\mathbb F_2$ of a complex $X$ if every triangle in $X$ contains an even number of its edges. Let
+\[
+ \phi_{ij}(G)=\frac1{n-2}\bigl|\{k\notin\{i,j\}: i,j,k\text{ span an even number of edges of }G\}\bigr| .
+\]
+This is the probability that the choice of the edge $ij$ does not prevent $G$ from being a cocycle. So
+\begin{equation}\label{eq:sum}
+ \sum_G\prod_{i<j}\phi_{ij}(G)=\mathbb E|Z^1(S;\mathbb F_2)|=2^{n-1}\,\mathbb E\,2^{\beta_1(S;\mathbb F_2)},
+\end{equation}
+where $\beta_1$ is the Betti number, since there are $2^{n-1}$ coboundaries, the cuts. Linial and Peled \cite[Section~5]{LP} asked for the bound $2^{o(n^2)}$ and suggested that a linear exponent might hold. M\'esz\'aros \cite[Section~5]{Me1} proved the first bound.
+
+\begin{theorem}\label{thm:sum}
+There is a constant $C$ such that for all $n\ge3$
+\[
+ 2^{n-1}\le\sum_G\prod_{i<j}\phi_{ij}(G)\le2^{Cn}.
+\]
+\end{theorem}
+
+The lower bound is trivial, as cuts have weight $1$. The next theorem implies that the sum is also larger than the number of cuts by an exponential factor.
+
+\begin{theorem}\label{thm:lower}
+Let $d\ge2$ and $\varepsilon>0$. W.h.p.\ $\beta_{d-1}(S_d(n,1);K)\ge\bigl(\frac d2e^{-2d}-\varepsilon\bigr)\frac Dn$ for all fields $K$ simultaneously.
+\end{theorem}
+
+\begin{corollary}\label{cor:theta}
+There are constants $0<c_1<c_2$ such that w.h.p.\ $c_1n\le\beta_1(S_2(n,1);\mathbb F_2)\le c_2n$.
+\end{corollary}
+\begin{proof}
+The lower bound is Theorem~\ref{thm:lower}. By \eqref{eq:sum} and Theorem~\ref{thm:sum} $\mathbb E\,2^{\beta_1}\le2^{Cn}$, and Markov's inequality gives the upper bound.
+\end{proof}
+
+For the next result let $T=T_d(n)$ be the determinantal hypertree. This is the random set $T$ of $s$ facets with
+\[
+ \Pr(T=X)=n^{-\binom{n-2}d}\,|H_{d-1}(X;\mathbb Z)|^2,
+\]
+if $H_{d-1}(X;\mathbb Q)=0$, and $\Pr(T=X)=0$ otherwise \cite{Ka,Ly}. For a set $X$ of facets let $r_K(X)$ be the rank of its boundary matrix over $K$. Its rows are the ridges, its columns are the elements of $X$.
+
+\begin{theorem}\label{thm:fields}
+Let $d\ge2$ and let $X$ be $S_d(n,1)$ or $T_d(n)$. For all $\varepsilon,A>0$ and $n\ge n_0(d,\varepsilon,A)$
+\[
+ \Pr\Bigl(\min_Kr_K(X)\le(1-\varepsilon)D\Bigr)\le e^{-AD},
+\]
+where $K$ runs through all fields. For every finite abelian group $G$ we have $\mathbb E|Z^{d-1}(X;G)|=e^{o(D)}$.
+\end{theorem}
+
+The rank is at most $s=(1-\frac dn)D$. As $\beta_{d-1}(X;K)=s-r_K(X)$ and $\beta_d(X;K)=|X|-r_K(X)$, w.h.p.\ both Betti numbers are $o(n^d)$ over all fields simultaneously. Linial and Peled \cite[Theorem~1.8]{LP} proved the rational top Betti bound for $S_d(n,1)$ and asked about $\mathbb F_2$. For $d=2$ see M\'esz\'aros \cite[Section~5]{Me1} for the binary case and \cite[Theorems~1 and 4]{Me2} for the finite abelian group estimates in both models.
+
+In fact these last estimates imply even the simultaneous rank tail in dimension two. For a fixed prime $p$, apply them with $G=(\mathbb F_p)^k$. The cocycle count is $p^{k(D-r_{\mathbb F_p})}$, so Markov's inequality gives an arbitrarily large exponential rate for a given linear deficit by taking $k$ large but fixed. Only finitely many primes are needed, since $(r_{\mathbb Q}-r_{\mathbb F_p})\log p\le D\log(a)/2$ by \cite[Section~2]{Tr}, and any rational deficit persists modulo two. Our proof gives Theorem~\ref{thm:fields} also in dimensions $d\ge3$, using a matching estimate in place of dense graph limits. Theorem~\ref{thm:sum} sharpens the exponent for binary cocycles of the 1-out model in dimension two.
+
+For odd primes and determinantal hypertrees of dimension two, Jung \cite{Ju} has much more precise results. The two models differ in the exact size of the cohomology. For determinantal hypertrees with $d=2$ the dimension of $H^1$ over $\mathbb F_2$ has a limiting distribution \cite{Bi}. For $S_2(n,1)$ it is of order $n$ by Corollary~\ref{cor:theta}, although M\'esz\'aros and Peled \cite{MP} have shown that one can couple them such that the expected size of their symmetric difference is $o(n^2)$.
+
+The proof of Theorem~\ref{thm:sum} follows the scheme of \cite{Me1,Ju}: graphs which are far from random and far from cuts contribute very little. We give an elementary proof, and add estimates for graphs close to a random graph and close to a cut that lose only a factor $e^{O(n)}$.
+
+\section{A larger weight}
+
+In Sections 2 to 5 we have $d=2$, and we prove the upper bound in Theorem~\ref{thm:sum}. We may assume that $n$ is large. We describe $G$ by the symmetric matrix $\Gamma=(\Gamma_{ij})$ with $\Gamma_{ii}=1$ and, for $i\ne j$, $\Gamma_{ij}=-1$ if $ij$ is an edge, $\Gamma_{ij}=1$ otherwise. Let
+\[
+ W(\Gamma)=\prod_{i<j}\frac{1+\Gamma_{ij}(\Gamma^2)_{ij}/n}2 .
+\]
+The number of $k\in[n]$ with $\Gamma_{ik}\Gamma_{jk}=\Gamma_{ij}$ is $\frac12(n+\Gamma_{ij}(\Gamma^2)_{ij})$. The equality of signs holds for $k=i$ and $k=j$, and for other $k$ it means that $i,j,k$ span an even number of edges. So the factor of $W$ at $ij$ is $((n-2)\phi_{ij}+2)/n\ge\phi_{ij}$, and it suffices to bound $\sum_\Gamma W(\Gamma)$. If $q_{ij}=q_{ij}(\Gamma)$ is the proportion of the $k\in[n]$ with $\Gamma_{ik}\ne\Gamma_{jk}$, we have
+\begin{equation}\label{eq:W}
+ W(\Gamma)=\prod_{ij\text{ edge}}q_{ij}\prod_{ij\text{ no edge}}(1-q_{ij}).
+\end{equation}
+
+If $E$ is a diagonal matrix with entries $\pm1$, we say that $E\Gamma E$ arises from $\Gamma$ by \emph{switching}. Then $W(E\Gamma E)=W(\Gamma)$. The graphs that arise from a graph by switching are its symmetric differences with cuts, and there are $2^{n-1}$ of them.
+
+Put $A=\Gamma-I$, $\delta=\frac1{100}$ and $\rho=10^{-10}$. We divide the graphs into three classes:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(a)] $\|A\|\le\delta n$, where $\|\cdot\|$ is the operator norm;
+\item[(b)] a graph with at most $\rho n^2$ edges arises by switching;
+\item[(c)] all others.
+\end{itemize}
+
+\section{Graphs in class (c)}
+
+\begin{lemma}\label{lem:idem}
+There is a constant $\gamma>0$ such that for large $n$ all graphs in class (c) satisfy $\|\Gamma-\frac1n\Gamma^2\|\ge\gamma n$.
+\end{lemma}
+\begin{proof}
+Otherwise there are graphs in class (c) with $n\to\infty$ and $\|\Gamma-\frac1n\Gamma^2\|=o(n)$. Let $\mu_1,\dots,\mu_n$ be the eigenvalues of $\frac1n\Gamma$. Then $\mu_i-\mu_i^2=o(1)$ uniformly in $i$, and $\sum\mu_i^2=1$, because all entries of $\Gamma$ are $\pm1$. As $\|\Gamma\|\ge\|A\|-1\ge\frac\delta2n$, there is an $i$ with $|\mu_i|\ge\frac\delta2$, so $\mu_i=1-o(1)$. Let $x$ be a corresponding unit vector. Then $\|\Gamma-nxx^t\|_F=o(n)$ for the Frobenius norm. If the signs of $\Gamma_{ij}$ and $x_ix_j$ are different or $x_ix_j=0$, then $|\Gamma_{ij}-nx_ix_j|\ge1$. So there are $o(n^2)$ such pairs. Switching with the signs of the $x_i$ gives a graph with $o(n^2)$ edges, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:c}
+The sum of $W(\Gamma)$ over class (c) is $e^{-\Omega(n^2)}$.
+\end{lemma}
+\begin{proof}
+Let $0<\xi<1$. There is a set $\mathcal N$ of $e^{O_\xi(n)}$ symmetric matrices with entries in $[-1,1]$ and ones on the diagonal such that for every $\Gamma$ there is a $\Theta\in\mathcal N$ with $\|\frac1n\Gamma^2-\Theta\|_F\le\xi n$. To see this, note that $\frac1{n^2}\Gamma^2$ is positive semidefinite with trace $1$. If we omit the eigenvalues smaller than $\xi^2/9$, the error in the Frobenius norm is at most $\frac\xi3$. There are at most $9/\xi^2$ others. We approximate these eigenvalues and corresponding orthonormal eigenvectors by elements of finite nets, of size $e^{O_\xi(n)}$ for the vectors, with a total error of at most $\frac\xi3$. We multiply by $n$, replace entries outside $[-1,1]$ by the nearest element of this interval and the diagonal entries by $1$. This does not increase the distance to $\frac1n\Gamma^2$.
+
+Let $0<\alpha\le\frac12$. For $\Theta\in\mathcal N$ let $\Pr_\Theta$ be the distribution of a random graph $\Gamma$ with independent entries $\Gamma_{ij}$, $i<j$, whose mean values are $(1-\alpha)\Theta_{ij}$. Let $\Gamma$ be a graph and $\|\frac1n\Gamma^2-\Theta\|_F\le\xi n$. We compare the factors
+\[
+ p=\tfrac12\bigl(1+\tfrac1n\Gamma_{ij}(\Gamma^2)_{ij}\bigr),\qquad p'=\tfrac12\bigl(1+(1-\alpha)\Gamma_{ij}\Theta_{ij}\bigr)
+\]
+of $W(\Gamma)$ and $\Pr_\Theta(\Gamma)$. We have $p'\ge\frac\alpha2$ and $(1-\alpha)p\le p'+\frac12|\frac1n(\Gamma^2)_{ij}-\Theta_{ij}|$. So $\log(p/p')\le2\alpha+\frac1\alpha|\frac1n(\Gamma^2)_{ij}-\Theta_{ij}|$. By the inequality of Cauchy and Schwarz the sum over $i<j$ is at most $(\alpha+\frac\xi{2\alpha})n^2$, hence
+\[
+ W(\Gamma)\le\exp\Bigl(\bigl(\alpha+\tfrac\xi{2\alpha}\bigr)n^2\Bigr)\Pr\nolimits_\Theta(\Gamma).
+\]
+Let $\Gamma$ also belong to class (c). The mean value $\mathbb E_\Theta$ of the random matrix is $(1-\alpha)\Theta+\alpha I$, and $\|\Theta-I\|\le n$. By Lemma~\ref{lem:idem}
+\[
+ \|\Gamma-\mathbb E_\Theta\|\ge\|\Gamma-\tfrac1n\Gamma^2\|-\|\tfrac1n\Gamma^2-\Theta\|-\alpha\|\Theta-I\|\ge(\gamma-\xi-\alpha)n\ge\tfrac\gamma2n ,
+\]
+if $\xi+\alpha\le\frac\gamma2$. The probability of this event with respect to $\Pr_\Theta$ is at most $2\cdot9^ne^{-\gamma^2n^2/64}$. In fact, for a fixed unit vector $x$ the number $x^t(\Gamma-\mathbb E_\Theta)x$ is a sum of independent variables with mean zero, which lie in intervals of lengths $4|x_ix_j|$, $i<j$. The sum of the squares of these lengths is at most $8$. By Hoeffding's inequality the probability that the absolute value is at least $\frac\gamma4n$ is at most $2e^{-\gamma^2n^2/64}$. There is a $\frac14$-net of the unit sphere with at most $9^n$ elements, and the norm of a symmetric matrix is at most twice the maximum over this net.
+
+So the sum of $W$ over class (c) is at most
+\[
+ |\mathcal N|\cdot2\cdot9^n\exp\Bigl(\bigl(\alpha+\tfrac\xi{2\alpha}-\tfrac{\gamma^2}{64}\bigr)n^2\Bigr).
+\]
+First choose $\alpha$ and then $\xi$ small enough.
+\end{proof}
+
+\section{Graphs in class (a)}
+
+\begin{lemma}\label{lem:a}
+The sum of $W(\Gamma)$ over class (a) is $e^{O(n)}$.
+\end{lemma}
+\begin{proof}
+Let $\Gamma$ be uniformly distributed on all graphs, and let $\mathcal A$ be the event $\|A\|\le\delta n$. The sum in question is
+\[
+ \mathbb E\Bigl[\mathbf 1_{\mathcal A}\prod_{i<j}\bigl(1+\tfrac1n\Gamma_{ij}(\Gamma^2)_{ij}\bigr)\Bigr]
+ \le\mathbb E\Bigl[\mathbf 1_{\mathcal A}\exp\Bigl(\frac1n\sum_{i<j}\Gamma_{ij}(\Gamma^2)_{ij}\Bigr)\Bigr].
+\]
+Since $\Gamma=I+A$ and $\operatorname{tr}A=0$, $\operatorname{tr}A^2=n(n-1)$, the exponent is
+\[
+ \frac{\operatorname{tr}\Gamma^3-n^2}{2n}=n-1+\frac{\operatorname{tr}A^3}{2n}=n-1+\frac3n\sum_{i<j<k}A_{ij}A_{jk}A_{ki}.
+\]
+We colour the vertices independently and uniformly with three colours. The three vertices of a triangle have different colours with probability $\frac29$. So the last term is the mean value over all colourings of $\frac cn\sum'A_{ij}A_{jk}A_{ki}$, where $c=\frac{27}2$ and $\sum'$ is the sum over all triangles with three different colours. By Jensen's inequality it suffices to show for each fixed colouring that
+\[
+ \mathbb E\Bigl[\mathbf 1_{\mathcal A}\exp\Bigl(\frac cn\sum\nolimits'A_{ij}A_{jk}A_{ki}\Bigr)\Bigr]\le e^{c^2n}.
+\]
+Let $V_1,V_2,V_3$ be the colour classes, and $X,Y,Z$ the submatrices of $A$ with index sets $V_1\times V_2$, $V_1\times V_3$, $V_2\times V_3$. They are independent and have independent uniform entries $\pm1$. The sum is $\sum_{j,k}Z_{jk}(X^tY)_{jk}$. The event $\mathcal A$ implies $\|X\|\le\delta n$, and we replace it by this larger event. As $\cosh x\le e^{x^2/2}$, the mean value over $Z$ is at most $\exp\bigl(\frac{c^2}{2n^2}\|X^tY\|_F^2\bigr)$. The columns $v$ of $Y$ are independent. For each of them we take a vector $g$ of independent standard normal variables and obtain
+\[
+ \mathbb E_v\exp\Bigl(\frac{c^2}{2n^2}|X^tv|^2\Bigr)=\mathbb E_g\mathbb E_v\exp\Bigl(\frac cn\,v^tXg\Bigr)
+ \le\mathbb E_g\exp\Bigl(\frac{c^2}{2n^2}|Xg|^2\Bigr)=\det\Bigl(I-\frac{c^2}{n^2}X^tX\Bigr)^{-1/2}.
+\]
+The eigenvalues of $\frac{c^2}{n^2}X^tX$ are at most $c^2\delta^2<\frac12$, and their sum is $\frac{c^2}{n^2}\|X\|_F^2\le c^2$. Since $-\log(1-t)\le2t$ for $0\le t\le\frac12$, the last expression is at most $e^{c^2}$. There are at most $n$ columns.
+\end{proof}
+
+\section{Graphs in class (b)}
+
+\begin{lemma}\label{lem:b}
+The sum of $W(\Gamma)$ over class (b) is $e^{O(n)}$.
+\end{lemma}
+\begin{proof}
+In every class of graphs with respect to switching choose one with the smallest number $m$ of edges. As $W$ is invariant, the sum is at most $2^{n-1}$ times the sum over all chosen graphs with $m\le\rho n^2$. Let $G$ be such a graph with degrees $d_1,\dots,d_n$. Then $d_i\le\frac{n-1}2$, since otherwise switching at $i$ would give fewer edges. Let $\eta=10^{-3}$, let $H$ be the set of all $i$ with $d_i>\eta n$, $h=|H|$, and let $L$ be the set of the other vertices. Then
+\begin{equation}\label{eq:h}
+ h\le\frac{2m}{\eta n}\le2\cdot10^{-7}n,\qquad h^2\le\frac{4m^2}{\eta^2n^2}\le\frac{4\rho}{\eta^2}m=4\cdot10^{-4}m .
+\end{equation}
+Let $\ell$, $t$, $u$ be the numbers of edges inside $L$, between $L$ and $H$, and inside $H$. So $m=\ell+t+u$ and $u\le\frac{h^2}2$. We fix the numbers $d_1,\dots,d_n$, $\ell$, $t$, $u$ and estimate the sum of $W$ over all these graphs with the help of \eqref{eq:W}.
+
+For pairs inside $H$ we use that the factors are at most $1$. There are at most $2^{h^2/2}$ possibilities for the edges inside $H$. For $i\in H$ and $j\in L$ the set of all $k$ with $\Gamma_{ik}\ne\Gamma_{jk}$ is the symmetric difference of the neighbourhoods of $i$ and $j$. So $|q_{ij}-\frac{d_i}n|\le\frac{d_j}n$, and the factor of $ij$ is at most $\frac{d_i+d_j}n$ for an edge and at most $1-\frac{d_i-d_j}n$ otherwise. The sum of both bounds is $1+\frac{2d_j}n$. Hence the sum over all possibilities for the edges between $H$ and $L$ of the product of these bounds is at most
+\[
+ \prod_{i\in H,\,j\in L}\Bigl(1+\frac{2d_j}n\Bigr)\le e^{4hm/n}.
+\]
+
+Now we fix also the edges between $H$ and $L$ and sum over the graphs on $L$. This fixes the degrees $d_i'$ for $i\in L$ in the graph on $L$, and the number $a_{ij}$ of all $v\in H$ with $\Gamma_{iv}\ne\Gamma_{jv}$ for $i,j\in L$. Let
+\[
+ p_{ij}=\frac{a_{ij}+d_i'+d_j'}n\qquad(i,j\in L).
+\]
+Then $q_{ij}\le p_{ij}\le\frac hn+2\eta<\frac12$, and $p_{ij}-q_{ij}$ is $\frac2n$ times the number of common neighbours of $i$ and $j$ in $L$. So
+\[
+ \sum_{i<j}(p_{ij}-q_{ij})=\frac2n\sum_{v\in L}\binom{d_v'}2\le\eta\sum_{v\in L}d_v'=2\eta\ell .
+\]
+It follows that the product of the factors for the pairs in $L$ is at most
+\[
+ e^{4\eta\ell}\prod_{ij\text{ edge}}p_{ij}\prod_{ij\text{ no edge}}(1-p_{ij}),
+\]
+because $\frac{1-q}{1-p}=1+\frac{p-q}{1-p}\le e^{2(p-q)}$. The numbers $p_{ij}$ are fixed. Let $Z$ count the edges in the independent random graph on $L$ with these edge probabilities. Dropping the degree restrictions after the comparison, the sum of the products of Bernoulli factors is at most $\Pr(Z=\ell)$. This is bounded by $2^\ell\E[2^{-Z}]$, equal to
+\[
+ 2^\ell\prod_{i<j}\Bigl(1-\frac{p_{ij}}2\Bigr)\le\exp\Bigl(\ell\log2-\frac12\sum_{i<j}p_{ij}\Bigr).
+\]
+Finally $\sum_{i<j}(d_i'+d_j')=2(|L|-1)\ell$, and for $v\in H$ with $t_v$ neighbours in $L$ there are $t_v(|L|-t_v)\ge t_v(\frac n2-h)$ pairs $i,j$ which contribute to $a_{ij}$. So
+\[
+ \sum_{i<j}p_{ij}\ge\frac{2(|L|-1)}n\ell+\Bigl(\frac12-\frac hn\Bigr)t .
+\]
+Altogether the logarithm of the sum of $W$ over all graphs with the given numbers is at most
+\[
+ \Bigl(\log2+4\eta-\frac{|L|-1}n\Bigr)\ell-\Bigl(\frac14-\frac h{2n}\Bigr)t+\frac{4hm}n+\frac{h^2}2\log2 .
+\]
+By \eqref{eq:h} and $u\le2\cdot10^{-4}m$ this is at most $-\frac m5$ for large $n$.
+
+There are at most $n^6$ possibilities for $(\ell,t,u)$. Since $2m=\sum d_i$, we have $e^{-m/5}=\prod e^{-d_i/10}$. The sum of this over all $(d_1,\dots,d_n)$ is at most $(1-e^{-1/10})^{-n}$. So the sum over class (b) is at most $2^{n-1}n^6(1-e^{-1/10})^{-n}=e^{O(n)}$.
+\end{proof}
+
+Lemmas \ref{lem:c}, \ref{lem:a} and \ref{lem:b} prove Theorem~\ref{thm:sum}.
+
+\section{Isolated pairs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+Consider a facet $f\subset\{2,\dots,n\}$ and two different ridges $R,R'\subset f$. We call $\{R,R'\}$ an \emph{isolated pair} if $R$ and $R'$ choose $f$, no other ridge chooses $f$, and no chosen facet other than $f$ contains $R$ or $R'$. The probability of this event is
+\[
+ P=\frac1{b^2}\Bigl(1-\frac1b\Bigr)^{d-1+2(d-1)(b-1)}\Bigl(1-\frac2b\Bigr)^{b-1}\sim\frac{e^{-2d}}{n^2}.
+\]
+In fact, the $d-1$ other ridges in $f$ must not choose $f$. For each of the $b-1$ vertices $v\notin f$, the facets $R\cup\{v\}$ and $R'\cup\{v\}$ must not be chosen by their other ridges. The ridge $(R\cap R')\cup\{v\}$ belongs to both facets, so it must avoid two choices, and the $2(d-1)$ others must avoid one. The expected number of isolated pairs is
+\[
+ \binom{n-1}{d+1}\binom{d+1}2P\sim\frac d2e^{-2d}\,\frac Dn .
+\]
+
+We estimate the variance. Two different events for pairs with a common ridge exclude each other, because this ridge chooses only one facet $f$, and $f$ is chosen by exactly two ridges. For two pairs $\{R_1,R_1'\}$, $\{R_2,R_2'\}$ without a common ridge the probability of both events is at most $b^{-4}$. If a ridge of the first pair is contained in a common facet with a ridge of the second pair, we use only this. For each pair there are $O(n^2)$ such second pairs, so together they contribute $O(n^{d+1}n^2n^{-4})=O(n^{d-1})$. In the other cases the choices of $R_1,R_1',R_2,R_2'$ are different from all choices for which there is a restriction in the other event. Only those ridges are restricted in both events which are contained in a facet with a ridge of each pair. There are at most $16$ of them, because two ridges which are not in a common facet have at most four common neighbours in this sense. Each restriction excludes at most two of $b$ choices. So the probability of both events is at most $(1-\frac2b)^{-16}P^2$. Consequently the variance is $O(n^{d-1})$ plus $O(\frac1n)$ times the square of the mean value. As the mean value is of order $n^{d-1}$, the number of isolated pairs is w.h.p.\ at least $(\frac d2e^{-2d}-\varepsilon)\frac Dn$ by Chebyshev's inequality.
+
+For every isolated pair $\{R,R'\}$ with facet $f$ let $\psi$ be the cochain with values in $K$ that has the values $\pm1$ at $R$ and $R'$ and $0$ elsewhere, with signs such that $\psi(\partial f)=0$. No other facet of $S$ contains $R$ or $R'$. So $\psi$ is a cocycle on $S$. Different isolated pairs have no common ridge. We claim that these cocycles are linearly independent modulo coboundaries. Suppose that a linear combination $\psi$ of them is a coboundary. It is zero on all ridges that contain the vertex $1$. If $e$ is any other ridge, then $\psi(\partial(e\cup\{1\}))=0$ since $\psi$ is a coboundary on the full lower skeleton and $\partial^2=0$, whether or not $e\cup\{1\}$ was chosen. All ridges of $e\cup\{1\}$ except $e$ contain $1$. So $\psi(e)=0$. Hence $\psi=0$, and all coefficients are zero. This shows $\dim H^{d-1}(S;K)\geq(\frac d2e^{-2d}-\varepsilon)\frac Dn$ for all $K$ simultaneously.
+\end{proof}
+
+\section{All dimensions and all fields}
+
+For a set $X$ of facets let $\nu(X)$ be the largest size of a subset of $X$ whose elements can be matched to different ridges contained in them. Then $r_K(X)\le\nu(X)$ for every $K$. We use the following theorem \cite[Theorem~3]{Tr}. For all $\varepsilon,A>0$ and large $n$ a uniformly random set $X$ of $m\le D$ facets satisfies
+\begin{equation}\label{eq:uniform}
+ \Pr\bigl(\nu(X)-\min_Kr_K(X)\ge\varepsilon D\bigr)\le e^{-AD}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fields}]
+\emph{1-out complexes.} Let $X$ be a set of $m$ facets. If $S=X$, there are different ridges which choose the elements of $X$. So $\nu(X)=m$, and $\Pr(S=X)\le(\frac ab)^m$, because there are at most $a^m$ possibilities for these ridges. For $m\ge1$ we have
+\[
+ \binom Mm\Bigl(\frac ab\Bigr)^m\le\Bigl(\frac{eMa}{mb}\Bigr)^m=\Bigl(\frac{eD}m\Bigr)^m\le e^D .
+\]
+So the probability that $|S|=m$ and $S$ has some property is at most $e^D$ times the probability of this property for a uniformly random set of $m$ facets. By \eqref{eq:uniform}, with $A+3$ instead of $A$, and summation over $m\le D$ we obtain $\Pr(|S|-\min_Kr_K(S)\ge\frac\varepsilon2D)\le e^{-(A+1)D}$.
+
+It remains to show that $|S|\le(1-\frac\varepsilon2)D$ has probability at most $e^{-(A+1)D}$. If a facet is chosen by $j\ge1$ ridges, we can form $\lfloor\frac j2\rfloor\ge\frac{j-1}2$ disjoint pairs of them. So in this event there are $k=\lceil\frac\varepsilon4D\rceil$ disjoint pairs of ridges such that the ridges of each pair choose the same facet. This facet is the union of the pair. There are $M\binom a2$ pairs of ridges whose union is a facet. So the probability is at most
+\[
+ \binom{M\binom a2}kb^{-2k}\le\Bigl(\frac{eMa^2}{2kb^2}\Bigr)^k\le\Bigl(\frac{2ea}{\varepsilon b}\Bigr)^k .
+\]
+For large $n$ this is less than $e^{-(A+1)D}$.
+
+\emph{Determinantal hypertrees.} Let $X$ be a set of $s$ facets with $H_{d-1}(X;\mathbb Q)=0$. Then $r_{\mathbb Q}(X)=\nu(X)=s$. By Kalai \cite{Ka} $|H_{d-1}(X;\mathbb Z)|$ is the absolute value of the determinant of the submatrix of the boundary matrix whose rows are the $s$ ridges that do not contain the vertex $1$. By Hadamard's inequality it is at most $a^{s/2}$. As $\binom{n-2}d=s-\binom{n-2}{d-1}\geq s-\frac{d}{n-1}s$, we get
+\[
+ \Pr(T=X)\le a^sn^{-\binom{n-2}d}\le\Bigl(\frac an\Bigr)^se^{o(D)} .
+\]
+There are at most $(\frac{eM}s)^s=(\frac{en}a)^s$ sets of $s$ facets. So probabilities for $T$ are at most $e^{s+o(D)}$ times those for a uniformly random set of $s$ facets. The assertion follows from \eqref{eq:uniform}, since $D-s=\frac dnD$.
+
+\emph{Finite abelian groups.} Let $G$ be the direct sum of cyclic groups of prime power order $p_i^{e_i}$. By the Smith normal form of the boundary matrix, $|Z^{d-1}(X;\mathbb Z/p^e)|\le p^{e(D-r_{\mathbb F_p}(X))}$, because the invariant factors that are not divisible by $p$ admit only the solution zero. So $|Z^{d-1}(X;G)|\le|G|^{D-\min_Kr_K(X)}$. The mean value is at most $|G|^{\varepsilon D}+|G|^De^{-AD}$ for large $n$. We choose $A\ge\log|G|$, and $\varepsilon$ arbitrarily small.
+\end{proof}
+
+\section{Status and questions}
+
+AI systems developed, wrote and reviewed this work under Sinity's direction. No human has reviewed it independently. The verification status is as follows.
+\begin{center}\small
+\begin{tabular}{ll}\toprule
+Statements & Verification\\\midrule
+Theorems~\ref{thm:sum}, \ref{thm:lower}, \ref{thm:fields}, Corollary~\ref{cor:theta}, Lemmas~\ref{lem:idem}--\ref{lem:b} & Written proofs only\\\bottomrule
+\end{tabular}
+\end{center} Theorem~\ref{thm:fields} depends on \cite{Tr}, which has the same status. Theorems \ref{thm:sum} and \ref{thm:lower} do not depend on other results of this kind. A program in the repository verifies \eqref{eq:sum} and the formula for $P$ by enumeration for $d=2$ and $n=4,5$, computes the sum over all graphs for $4\le n\le7$, and samples Betti numbers. We searched the literature on 28 December 2026. The search was not exhaustive. We make no priority claim.
+
+It would be interesting to know whether $\frac1n\beta_1(S_2(n,1);\mathbb F_2)$ converges to a constant, and whether this constant depends on the field. For $d\ge3$ we do not know whether $\beta_{d-1}(S_d(n,1);\mathbb F_2)$ is of order $n^{d-1}$.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
+\bibitem{Ju} J. Jung, Cohen--Lenstra statistics for determinantal 2-hypertrees, 2026, \arx{2612.16909}.
+\bibitem{Ka} G. Kalai, Enumeration of $\mathbb Q$-acyclic simplicial complexes, \emph{Israel J. Math.}\ 45 (1983), 337--351.
+\bibitem{LP} N. Linial and Y. Peled, Enumeration and randomized constructions of hypertrees, \emph{Random Structures Algorithms}\ 55 (2019), 677--695, \arx{1801.02423}.
+\bibitem{Ly} R. Lyons, Random complexes and $\ell^2$-Betti numbers, \emph{J. Topol.\ Anal.}\ 1 (2009), 153--175, \arx{0811.2933}.
+\bibitem{Me1} A. M\'esz\'aros, Bounds on the mod 2 homology of random 2-dimensional determinantal hypertrees, 2024, \arx{2401.13646}.
+\bibitem{Me2} A. M\'esz\'aros, Using dense graph limit theory to count cocycles of random simplicial complexes, 2025, \arx{2509.06559}.
+\bibitem{MP} A. M\'esz\'aros and Y. Peled, Product approximations for uniform spanning trees and determinantal processes, 2026, \arx{2610.11554}.
+\bibitem{Bi} Sinity, The binary homology of determinantal hypertrees, 28 December 2026, \href{https://github.com/Sinity/hypertrees/blob/4e30954fcf0f563738196ac308373942a99b0b87/binary.pdf}{companion preprint}.
+\bibitem{Tr} Sinity, Torsion in sparse random complexes on both sides of the transition, 28 December 2026, \href{https://github.com/Sinity/hypertrees/blob/49143a72617c1f6f1d915abe1379eaee1896dda2/transition.pdf}{companion preprint}.
+\end{thebibliography}
+\end{document}
