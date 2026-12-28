@@ -1,0 +1,261 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{174862}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Sinity},pdftitle={Exchange and exact sampling for collapsible hypertrees}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Exchange and exact sampling for collapsible hypertrees}
+\fancyhead[R]{\small Sinity}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pois}{\mathrm{Pois}}
+\newcommand{\Pro}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Exchange and exact sampling\\[4pt] for collapsible hypertrees\par}
+\medskip
+{\large Sinity}\qquad 28 December 2026\qquad Research preprint
+\end{center}
+\begin{abstract}
+Consider the graph on all $d$-collapsible $d$-dimensional hypertrees with $n$ labelled vertices in which two hypertrees are adjacent if they differ in one facet. Linial and Peled asked whether it is connected. We show this for $d=2$ and for $n\le d+3$. For $d=2$ the diameter is asymptotically equal to the number of facets. For $d\ge3$ we show that one component contains a proportion $e^{-O(n^{d-1}\log n)}$ of all vertices. For the corresponding Markov chain in dimension two we prove an upper bound $e^{(1/2+o(1))s}$ for the relaxation time, where $s$ is the number of facets, and a lower bound of order $s\log n$ for the mixing time. Rapid mixing remains open. By a different method we obtain a uniform random collapsible hypertree exactly, in expected time $\exp(O(n^{d-1/4}(\log n)^{5/4}))$ and polynomial space. A simple rejection method takes time $\exp(O(n^d))$.
+\end{abstract}
+
+\section{Results}
+
+Let $1\le d<n$. We call the $d$-subsets of $[n]$ \emph{ridges} and the $(d+1)$-subsets \emph{facets}, and put
+\[
+ b=n-d,\qquad D=\binom nd,\qquad s=\binom{n-1}d .
+\]
+A \emph{collapsible hypertree} is a set $X$ of $s$ facets which can be removed one after the other such that each facet, when it is removed, contains a ridge which is in no other remaining facet. We only require the removal of the facets, which is $d$-collapsibility. These sets are bases of the simplicial boundary matrix over every field, see Section~\ref{sec:cert}. Let $\mathcal C=\mathcal C_{n,d}$ be the set of all of them, and $C=|\mathcal C|$. An example is the \emph{cone} $K_a$, the set of all facets which contain the vertex $a$. For $d=1$ we have $C=n^{n-2}$ and $\mathcal C$ is the set of spanning trees.
+
+Let $\mathcal G$ be the graph on $\mathcal C$ in which $X$ and $Y$ are adjacent if $|X\setminus Y|=1$. Linial and Peled \cite[Section~5]{LP} suggested to restrict the exchange chain for hypertrees to $\mathcal C$, and wrote that ``we do not even know whether the restricted chain is connected, not to speak of rapid mixing''.
+
+\begin{theorem}\label{thm:connected}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(i)] For $d=2$ and all $n\ge3$ the graph $\mathcal G$ is connected. The distance of $X$ to $K_a$ is $|X\setminus K_a|$. For $n\ge6$ the diameter is at least $s$ and at most $s+2n-6$.
+\item[(ii)] If $n\le d+3$, then $\mathcal G$ is connected with diameter at most $s$, and the distance of $X$ to $K_a$ is $|X\setminus K_a|$.
+\item[(iii)] For all $n$ and $d$ the cones are in the same component of $\mathcal G$, and this component has at least $C\exp(-s\,h(\frac{d+1}n))$ elements, where $h(t)=-t\log t-(1-t)\log(1-t)$.
+\end{itemize}
+\end{theorem}
+
+For fixed $d$ the exponent in (iii) is $O(n^{d-1}\log n)$, whereas $\log C=s\log n-O(s)$. We do not know whether $\mathcal G$ is connected for $d\ge3$ and $n\ge d+4$.
+
+The \emph{exchange chain} on $\mathcal C$ is defined as follows. Given $X$, choose a facet $f\notin X$ uniformly. Over $\mathbb Q$ the boundary of $f$ is a unique linear combination of the boundaries of the facets in $X$. Let $Z\subseteq X\cup\{f\}$ consist of $f$ and the facets which occur in it. Choose $g\in Z$ uniformly. If $X'=X\cup\{f\}\setminus\{g\}$ is collapsible, go to $X'$. Otherwise stay at $X$. The chain is symmetric, since the dependent set $Z$ of $X\cup\{f\}$ is unique. So the uniform distribution on $\mathcal C$ is stationary.
+
+\begin{theorem}\label{thm:mixing}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(i)] For $d=2$ the spectral gap of the exchange chain is at least $e^{-(1/2+o(1))s}$.
+\item[(ii)] Let $d\ge2$ be fixed, and start the chain at a cone. After $\frac s{d+1}(\log n-\omega)$ steps with $\omega\to\infty$, the total variation distance to the uniform distribution on $\mathcal C$ tends to $1$.
+\end{itemize}
+\end{theorem}
+
+The bound in (i) is weak. But it is much better than the trivial estimate by a power of $C=e^{(1+o(1))s\log n}$. The analogous chain on all bases of a matroid is rapidly mixing \cite{ALOV}, which does not say anything about the restricted chain.
+
+\begin{theorem}\label{thm:sampler}
+Let $d\ge2$ be fixed. There is a randomized algorithm which outputs a uniformly random element of $\mathcal C_{n,d}$ after an expected number of
+\[
+ \exp\bigl(O_d(n^{d-1/4}(\log n)^{5/4})\bigr)
+\]
+bit operations, in polynomial space. A deterministic algorithm with the same bounds computes $\log C$ up to an additive error $O_d(n^{d-1/4}(\log n)^{5/4})$.
+\end{theorem}
+
+This should be compared with a simple method. Choose a set of $D-s$ ridges and a vector in $[b]^s$ uniformly, decode it as in Section~\ref{sec:sampler}, and accept the result $X$ only if the chosen set is the first possible set of roots for $X$. Since $\log C=s\log n-O(s)$, this gives a uniform element of $\mathcal C$ in expected time $\exp(O(n^d))$. So the gain is a factor of order $n^{-1/4}(\log n)^{5/4}$ in the exponent.
+
+The result is theoretical. The algorithm is also a rejection method, whose proposals are products of independent choices. The point is that a family of only $\exp(O(n^{d-1/4}(\log n)^{5/4}))$ product measures suffices to cover $\mathcal C$ efficiently. The companion paper \cite{number} determines the limit of $\frac1s\log(C/n^s)$ by a related but not effective method.
+
+\section{Certificates}\label{sec:cert}
+
+A \emph{certificate} of $X\in\mathcal C$ is a pair $(Z,\phi)$ with the following properties. $Z$ is a set of $D-s$ ridges, the \emph{roots}, and $\phi$ is a function which assigns to every ridge $e\notin Z$ a facet $\phi(e)\supset e$, such that $X=\{\phi(e)\}$. Moreover, if we start with the roots as active ridges and activate $e\notin Z$ as soon as all other ridges of $\phi(e)$ are active, then all ridges become active. The ridges $e\notin Z$ are called pivots. For example, $K_a$ has a certificate whose roots are all ridges that contain $a$, with $\phi(e)=e\cup\{a\}$. We call this set of $\binom{n-1}{d-1}=D-s$ roots the \emph{star} of $a$.
+
+If $X$ is removed facet by facet through the ridges $e_1,\dots,e_s$, these are different, and with the other ridges as roots we get a certificate, in which $e_s,\dots,e_1$ is a possible order of activation. Conversely let $(Z,\phi)$ be a pair such that everything becomes active. If $\phi(e)$ was used for $e$, all its ridges are active. So the facets $\phi(e)$ are different, and they can be removed in the reversed order. Thus $\{\phi(e)\}\in\mathcal C$. The rows $e\notin Z$ of the boundary matrix of $X$ form a triangular matrix with entries $\pm1$ on the diagonal. In particular $X$ is independent over every field, and $(Z,X)$ determines $\phi$. The boundaries of the facets span a space of dimension $s$.
+
+\begin{lemma}\label{lem:sweep}
+Let $X,Y\in\mathcal C$ have certificates $(Z,\phi)$ and $(Z,\psi)$ with the same roots. Then their distance in $\mathcal G$ is at most the number of $e\notin Z$ with $\phi(e)\ne\psi(e)$, hence at most $s$.
+\end{lemma}
+\begin{proof}
+Let $e_1,\dots,e_s$ be an order of activation for $\psi$. Let $\phi_k$ agree with $\psi$ on $e_1,\dots,e_k$ and with $\phi$ on the other pivots. With $\phi_k$ we can activate $e_1,\dots,e_k$ and then the others in an order for $\phi$, since additional active ridges do no harm. So $(Z,\phi_k)$ is a certificate of some $X_k\in\mathcal C$. We have $X_0=X$, $X_s=Y$. Two consecutive sets are equal or differ in one facet.
+\end{proof}
+
+\begin{lemma}\label{lem:dual}
+Let $d'=n-d-1\ge1$, and let $\bar f=[n]\setminus f$. If $(Z,\phi)$ is a certificate of $X\in\mathcal C_{n,d}$, then $X^\circ=\{\bar e:e\notin Z\}$ is an element of $\mathcal C_{n,d'}$ which has a certificate with the pivots $\{\bar f:f\in X\}$.
+\end{lemma}
+\begin{proof}
+Let $X=\{f_1,\dots,f_s\}$ be removed in this order through $e_1,\dots,e_s$. This means $e_i\subset f_i$ and $e_i\not\subset f_j$ for $j>i$. Hence $\bar f_i\subset\bar e_i$ and $\bar f_j\not\subset\bar e_i$ for $j>i$. So $\bar e_s,\dots,\bar e_1$ can be removed in this order through $\bar f_s,\dots,\bar f_1$. Here $|\bar e_i|=d'+1$, $|\bar f_i|=d'$, and $s=\binom{n-1}{d'}$.
+\end{proof}
+
+\section{Connectivity}\label{sec:conn}
+
+\paragraph{The case $d=2$.} The ridges are the edges of the complete graph. If a pivot $xy$ is activated through $xyz$, its ends were already joined by a path of active edges. So the components of the graph of active edges do not change, and the $n-1$ roots form a spanning tree.
+
+Let $X\in\mathcal C$ have a certificate $(Z,\phi)$, and let $a$ be a vertex. If $Z$ is not the star of $a$, there are $x,y$ with $ax,xy\in Z$ and $ay\notin Z$. If we change $\phi(ay)$ to $axy$, we get a certificate of some $X'$ with distance at most one to $X$, since $ay$ can be activated first. Now $X'$ has another certificate, with $xy$ replaced by $ay$ in the set of roots and with $\phi(xy)=axy$. In fact, we can first activate $xy$, and then the active edges are the same as before. The degree of $a$ in the tree of roots increased by one. After $n-1-\deg_Z(a)$ such steps we get an element of $\mathcal C$ which has a certificate whose roots are the star of $a$.
+
+For $X,Y\in\mathcal C$ with trees of roots $Z,Z'$ we do this for both. With Lemma~\ref{lem:sweep} we obtain
+\[
+ \operatorname{dist}(X,Y)\le s+2(n-1)-\deg_Z(a)-\deg_{Z'}(a).
+\]
+The average of $\deg_Z(a)+\deg_{Z'}(a)$ over $a$ is $4(n-1)/n>3$ for $n\ge5$. So for some $a$ the sum is at least $4$. This proves connectivity and the upper bound for the diameter. For $n\le4$ connectivity follows in the same way.
+
+For the lower bound we need disjoint elements of $\mathcal C$. For $n=6$ let
+\[
+ X=\{456,346,136,126,245,235,135,234,124,123\}.
+\]
+In this order the triangles can be removed, for example through $56,46,36,16,45,25,15,34,14,12$. The other ten triangles can be removed in the order $125,134,345,145$ through $12,13,34,45$, and then the remaining ones, which all contain $6$, through the opposite edges. If $X$ and $Y$ are disjoint elements of $\mathcal C_{n,2}$ with $n\ge4$, choose two edge-disjoint spanning trees of the complete graph on $[n]$, and add the triangles which consist of the new vertex $n+1$ and an edge of the first, respectively of the second tree. By removing leaves of these trees we can first remove the new triangles. So we get disjoint elements of $\mathcal C_{n+1,2}$. Disjoint elements have at least the distance $s$.
+
+\paragraph{The distance to a cone for $d=2$.} The distance of $X$ to $K_a$ is at least $|X\setminus K_a|$. We show that for $X\ne K_a$ there is a neighbour $X'$ with $|X'\setminus K_a|=|X\setminus K_a|-1$. Consider a certificate and an order of activation. Let $p=xy$ be the last pivot for which $F=\phi(p)$ does not contain $a$, and let $F=\{x,y,w\}$. Let $\mathcal A$ be the set of edges which are active directly before $p$, so $xw,yw\in\mathcal A$ and $p\notin\mathcal A$. All pivots which are activated after $p$ use triangles that contain $a$. They are of two kinds. A pivot $q\not\ni a$ uses $q\cup\{a\}$ after both edges from $a$ to $q$ are active. A pivot $au$ uses a triangle $auv$ after $av$ and $uv$ are active. In the second case $uv\in\mathcal A\cup\{p\}$, because otherwise $uv$ would be activated after $p$ through the same triangle.
+
+Let $U$ be the set of all vertices $u\neq a$ with $au\notin\mathcal A$. Consider the graph with vertex set $U\cup\{*\}$ in which each pivot $au$ with $u\in U$ and $\phi(au)=auv$ gives an edge between $u$ and $v$, where $*$ takes the place of $v$ if $v\notin U$. Every $u\in U$ is joined to a vertex which is $*$ or was reached earlier. So this graph is a tree. Conversely, let $\mathcal T$ be a tree on $U\cup\{*\}$ whose edges are given by edges $uv\in\mathcal A$ in this way. Then all edges $au$ with $u\in U$ can be activated from $\mathcal A$ through the triangles $auv$, starting at $*$.
+
+If the triangle $axy$ is not $\phi(au)$ for some $u\in U$, all pivots after $p$ which contain $a$ can be activated without $p$. Then we activate $p$ through $axy$ and the remaining pivots as before. So $X'=X\setminus\{F\}\cup\{axy\}$ has a certificate. Here $axy\notin X$, since $X'$ has $s$ elements by Section~\ref{sec:cert}. If on the other hand $axy=\phi(au)$ for a $u\in U$, then $x$ and $y$, with $*$ in place of vertices outside $U$, are joined by an edge of the tree. If we delete it, two components remain, and one of the edges $xw$ and $yw$ joins them, again with $*$ in place of vertices outside $U$. This edge is in $\mathcal A$. We add it and obtain a tree as above. So all $au$ can be activated without $p$, using a new triangle $axw$ or $ayw$ instead of $axy$. After that we activate $p$ through $axy$ and the remaining pivots as before. Again $X'$ arises from $X$ by replacing $F$ with a triangle that contains $a$. This completes the proof of (i).
+
+\paragraph{The case $n\le d+3$.} For $n=d+1$ there is only one facet. Let $d'=n-d-1\in\{1,2\}$, $X\in\mathcal C_{n,d}$ and $a\in[n]$. We claim that $X$ has a certificate whose roots are the star of $a$. By Lemma~\ref{lem:dual} there is an $X^\circ\in\mathcal C_{n,d'}$ which has a certificate with the pivots $\bar f$, $f\in X$. Let $Z^\circ$ be the set of its roots. Then the cone $K_a$ in dimension $d'$ also has a certificate with the roots $Z^\circ$. In fact, for $d'=1$ there is only one root, a vertex $z$. If $z\neq a$, we activate $a$ through $az$, and then each other vertex $u$ through $au$. For $d'=2$ the roots form a spanning tree. We can activate all edges $au$ in the order of the distance of $u$ from $a$ in this tree, using the triangles $auv$ where $v$ is the neighbour of $u$ on the path to $a$. Then we activate all other edges $q$ through $q\cup\{a\}$. This proves the claim about the cone. Now apply Lemma~\ref{lem:dual} to this certificate of the cone in dimension $d'$. Its pivots are $\bar f$ with $f\in X$, so we get a certificate of $X$, whose pivots are the complements of the $(d'+1)$-sets that contain $a$. These are the ridges which do not contain $a$.
+
+By Lemma~\ref{lem:sweep} it follows that the diameter is at most $s$. For $K_a$ with $\psi(e)=e\cup\{a\}$ the number of $e$ with $\phi(e)\ne\psi(e)$ is $|X\setminus K_a|$. This proves (ii).
+
+\paragraph{The general case.} For $a\ne a'$ the cone $K_a$ has a certificate with the star of $a'$ as roots. In fact, we can activate the ridges $e$ which contain $a$ but not $a'$ through $e\cup\{a'\}$, and then those which contain neither through $e\cup\{a\}$. By Lemma~\ref{lem:sweep} all cones are in one component $\mathcal K$.
+
+Fix $a$. Let $X\in\mathcal C$ have a certificate $(Z,\phi)$, let $B=X\setminus K_a$, and let $P$ be the set of the pivots $e$ with $\phi(e)\in B$. They do not contain $a$. Put
+\[
+ \pi(X)=B\cup\{q\cup\{a\}:q\text{ a ridge},\ a\notin q\notin P\}.
+\]
+From $\pi(X)$ we can first remove the elements of $B$ in the same order and through the same ridges as in $X$, because $q\cup\{a\}$ with $q\notin P$ does not contain any element of $P$. Then we remove each $q\cup\{a\}$ through $q$. So $\pi(X)\in\mathcal C$ has a certificate with the star of $a$ as roots. By Lemma~\ref{lem:sweep} we have $\pi(X)\in\mathcal K$. As $B=\pi(X)\setminus K_a$, there are at most $|\mathcal K|$ possible sets $B$.
+
+Now let $X$ be uniform in $\mathcal C$. Then $\log C$ is the entropy of $X$, which is at most the entropy of $B$ plus the sum of the entropies of the indicators of $f\in X$ for $f\in K_a$. By symmetry $\Pr(f\in X)=s/\binom n{d+1}=\frac{d+1}n$ for every facet. Hence $\log C\le\log|\mathcal K|+s\,h(\frac{d+1}n)$. This proves (iii).
+
+\section{The exchange chain}\label{sec:chain}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mixing} \textup{(i)}]
+For all $X,Y\in\mathcal C$ we define a random path in $\mathcal G$ from $X$ to $Y$. For $3\le j\le n$ let $\tau_j$ be independent uniformly random spanning trees of the complete graph on $[j-1]$, with root $1$. Let $W$ have the star of $1$ as roots and $\psi(jx)=jxx'$ for $2\le x<j$, where $x'$ is the parent of $x$ in $\tau_j$. This is a certificate. In fact, we can activate the pivots for increasing $j$ and for given $j$ in the order of the distance of $x$ from the root. Fix this order. Now go from $X$ to an element $X^*$ with a certificate that has the star of $1$ as roots, by at most $n$ steps as in Section~\ref{sec:conn}. Then go from $X^*$ to $W$ as in Lemma~\ref{lem:sweep}. Do the same for $Y$ and reverse the path. Finally remove cycles from the path. The length is at most $2(s+n)$, and every edge is used at most once.
+
+We estimate $N(V)=\sum_{X\in\mathcal C}\Pr(\text{the path from }X\text{ to }W\text{ visits }V)$ for $V\in\mathcal C$. The degrees in $\mathcal G$ are at most $n^6$. So at most $e^{O(n\log n)}$ sets $X$ visit $V$ on the way to $X^*$, and each $X^*$ belongs to at most this number of $X$. Let $V$ be the element $X_k$ in the proof of Lemma~\ref{lem:sweep}, for the path from $X^*$ to $W$. The set $V$ with the star of $1$ as roots determines its certificate. This certificate agrees with that of $X^*$ on the pivots after the first $k$, and with $\psi$ on the first $k$ pivots. Let $j$ be the number for which the first $k$ pivots contain all pivots in $[j]$ but not all in $[j+1]$. There are at most $n^{\binom{j-1}2+n}$ possibilities for $X^*$, and the certificate of $V$ agrees with $\psi$ on $[j]$ with probability at most $\prod_{i=3}^j(i-1)^{-(i-3)}$, as there are $(i-1)^{i-3}$ trees $\tau_i$. Hence
+\[
+ \log N(V)\le O(n\log n)+\max_{j\le n}\sum_{i=3}^ji\log\frac ni\le O(n\log n)+n^2\int_0^1t\log\frac1t\,dt=\frac{n^2}4+O(n\log n),
+\]
+where the sum over $k\le s$ is contained in the error term. The right side is $(\frac12+o(1))s$.
+
+The probability of every edge of $\mathcal G$ as a step of the chain is at least $n^{-6}$. By the standard comparison with random paths \cite{Sinclair}, the inverse of the spectral gap is at most
+\[
+ n^6\cdot2(s+n)\cdot\max_V\frac1C\sum_{X,Y}\Pr(\text{the path from }X\text{ to }Y\text{ visits }V)\le n^6\cdot2(s+n)\cdot2\max_VN(V).\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mixing} \textup{(ii)}]
+Let the chain start at $K_a$. We call a ridge $q\not\ni a$ \emph{untouched} if no facet $f\supset q$ was chosen for insertion so far. As long as this is the case, $q\cup\{a\}$ is the only facet of the present set $X$ which contains $q$. In fact, every ridge is contained in a facet of $X$, because the boundaries of $X$ span all boundaries, and $q$ occurs in some of them. So $q\cup\{a\}$ cannot be removed.
+
+There are $\binom n{d+1}-s=\binom{n-1}{d+1}=\frac{s(b-1)}{d+1}$ facets outside $X$. If $q$ is untouched, $b-1$ of them contain $q$. So $q$ is touched in the next step with probability $\eta=\frac{d+1}s$. For two different untouched ridges at most one facet contains both. After $l=\lfloor\frac1\eta(\log n-\omega)\rfloor$ steps the number of untouched ridges has the expectation $s(1-\eta)^l\sim se^\omega/n$, where we may assume that $\omega\le\frac12\log n$. For the second moment the probability that two ridges are both untouched is at most $(1-2\eta+\frac{d+1}{s(b-1)})^l=(1+o(1))(1-\eta)^{2l}$, as $l/(sb)=O(\frac{\log n}n)$. So with probability $1-o(1)$ the present set contains at least $\frac12se^\omega/n$ elements of $K_a$. For the uniform distribution the expected number of these elements is $s\frac{d+1}n$. By Markov's inequality the total variation distance tends to $1$.
+\end{proof}
+
+\section{The sampler}\label{sec:sampler}
+
+In this section $d\ge2$ is fixed, $n$ is large, logarithms have base $2$ (except for $\ln$), and constants in $O(\cdot)$ depend only on $d$.
+
+\paragraph{Codes.} Let $Z$ be a set of $D-s$ ridges and $L=(L_e)_{e\notin Z}\in[b]^s$. As before start with the ridges in $Z$ active, and allow to activate $e\notin Z$ if at least $L_e$ facets contain $e$ and have only active ridges besides $e$. We call $L$ \emph{successful} for $Z$ if this activates all ridges. The successful vectors for $Z$ are in bijection with the $X\in\mathcal C$ which have a certificate with roots $Z$. In fact, fix an order of all pairs $(e,f)$ with $e\subset f$, $e\notin Z$. Test always the first pair which was not tested such that $e$ is not active and all other ridges of $f$ are active. For a certificate $(Z,\phi)$ activate $e$ if $f=\phi(e)$, and let $L_e$ be the number of tests for $e$. Conversely, given $L$, activate $e$ at the test number $L_e$ for $e$, and let $\phi(e)$ be the facet $f$ in this test. These maps are inverse to each other. In both directions they can be computed in polynomial time. For given $X$ and $Z$ we can also find $\phi$ in polynomial time or see that it does not exist.
+
+\paragraph{Product laws.} For given $Z$ we consider a law $\mathcal P$ of independent pairs $(L_e,T_e)\in[b]\times[D]$, $e\notin Z$. We call $T_e$ the time of $e$. For $e\in Z$ put $T_e=0$. Let
+\[
+ q_{\mathcal P}(e,t)=\frac1b\sum_{y\notin e}\ \prod_{\substack{e'\subset e\cup\{y\}\\ e'\ne e}}\mathcal P(T_{e'}<t),
+\]
+where $e'$ runs through ridges. Let $r$ be a power of $\frac12$ with $r^4$ of order $\frac{\log n}n$. We say that $(e,l,t)$ is \emph{flagged} if $\frac lb>q_{\mathcal P}(e,t)+r$. Let $\beta(\mathcal P)$ be the average over $e\notin Z$ of the probability that $(e,L_e,T_e)$ is flagged. Let $p_e$ be the law of $L_e$, and
+\[
+ u_e(l)=(1-n^{-2})p_e(l)+\frac{n^{-2}}b,\qquad H(\mathcal P)=\sum_{e\notin Z}H(p_e),
+\]
+where $H(p_e)$ is the entropy in bits. We put $m=5\lceil\log n\rceil$.
+
+\begin{lemma}\label{lem:cover}
+There is a number $J=O(n^{d-1}r^{-3}(\log n)^2)$ and a map from a subset of $\{0,1\}^J$ to pairs $(Z,\mathcal P)$ with $\beta(\mathcal P)\le2r$, with the following property. For every $X\in\mathcal C$ there is a pair $(Z,\mathcal P)$ in the image such that $X$ corresponds to a successful vector $L$ for $Z$, and
+\begin{equation}\label{eq:likely}
+ -\sum_{e\notin Z}\log u_e(L_e)\le H(\mathcal P)+s\Bigl(mr+\frac4{n^2}\Bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $X$ be given by a certificate with roots $Z$, let $L$ be the vector for it, and let $t_e\in[D]$ be the positions of the pivots in an order of activation in which $e$ has at least $L_e$ available facets at its activation. Let $\mathcal A$ be the law which is concentrated at the pairs $(L_e,t_e)$. Then $\frac{L_e}b\le q_{\mathcal A}(e,t_e)$. We start with the uniform law $\mathcal P$ and improve it by a bounded number of updates. For functions $g=(g_e(l,t))$ with values in $[0,1]$ let $\Delta(g)$ be the average over $e\notin Z$ of $\mathbb E_{\mathcal A}g_e-\mathbb E_{\mathcal P}g_e$. For $0<\lambda\le1$ the update by $g$ multiplies the probabilities of the pairs $(l,t)$ for $e$ with $1+\lambda g_e(l,t)$ and normalizes them for every $e$. Let $\Phi(\mathcal P)$ be the average over $e\notin Z$ of $\ln\mathcal P\bigl((L_e,T_e)=(l_e,t_e)\bigr)$, where $l_e$ is the given value of $L_e$. By $x-x^2\le\ln(1+x)\le x$ for $x\ge0$ the update increases $\Phi$ by at least
+\begin{equation}\label{eq:gain}
+ \lambda\Delta(g)-\lambda^2\,\operatorname{avg}_e\mathbb E_{\mathcal A}\,g_e^2 .
+\end{equation}
+
+\emph{Case 1.} Let $g_e(l,t)=-\frac1m\log u_e(l)$. This is in $[0,1]$ since $u_e\ge n^{-3}$. If $\Delta(g)>r$, we update by $g$, rounded to a multiple of a power of $\frac12$ between $\frac r{32}$ and $\frac r{16}$, with $\lambda=\frac r4$. The gain is at least $\frac{r^2}8$. If $\Delta(g)\le r$, then \eqref{eq:likely} holds, since $\mathbb E_{\mathcal P}[-\log u_e(L_e)]\le H(p_e)-\log(1-n^{-2})$.
+
+\emph{Case 2.} Suppose that $\beta(\mathcal P)>2r$ and that at most $rs$ of the $(e,l_e,t_e)$ are flagged. Let $g$ be $1$ if $(e,l,t)$ is not flagged and $0$ otherwise. Then $\Delta(g)>r$, and an update with $\lambda=\frac r4$ gains at least $\frac{r^2}8$.
+
+\emph{Case 3.} Suppose that $\beta(\mathcal P)>2r$ and that $\rho s$ of the $(e,l_e,t_e)$ are flagged, where $\rho>r$. Let $w_e=1$ if $(e,l_e,t_e)$ is flagged and $w_e=0$ otherwise, also for $e\in Z$. If $w_e=1$, then $q_{\mathcal A}(e,t_e)-q_{\mathcal P}(e,t_e)>r$. We write $e-i+y$ for $e\setminus\{i\}\cup\{y\}$. The products in $q$ have one factor for each $i\in e$, which belongs to $e'=e-i+y$. We replace $\mathcal P$ by $\mathcal A$ in one factor after the other, in the order of $i$. For every vertex $i$ let $g^{(i)}$ be defined as follows. If $f\notin Z$ and $i\notin f$, let
+\[
+ g^{(i)}_f(l,t)=\frac1d\sum_{y\in f}w_e\mathbf 1_{t<t_e}\prod_{j\in e,\,j\ne i}\mathcal P_j(T_{e-j+y}<t_e),\qquad e=f-y+i,
+\]
+where $\mathcal P_j=\mathcal A$ for $j<i$ and $\mathcal P_j=\mathcal P$ for $j>i$. For $i\in f$ let $g^{(i)}_f=0$. All ridges $e$ and $e-j+y$ in this formula contain $i$. So $g^{(i)}$ is determined by $\mathcal P$ and by the numbers $w_e,t_e$ for the $\binom{n-1}{d-1}$ ridges $e\ni i$. Changing the order of summation we obtain
+\[
+ \sum_{i=1}^n\Delta(g^{(i)})=\frac1{ds}\sum_ew_e\,b\bigl(q_{\mathcal A}(e,t_e)-q_{\mathcal P}(e,t_e)\bigr)>\frac{b\rho r}d,
+ \qquad \sum_{i=1}^n\operatorname{avg}_f\mathbb E_{\mathcal A}(g_f^{(i)})^2\le b\rho .
+\]
+The second sum is estimated by the sum without squares, in which every triple $(e,i,y)$ with $w_e=1$ contributes at most $\frac1{ds}$. With $\lambda=\frac r{2d}$ the sum over $i$ of the gains \eqref{eq:gain} is more than $\frac{b\rho r^2}{4d^2}$. So for some $i$ the gain is at least $\frac bn\cdot\frac{r^3}{4d^2}\ge\frac{r^3}{8d^2}$. If $g^{(i)}$ is rounded down to multiples of a power of $\frac12$ between $\frac{r^2}{32d}$ and $\frac{r^2}{16d}$, a gain of at least $\frac{r^3}{16d^2}$ remains.
+
+If none of the cases applies, $\beta(\mathcal P)\le2r$ and \eqref{eq:likely} hold. At the beginning $\Phi=-\ln(bD)$, and always $\Phi\le0$. So we stop after $O(r^{-3}\log n)$ updates. The final law $\mathcal P$ is determined by $Z$ and the sequence of updates. The description of an update consists of the number of the case, and in case 3 of $i$ and of $w_e,t_e$ for the ridges $e\ni i$. These are $O(n^{d-1}\log n)$ bits. The set $Z$ is given by $O(n^{d-1}\log n)$ bits as well. We encode this in strings of length $J$ and ignore the strings which are not of this form or for which $\beta(\mathcal P)>2r$.
+\end{proof}
+
+\begin{lemma}\label{lem:entropy}
+If $\beta(\mathcal P)\le2r$, then $H(\mathcal P)\le\log C+O(sr\log n)$.
+\end{lemma}
+\begin{proof}
+Choose $(L_e,T_e)$, $e\notin Z$, according to $\mathcal P$. We change $L$ to a vector $L'$ which is successful for the star $Z_1$ of the vertex $1$, and lose little information. Put $p=4r$ and $h=\lceil2pb\rceil$. Mark every vertex independently with probability $p$, and choose for every ridge $e$ an independent uniform $h$-subset $S_e$ of $[b]$. For $e\notin Z\cup Z_1$ let
+\[
+ l_e=L_e-|S_e\cap[L_e]|,\qquad N_e=\bigl|\{y\notin e:\ y\text{ is marked, or }T_{e'}<T_e\text{ for all ridges }e'\ne e\text{ in }e\cup\{y\}\}\bigr| .
+\]
+Let $L'_e=1$ for $e\in Z\setminus Z_1$, and also if $e$ contains a marked vertex or if $L_e\in S_e$. For the other $e\notin Z_1$ let $L_e'=l_e$ if $l_e\le N_e$, and $L_e'=1$ otherwise.
+
+\emph{$L'$ is successful for $Z_1$.} All $e\notin Z_1$ with $L'_e=1$ can be activated first through $e\cup\{1\}$. Activate the other ones in the order of $T_e$. Let $y$ be counted in $N_e$. If $y$ is marked, the ridges $e'\ne e$ in $e\cup\{y\}$ contain $y$, so they are roots or $L'_{e'}=1$. Otherwise $T_{e'}<T_e$ for these ridges, so each is a root, or $L'_{e'}=1$, or it was activated before $e$. So $e$ has at least $N_e\ge L'_e$ available facets.
+
+\emph{Lost ridges.} We call $e\notin Z$ lost if $e\in Z_1$ or if $L'_e$ was set to $1$ by one of the rules, instead of $l_e$. We show that the expected number of lost ridges is $O(sr)$. There are $D-s=O(\frac sn)$ ridges in $Z_1$. The expected number of $e\notin Z$ that contain a marked vertex is at most $dps$, and of those with $L_e\in S_e$ it is $\frac hbs$. At most $2rs$ ridges are expected to be flagged with $(L_e,T_e)$. Finally let $e$ be given with the values of $L_e$ and $T_e$, without a marked vertex, and not flagged, so $q_{\mathcal P}(e,T_e)\ge\frac{L_e}b-\frac p4$. Under this condition $N_e$ is a sum of $b$ independent indicators, since for different $y$ the ridges $e'$ are different, and
+\[
+ \mathbb EN_e=b\bigl(p+(1-p)q_{\mathcal P}(e,T_e)\bigr)\ge(1-p)L_e+\tfrac34pb .
+\]
+On the other hand $\mathbb El_e=(1-\frac hb)L_e\le(1-2p)L_e$. The variances of $N_e$ and of $l_e$ are at most $b$. By Chebyshev's inequality $l_e>N_e$ has probability $O(\frac1{p^2b})$, and this is $O(r)$ by the choice of $r$.
+
+\emph{Entropy.} Fix the marks and the sets $S_e$. They are independent of $L$. The vector $L'$, the set of lost ridges and the values $L_e$ for lost $e$ determine $L$. In fact, if $e$ is not lost, $L_e\notin S_e$ is the element with number $L'_e=l_e$ of $[b]\setminus S_e$. There are at most $C$ possible vectors $L'$, as these are successful for $Z_1$. Let $\mu s=O(sr)$ be the expected number of lost ridges. By the concavity of the entropy function the entropy of the set of lost ridges is $O(s\mu\log\frac2\mu)=O(sr\log n)$, and the values $L_e$ cost at most $\log b$ for each lost ridge. The sum of the entropies is an upper bound for $H(L)=H(\mathcal P)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sampler}]
+Let $\mathcal D\subseteq\{0,1\}^J$ be the set of strings which describe a pair $(Z,\mathcal P)$ with $\beta(\mathcal P)\le2r$. Compute $H(\mathcal P)$ with an error of at most $1$ for all of them. Let $z$ be the maximum of the rounded values plus $\lceil s(mr+\frac4{n^2})\rceil+2$. By Lemmas~\ref{lem:cover} and \ref{lem:entropy}
+\[
+ z\le\log C+O(sr\log n),
+\]
+and for each $X\in\mathcal C$ there is a string in $\mathcal D$ with roots $Z$ for which $X$ corresponds to a successful vector $L$ with $\prod_eu_e(L_e)\ge2^{-z}$. We call such strings \emph{good} for $X$. Now repeat the following.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(1)] Choose a uniformly random string in $\{0,1\}^J$. If it is not in $\mathcal D$, start again. Otherwise it gives $(Z,\mathcal P)$ and the laws $u_e$. Choose $L_e$, $e\notin Z$, independently with the laws $u_e$. If $L$ is not successful for $Z$, start again. Otherwise let $X$ be the corresponding element of $\mathcal C$.
+\item[(2)] Find the first string which is good for $X$. If it is not the chosen one, start again.
+\item[(3)] Output $X$ with probability $2^{-z}/\prod_eu_e(L_e)$. Otherwise start again.
+\end{itemize}
+In one round every $X\in\mathcal C$ is the output with probability exactly $2^{-J-z}$. So the output is uniform. The expected number of rounds is $2^{J+z}/C=2^{J+O(sr\log n)}$. The number of strings which are examined in each round is at most $2^J+1$. We have
+\[
+ J+sr\log n=O\bigl(n^{d-1}r^{-3}(\log n)^2+n^dr\log n\bigr)=O\bigl(n^{d-1/4}(\log n)^{5/4}\bigr).
+\]
+
+It remains to consider the arithmetic. All probabilities are rational numbers. An update multiplies the weights with numbers whose common denominator has $O(\log n)$ bits, because $\lambda$ and the rounded values of $g$ are multiples of a power of $\frac12$ of order $r^2$ or larger, up to constant denominators that depend on $d$. So the weights before normalization have polynomially many bits after all updates. The numbers $q_{\mathcal P}$, $\beta(\mathcal P)$ and the values of $g$ before rounding in case 2 and 3 can be computed exactly in polynomial time. In case 1 and for $H(\mathcal P)$ logarithms are computed by a fixed procedure with sufficient precision. A random choice with rational probabilities needs an expected polynomial number of random bits. Each string can be examined in polynomial time and space. The strings can be examined one after the other, so polynomial space suffices.
+
+For the last claim let $N=|\mathcal D|$. For every string in $\mathcal D$ there are at most $2^z$ elements $X$ for which it is good, because the sum of the probabilities $\prod_eu_e(L_e)$ is at most $1$. Hence $C\le N2^z$, and $\log C\le z+\log N\le\log C+O(n^{d-1/4}(\log n)^{5/4})$.
+\end{proof}
+
+\section{Status}
+
+AI systems developed, wrote and reviewed this work under Sinity's direction. No human has reviewed it independently. The proofs are written proofs and have not been formalized, except for a version of the bijection between codes and certificates for fixed roots, which is contained in the \emph{lean} folder of the repository (theorem \emph{Collapse.fixed}). A program in the repository enumerates all collapsible hypertrees for $d=2$, $n\le6$ and for $(n,d)=(5,3),(6,3),(6,4)$ and confirms that $\mathcal G$ is connected and the formula for the distance to a cone. For $(n,d)=(5,2)$ the diameter is $4$, and for $(6,3)$ it is $5$. The sampler was not implemented. In a literature search on 28 December 2026 we did not find an earlier answer to the question of connectivity. The search was not exhaustive.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
+\bibitem{ALOV} N. Anari, K. Liu, S. Oveis Gharan and C. Vinzant, Log-concave polynomials II: high-dimensional walks and an FPRAS for counting bases of a matroid, \emph{Ann.\ of Math.}\ 199 (2024), 259--299, \arx{1811.01816}.
+\bibitem{LP} N. Linial and Y. Peled, Enumeration and randomized constructions of hypertrees, \emph{Random Structures Algorithms}\ 55 (2019), 677--695, \arx{1801.02423}.
+\bibitem{Sinclair} A. Sinclair, Improved bounds for mixing rates of Markov chains and multicommodity flow, \emph{Combin.\ Probab.\ Comput.}\ 1 (1992), 351--370.
+\bibitem{number} Sinity, The number of collapsible hypertrees, 2026, \href{https://github.com/Sinity/hypertrees/blob/master/collapsible.pdf}{github.com/Sinity/hypertrees}.
+\end{thebibliography}
+\end{document}
