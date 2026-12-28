@@ -1,0 +1,347 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{174862}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Sinity},pdftitle={Greedy collapsible complexes}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Greedy collapsible complexes}
+\fancyhead[R]{\small Sinity}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pois}{\mathrm{Pois}}
+\newcommand{\Pro}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Greedy collapsible complexes\par}
+\medskip
+{\large Sinity}\qquad 28 December 2026\qquad Research preprint
+\end{center}
+\begin{abstract}
+Start with the complete graph on $n$ vertices and add random triangles as long as the complex stays collapsible to a graph. Linial and Peled asked how many triangles this process acquires. We show that the answer is $(1-o(1))\binom n2$ for every order of the triangles, so that asymptotically nothing is lost against the maximum $\binom{n-1}2$. This theorem is verified in Lean. There are orders which lose $n^{2-o(1)}$ triangles. In the same problem in dimension $d\ge3$ the order matters: some orders lose a positive proportion of the $d$-faces. For a random order we give a lower bound in every dimension.
+\end{abstract}
+
+\section{Results}
+
+Let $d\ge2$. A \emph{facet} is a set of $d+1$ elements of $[n]$ and a \emph{ridge} is a set of $d$ elements. A ridge of a facet is a ridge contained in it. For a family $F$ of facets, a ridge is \emph{covered} if it is contained in a member of $F$, and \emph{free} if it is contained in exactly one. We call $F$ \emph{peelable} if it can be emptied by successive removal of facets which have a free ridge in the remaining family. If $F$ is viewed as a simplicial complex with all faces of dimension less than $d$, this means that $F$ is $d$-collapsible. Peelable families have at most $\binom{n-1}d$ members, and this is attained by all facets which contain a given vertex.
+
+Linial and Peled \cite[Section 5]{LP} suggest the following process. Add random facets one after the other, provided that the family stays peelable, until this is no longer possible. ``How many $d$-faces does this process acquire before it halts?'' It halts at a peelable family which is maximal under inclusion, and every maximal family is reached with positive probability. For $d=1$ the maximal families are the spanning trees.
+
+\begin{theorem}\label{thm:two}
+For every $\eta>0$ there is an $N$ such that for $n\ge N$ every maximal peelable family $F$ of triangles on $n$ vertices satisfies
+\[
+ \binom{n-1}2-\eta n^2\le|F|\le\binom{n-1}2 .
+\]
+\end{theorem}
+
+So for $d=2$ the process acquires $(1-o(1))\binom n2$ triangles, whatever the random choices are. A complete proof of Theorem~\ref{thm:two} has been checked with Lean (Section~\ref{sec:status}). The theorem has a robust version, which shows that the process is also fast.
+
+\begin{theorem}\label{thm:fast}
+For every $\varepsilon>0$ there is a constant $C$ with the following property. Let all triangles on $[n]$ be proposed in a uniformly random order, and accept a triangle if the accepted family stays peelable. With probability tending to one, at least $(1-\varepsilon)\binom n2$ triangles have been accepted after $Cn^2$ proposals.
+\end{theorem}
+
+The error term in Theorem~\ref{thm:two} cannot be improved to a power of $n$ smaller than $n^2$.
+
+\begin{theorem}\label{thm:behrend}
+There is a constant $C$ such that for all large $n$ some maximal peelable family of triangles on $n$ vertices has at most $\binom{n-1}2-n^2e^{-C\sqrt{\log n}}$ members.
+\end{theorem}
+
+In higher dimension maximal families can be much smaller than $\binom{n-1}d$.
+
+\begin{theorem}\label{thm:three}
+For every $d\ge3$ there is a $c_d>0$ such that for all large $n$ some maximal peelable family of facets on $n$ vertices has at most $\binom{n-1}d-c_dn^d$ members.
+\end{theorem}
+
+This family is the result for some orders of the facets, possibly with very small probability. For a random order we have the following bound. Let $\lambda>0$ be the solution of $e^\lambda=1+d\lambda$, put $x=1-e^{-\lambda}$ and
+\[
+ L_d=\frac{\lambda x}{d+1}+(1-x)(1+\lambda).
+\]
+
+\begin{theorem}\label{thm:random}
+Let $d\ge2$. With probability tending to one the greedy process on $n$ vertices halts with at least $(L_d-o(1))\binom nd$ facets.
+\end{theorem}
+
+We have $L_2=0.9419\ldots$, $L_3=0.8377\ldots$, $L_4=0.7446\ldots$ and $L_{10}=0.4440\ldots$. For $d=2$ Theorem~\ref{thm:two} is stronger. For $d\ge3$ we do not know whether the process typically loses a positive proportion.
+
+\paragraph{Method.} In the proof of Theorem~\ref{thm:two} we build $F$ in the reverse order of a peeling and follow small classes of edges which are linked by triangles. A loss requires many \emph{events}, in which such a class ends. The events form a family of edge-disjoint triangles with a time order, and the maximality of $F$ limits the number of triangles which consist of edges of different events. A version of the triangle removal argument \cite{RS}, in which only a graph without time order is regularized, shows that there are $o(n^2)$ events. For tetrahedra the corresponding argument breaks down since a tetrahedron through a new edge needs two older triangles, and these can be created at times which exclude each other. Theorem~\ref{thm:three} exploits this. In the opposite direction, both constructions keep exactly one free ridge at all times. Then every other facet that becomes available contains this ridge and closes the whole family.
+
+\section{Cores}\label{sec:cores}
+
+A \emph{core} is a nonempty family of facets without a free ridge. If we remove facets with free ridges as long as possible, we end with the empty family or with a core, and no member of a core contained in $F$ can ever be removed. So $F$ is peelable if and only if it contains no core. In particular subfamilies of peelable families are peelable. If $F$ is peelable and $F\cup\{q\}$ is not, we say that $q$ is \emph{blocked} by $F$. Then a core in $F\cup\{q\}$ contains $q$. A facet which is blocked by $F$ is blocked by every larger peelable family. A facet $q\notin F$ which is not blocked is \emph{addable}.
+
+In a peeling choose for each removed facet a free ridge, its \emph{pivot}. The pivots of different facets are different. So a peelable family has at most as many members as it covers ridges. Moreover, in the order of a peeling the simplicial boundaries of the members of $F$ have a triangular matrix with respect to the pivots. So these boundaries are linearly independent. They lie in the space of $(d-1)$-cycles of the complete complex on $[n]$, which has dimension $\binom{n-1}d$. Hence $|F|\le\binom{n-1}d$.
+
+\section{Triangles: events}\label{sec:events}
+
+Let $d=2$, let $F$ be a peelable family of triangles with $M$ members, and let $A$ be the number of addable triangles. Put $D=\binom n2$, and let $U$ be the number of edges which are not covered. We order $F=\{\sigma_1,\dots,\sigma_M\}$ in the reverse order of a peeling. So $\sigma_i$ has $b_i\ge1$ \emph{fresh} edges, which are not covered by $F_{i-1}=\{\sigma_1,\dots,\sigma_{i-1}\}$. Let $G_i$ be the graph of the edges covered by $F_i$. \emph{If all edges of a triangle $q\notin F_i$ are in $G_i$ and $q$ is addable to $F_i$, then $q$ is addable to $F$.} In fact $q\notin F$, since later triangles have edges outside $G_i$. In $F\cup\{q\}$ we can first remove $\sigma_M,\dots,\sigma_{i+1}$ through their fresh edges, which are not in $q$, and then peel $F_i\cup\{q\}$.
+
+\paragraph{Classes.} Fix an integer $K\ge3$. At each time $i$ we have some disjoint sets of edges in $G_i$, the \emph{classes}, with at least $2$ and fewer than $K$ elements. Some of the triangles will be called \emph{events}, with two of their edges designated as \emph{sides}. We start without classes, and in step $i$ we do the following.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(a)] If $b_i\ge2$ and no old edge of $\sigma_i$ is in a class, two fresh edges form a new class.
+\item[(b)] If $b_i=2$ and the old edge is in a class, $\sigma_i$ is an event with the two fresh edges as sides. The class is deleted.
+\item[(c)] If $b_i=1$ and exactly one of the two old edges is in a class, the fresh edge is added to this class. The class is deleted if it now has $K$ elements.
+\item[(d)] If $b_i=1$ and both old edges are in classes, $\sigma_i$ is an event with the two old edges as sides. The class or the two classes are deleted.
+\end{itemize}
+Edges in deleted classes and edges of events are never in a class again.
+
+Let $C$ be a class at time $i$. Every triangle in $F_i$ which contains an edge in $C$ contains exactly two such edges. If we view these triangles as links between elements of $C$, we obtain a tree on $C$. This holds when $C$ is created, and step (c) adds one element and one link.
+
+\begin{lemma}\label{lem:single}
+Let $C$ be a class at time $i$, and let $q$ be a triangle with all edges in $G_i$ which contains exactly one edge in $C$. Then $q$ is addable to $F$. The same holds at time $i$ in case \textup{(b)} for the set $C$ of the two fresh edges of $\sigma_i$.
+\end{lemma}
+\begin{proof}
+By the property just stated $q\notin F_i$. If $q$ is blocked by $F_i$, there is a core $\{q\}\cup J$ with $J\subseteq F_i$. The edge of $q$ in $C$ is contained in a member of $J$. So the links in $J$ form a nonempty forest on $C$, which has at least two leaves. The leaves are edges contained in exactly one member of $J$, and at most one of them is in $q$. So the other one is free, a contradiction. Hence $q$ is addable to $F_i$ and to $F$. In case (b) the two fresh edges with the link $\sigma_i$ are a tree as well.
+\end{proof}
+
+\begin{lemma}\label{lem:count}
+Let $m$ be the number of events. If $n>K+2$, then
+\[
+ D-M\le\frac{2D}K+5m+\frac{3A}{n-2}+\frac{6A}{n-2-K}.
+\]
+\end{lemma}
+\begin{proof}
+Every triangle which contains an edge that is not covered is addable. So $U(n-2)\le3A$. We have $D-U-M=\sum(b_i-1)$. If $b_i=3$, a class is created. If $b_i=2$, a class is created or $\sigma_i$ is an event. So the sum is at most $2t+m$, where $t$ is the number of classes created. At most $D/K$ classes were deleted with $K$ elements, since these are disjoint. At most $2m$ were deleted in events. Let $r$ be the number of classes at the end. For each of them choose one of its edges $e$. There are $n-2$ triangles which contain $e$, and fewer than $K$ of them contain another edge of the class. Each of the others is addable, because it contains an edge that is not covered or by Lemma~\ref{lem:single}. So $r(n-2-K)\le3A$.
+\end{proof}
+
+\paragraph{Hits.} We number the events from $1$ to $m$ in their order in time. The sides of event $k$ have a common vertex $z_k$. We write $x_kz_k$ and $y_kz_k$ for the sides, and call $x_ky_k$ the chord. \emph{The events are edge-disjoint.} In fact, all edges of an event except for the chord in case (b) and (d) are fresh or in a class. In case (b) the chord was in a class, and in case (d) it is fresh. After the event none of the edges is fresh or in a class.
+
+A \emph{hit} is a triple $(x,y,z)$ of different vertices for which there are $i<j$ such that $x=x_i=x_j$, $y=y_i$, $z=z_j$, and $yz$ is a side of some event.
+
+\begin{lemma}\label{lem:hits}
+There are at most $12Km+6A$ hits.
+\end{lemma}
+\begin{proof}
+Let $(x,y,z)$ be a hit with $i<j$, and let $yz$ be a side of event $k$. Put $l=\max(j,k)$. The triangle $q=xyz$ contains a side $e$ of event $l$, namely $xz$ or $yz$. Its other edges belong to events with numbers at most $l$. If they belong to event $l$ itself, they are sides. Consider the time directly after event $l$ in case (b), and directly before it in case (d). At this time all edges of $q$ are covered, and $e$ is in a set $C$ as in Lemma~\ref{lem:single}. So $q$ is addable to $F$ or it contains two edges in $C$. The latter holds for at most $K$ triangles for each of the $2m$ sides. So there are at most $2Km+A$ triangles $q$, and each corresponds to at most six triples.
+\end{proof}
+
+\section{Triangles: density}\label{sec:density}
+
+\begin{proposition}\label{prop:dense}
+For every $\eta>0$ there are $c>0$ and $N$ such that the following holds for $n\ge N$. Let $(x_k,y_k,z_k)$, $1\le k\le m$, be triples of different elements of $[n]$ such that no pair is contained in two of them. If $m\ge\eta n^2$, there are at least $cn^3$ hits.
+\end{proposition}
+\begin{proof}
+Let $\mathcal S$ be the graph on $[n]$ with the edges $y_kz_k$. We do not need the other sides. Let $\varepsilon>0$ be small compared with $\eta$. By Szemer\'edi's regularity lemma there is an equipartition of $[n]$ into at least $4/\varepsilon$ and at most $T=T(\varepsilon)$ cells for which all but an $\varepsilon/8$ fraction of the pairs of cells are $\varepsilon/8$-regular. As usual, after deletion of at most $\varepsilon n^2$ edges from $\mathcal S$ all remaining edges are between different cells $V,V'$ which form a regular pair of density at least $\varepsilon/4$. We delete all indices $k$ for which $y_kz_k$ was deleted.
+
+For a vertex $x$ and a cell $V$ consider the indices $k$ with $x_k=x$ and $y_k\in V$. We delete those for which there are fewer than $\varepsilon|V|/8$ smaller indices of this kind. Similarly we delete those with $x_k=x$ and $z_k\in V$ for which there are fewer than $\varepsilon|V|/8$ larger ones of this kind. In all these lists we count also indices which were deleted before. For each $x$ we delete at most $\sum_V2(\varepsilon|V|/8+1)\le\varepsilon n/4+2T$ indices. So at least $\frac\eta2n^2$ indices remain, for large $n$. They have at least $\frac\eta2n$ different values $x_k$, since $x_k$ and $y_k$ determine $k$.
+
+Let $k$ be a remaining index and $x=x_k$, $y_k\in V$, $z_k\in V'$. There is a set of at least $\varepsilon|V|/8$ vertices $y_i\in V$ with $x_i=x$, $i<k$, and a set of at least $\varepsilon|V'|/8$ vertices $z_j\in V'$ with $x_j=x$, $j>k$. The vertices in each set are different. By regularity the density of $\mathcal S$ between these sets is at least $\varepsilon/8$. Each edge gives a hit $(x,y_i,z_j)$. As $|V|,|V'|\ge n/(2T)$, there are at least $(\varepsilon/8)^3n^2/(2T)^2$ hits for this $x$. Summation over at least $\frac\eta2n$ values of $x$ proves the claim.
+\end{proof}
+
+It is important that the lists of the $y_i$ and $z_j$ are not restricted to indices which belong to the same pair of cells, since these could be very few.
+
+\begin{proposition}\label{prop:robust}
+For every $\varepsilon>0$ there are $\rho>0$ and $N$ such that for $n\ge N$ every peelable family $F$ with $|F|\le(1-\varepsilon)\binom n2$ has at least $\rho n^3$ addable triangles.
+\end{proposition}
+\begin{proof}
+Choose $K\ge8/\varepsilon$, $K\ge 3$, and suppose $A<\rho n^3$. By Lemma~\ref{lem:count}, $\frac34\varepsilon D\le5m+10\rho n^2$ for large $n$. If $\rho$ is small this implies $m\ge\eta n^2$ with $\eta=\varepsilon/20$. By Proposition~\ref{prop:dense} and Lemma~\ref{lem:hits}, $cn^3\le12Km+6A\le12Kn^2+6\rho n^3$. This is false for $\rho<c/12$ and large $n$.
+\end{proof}
+
+Theorem~\ref{thm:two} is the case without addable triangles.
+
+\begin{proof}[Proof of Theorem~\ref{thm:fast}]
+If a triangle was proposed and rejected, it is blocked for ever. So all addable triangles have not been proposed yet. As long as fewer than $(1-\varepsilon)\binom n2$ triangles are accepted, the next proposal is accepted with conditional probability at least $\rho$ by Proposition~\ref{prop:robust}. If this is the case during the first $\lceil n^2/\rho\rceil$ proposals, then a variable is less than $\frac12n^2$ which stochastically dominates a binomial variable of mean at least $n^2$. The probability tends to zero.
+\end{proof}
+
+\section{Families with one free ridge}\label{sec:one}
+
+In this section $F$ is a peelable family with exactly one free ridge $r$. We use two kinds of steps.
+
+\emph{Serial step to $r'$.} Let $r'$ be a ridge which is not covered such that $f=r\cup r'$ is a facet and all ridges of $f$ except $r'$ are covered. We add $f$.
+
+\emph{Event.} Let $S$ be a set of $d-1$ vertices, and $x_1,x_2,x_3$ further vertices. Suppose that the ridges $S\cup\{x_i\}$ are not covered. Of the ridges which consist of two of the $x_i$ and $d-2$ elements of $S$ suppose that one is $r$, one, called $r'$, is not covered, and the others are covered. We add the three facets $S\cup\{x_i,x_j\}$.
+
+In both cases the new family has exactly one free ridge, which is $r'$, and it is peelable. In an event we can first remove the facet which contains $r'$ and then the two others, through the ridges $S\cup\{x_i\}$. A serial step adds one facet and covers one new ridge. An event adds three facets and covers four new ridges.
+
+\begin{lemma}\label{lem:principle}
+Let $F_0$ be a peelable family with exactly one free ridge. Suppose that a sequence of serial steps and $E$ events starting from $F_0$ leads to a family $F$ which covers all ridges. Suppose that the following holds for every event.
+\begin{itemize}
+\item[$(*)$] Let $q$ be a facet whose ridges are all covered after the event, but not all before it. Then $q$ is one of the three new facets or it contains $r'$.
+\end{itemize}
+Then every maximal peelable family which contains $F$ has at most $\binom{n-1}d-E+\binom{n-1}{d-1}$ members.
+\end{lemma}
+\begin{proof}
+Let $F^*\supseteq F$ be peelable, and let $R_0$ be the set of ridges covered by $F_0$. The members of $F^*$ with all ridges in $R_0$ form a peelable family, so there are at most $|R_0|$ of them. Let $q\in F^*$ be any other facet, and consider the step in which its last ridge is covered. If $q$ was not added in this step, it contains $r'$. This is clear for a serial step, and $(*)$ is the same statement for events. After the step all ridges are covered twice except for $r'$, so $q$ closes a core, contrary to $q\in F^*$. So all these $q$ were added in the steps. If there are $\ell$ serial steps, $|F^*|\le|R_0|+\ell+3E$, whereas $|R_0|+\ell+4E=\binom nd=\binom{n-1}d+\binom{n-1}{d-1}$.
+\end{proof}
+
+We shall describe the steps first. \emph{A ridge is called initial if it is not covered for the first time in one of the steps.} So the initial ridges are determined by the sequence of steps. When we say that a ridge is covered at some time, it is initial or it was created before. Afterwards we construct $F_0$, which has to cover exactly the initial ridges. The next lemma is used for this. Let
+\[
+ \mathcal T=\{015,045,156,126,026,023,034,046,245,124,123,134,235,346,356\}
+\]
+on the vertices $0,\dots,6$. In the given order these triangles can be removed through the edges
+\[01,05,15,16,26,02,03,04,45,24,12,13,23,34,35.\]
+All $21$ edges are covered, and only $01$ is free.
+
+\begin{lemma}\label{lem:fill}
+Let $V$ be the disjoint union of a set $N$ of seven vertices and of $\{y_1,\dots,y_k\}$, $k\ge1$, and let $\Gamma$ be a graph on $V$. Let $1\le k_0\le k$ with $k_0>k-k_0$. The elements of $N\cup\{y_1,\dots,y_{k_0}\}$ are called columns. Suppose that $\Gamma$ contains all edges which contain a column and all edges $y_iy_{i+1}$. Let $p,a\in N$ be different. Then there is a peelable family $\mathcal L$ of triangles with the following properties. It covers exactly the edges in $\Gamma$ and has only one free edge, which joins $y_k$ to a vertex in $N$. Every member contains a column. It contains the triangles $y_iy_{i+1}p$, $1\le i<k$, and the triangle $y_1pa$ if $k=1$.
+\end{lemma}
+\begin{proof}
+We identify $N$ with $\{0,\dots,6\}$ such that $p=0$, $a=2$, and put $q=1$, $b=3$. If a vertex $y$ is new and $uvw$ is a triangle in a family, we can replace $uvw$ by $yuv,yuw,yvw$. The new edges are covered twice, the other multiplicities do not change, and the family stays peelable. In $\mathcal T$ we replace $pab$ in this way with $y_1$, then $y_1pa$ with $y_2$, then $y_2pa$ with $y_3$, and so on. The only free edge is still $pq$. Now $y_i$ is adjacent to $p,a,y_{i-1},y_{i+1}$ and $y_1$ also to $b$.
+
+We go on with serial steps. The first one leads to $qy_1$. Then we deal with the vertices $y_1,\dots,y_k$ one after the other. When we come to $y_i$, the free edge is $y_ic$ for some $c\in N\setminus\{p,a,b\}$. We can step from $y_iu$ to $y_iv$ if $uv$ is covered. If $i>k_0$, we first visit all $y_j$ with $k_0<j<i-1$ and $y_jy_i\in\Gamma$, and after each of them a column which is not yet adjacent to $y_i$. This is possible since $y_j$ was already joined to all columns, and there are at least $k_0-1\ge k-k_0$ such columns. Then we visit all remaining columns, or for $i\le k_0$ all remaining elements of $N\cup\{y_1,\dots,y_{i-1}\}$. We end with an element $c'\ne c$ of $N\setminus\{p,a,b\}$. If $i<k$ we step from $y_ic'$ to $y_{i+1}c'$ through the triangle $y_iy_{i+1}c'$. All triangles contain a column, and all edges in $\Gamma$ are covered at the end.
+\end{proof}
+
+\section{Triangles: a loss of \texorpdfstring{$n^{2-o(1)}$}{n\textasciicircum(2-o(1))}}\label{sec:behrend}
+
+\begin{proof}[Proof of Theorem~\ref{thm:behrend}]
+Let $N=\lfloor n/10^5\rfloor$. By Behrend's construction \cite{Behrend} there is a set $B\subseteq\{1,\dots,N\}$ with $|B|\ge Ne^{-C\sqrt{\log N}}$ such that for $1\le i<j\le3$ the equation
+\begin{equation}\label{eq:behrend}
+ jb'=ib+(j-i)b''
+\end{equation}
+has only the solutions $b=b'=b''$ in $B$. We use the following disjoint sets of vertices: $Z=\{1,\dots,N\}$, the sets $X_i=\{x_i(z+ib):z\in Z,b\in B\}$ for $i=1,2,3$, which have at most $4N$ elements, and sets $P_1,P_2,P_3,S$ of $1000N$ elements each. All other vertices are called \emph{normal}. Let $X=X_1\cup X_2\cup X_3$ and $P=P_1\cup P_2\cup P_3$.
+
+The steps create all edges which meet $Z$, all edges in $X$, some edges $xp$ with $x\in X_i$, $p\in P_i$, and some edges $ps$ with $p\in P$, $s\in S$. All other edges are initial. For the edges $xp$ and $ps$ we have a choice. We always create edges which were not created before and were not used before as covered edges. We say that we are in the \emph{row} $x\in X_i$ if the free edge is $xp$ with $p\in P_i$. The following sequences of serial steps are possible.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(i)] $xp\to xp'$ with $x\in X_i$, $p,p'\in P_i$. This uses the initial edge $pp'$.
+\item[(ii)] $xp\to xx'\to xp'$ if $x'p,x'p'$ are covered. For $x'\in X_j$ with $j\ne i$ they are initial.
+\item[(iii)] $xp\to ps\to sp'\to p'x'$ from row $x\in X_i$ to row $x'\in X_j$, with $p\in P_i$, $s\in S$, $p'\in P_j$. This uses the initial edges $xs$, $pp'$, $x's$.
+\end{itemize}
+
+\emph{Start.} The free edge of $F_0$ will be $s_0c$ with $s_0\in S$ and a normal vertex $c$. We go to $s_0p$ and to $px$ with $x\in X_3$, $p\in P_3$.
+
+\emph{First phase.} For all pairs $(z,b)\in Z\times B$ in any order let $x_i=x_i(z+ib)$. We go to the row $x_3$ and then
+\[
+ x_3p\to x_3x_1\to x_3p'\to x_3x_2 .
+\]
+The edge $x_1x_3$ is covered, and $x_1x_2$ is not. This and the first two steps use that $x_i,x_j$ for $i\neq j$ determine $b$ and $z$. The edges $zx_i$ are not covered, as $z$ and $x_i$ determine $b$. We take the event with $S=\{z\}$ and $r'=x_1x_2$. Then we go to $x_1p''$ with $p''\in P_1$.
+
+\emph{Condition $(*)$.} Let $q$ be a triangle which becomes available in the event of $(z,b)$ and does not contain $x_1x_2$. Then $q=zx_iy$ for some $i$, and $zy$ is covered. So $y=x_j(z+jb')$ with $b'\in B$. As $x_iy$ is covered and edges in $X_i$ do not occur in the first phase, we have $j\ne i$ and $x_iy$ belongs to the event of some $(z'',b'')$. Thus $jb'-ib=(j-i)b''$. By \eqref{eq:behrend}, for $i<j$ as it stands and for $i>j$ with the roles of $b,b'$ exchanged, $b=b'=b''$, and $q$ is one of the new triangles.
+
+\emph{Second phase.} We visit all rows $x\in X$, and in row $x$ we use (ii) for all $x'$ which were visited before in this phase and for which $xx'$ is not covered. After this all edges in $X$ are covered.
+
+\emph{Third phase.} We treat $z=1,\dots,N$ in this order. Choose $x\in X_1$ such that $xz$ is covered. We go to the row $x$, and from $xp$ to $zp$. Then we visit all vertices $v$ for which $zv$ is not covered, except for those in $Z$ which are larger than $z$. This is done in the following order. We begin with a normal vertex, and then the vertices in $X\cup Z$ alternate with normal vertices. After another normal vertex we visit $P$, after another one $S$, and then the remaining normal vertices. All steps use initial edges or edges $z'c$ with $z'<z$ and $c$ normal. We omit one $p'\in P_1$ for which $xp'$ can be created, visit it last, and step to $xp'$ through $xz$. At the end all edges are covered.
+
+\emph{Choices.} At each $x\in X$ fewer than $100N$ edges $xp$ are created or used, since $x$ is in at most $N$ events, is involved in at most $12N$ sequences (ii) in the second phase, and is chosen at most $N$ times in the third. There are at most $N^2+20N$ sequences (iii), so fewer than $100N$ elements of $P$ are contained in more than $300N$ created edges $ps$. We avoid these $p$ in all choices. So there is always a choice for $p$, $p'$ and $s$.
+
+\emph{Initial family.} We apply Lemma~\ref{lem:fill} to the graph $\Gamma$ of the initial edges. The vertex set is $[n]\setminus Z$. The set $N$ of the lemma consists of seven normal vertices, and the path starts with normal vertices, which are the columns. After them the vertices which are not normal alternate with normal ones, and the last vertex is $s_0$. There are fewer than $5000N$ vertices that are not normal and more than $9\cdot10^4N$ normal ones. All edges at normal vertices outside $Z$ are initial. So the assumptions are satisfied.
+
+There are $N|B|$ events. Lemma~\ref{lem:principle} proves the theorem, as $N|B|-n\ge n^2e^{-C'\sqrt{\log n}}$.
+\end{proof}
+
+\section{Tetrahedra: a loss of a positive proportion}\label{sec:three}
+
+\begin{proof}[Proof of Theorem~\ref{thm:three} for $d=3$]
+Let $m=\lfloor n/10^5\rfloor$. We use the following disjoint sets of vertices. The sets $Z$ and $W$ have $m$ elements, which we denote by the numbers $1,\dots,m$. For $s,z,w\in\{1,\dots,m\}$ let
+\[
+ x_1=x_1(s),\qquad x_2=x_2(z+w-s),\qquad x_3=x_3(z+w+s).
+\]
+These vertices form the sets $X_1$ with $m$ elements and $X_2,X_3$ with $3m-2$ elements. Let $X=X_1\cup X_2\cup X_3$. Further we have $P_1,P_2,P_3$ with $1000m$ elements each and $Q,R$ with three elements each. All other vertices are normal. There will be one event for every $(s,z,w)$, with the sets $\{z,w\}$ and $x_1,x_2,x_3$.
+
+The steps create the following triples:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(A1)] all triples which meet both $Z$ and $W$,
+\item[(A2)] all triples $xx'z$ and $xx'w$ with $x\in X_i$, $x'\in X_j$, $i\ne j$, $z\in Z$, $w\in W$,
+\item[(A3)] all triples $xx'w$ with $x,x'$ in the same $X_i$ and $w\in W$,
+\item[(A4)] some triples $xx'p$ with $x\in X_i,x'\in X_j$, $i\ne j$, $p\in P_i\cup P_j$,
+\item[(A5)] some triples $xzq$ with $x\in X_1$, $z\in Z$, $q\in Q$, and some triples $xwr$ with $x\in X$, $w\in W$, $r\in R$.
+\end{itemize}
+All other triples are initial. If the free triple is $uvc$, we say that we are in the row $uv$ at the column $c$. The step from $uvc$ to $uvc'$ uses $ucc'$ and $vcc'$, and the step from $uvc$ to $uv'c$ uses $uvv'$ and $vv'c$.
+
+\emph{Rows $xx'$ with $x\in X_i$, $x'\in X_j$, $i\ne j$.} Within such a row we can step between columns in $P_i\cup P_j$, and between such a column and an element of $Z$ or $W$. From the row $xy$ we can step to the row $xy'$ at a column $p\in P_i$, if $x\in X_i$ and $y,y'\notin X_i$. All triples used are initial. In particular $yy'p$ is not of the kind (A4). This is called a switch.
+
+\emph{Start.} The free triple of $F_0$ will be $xp_0c$ with $x\in X_3$, $p_0\in P_3$ and a normal vertex $c$. We step to $xp_0x'$ with $x'\in X_2$.
+
+\emph{First phase.} We take the triples $(s,z,w)$ in an order in which $z-w$ does not decrease. For each of them we go to the row $x_1x_2$, switch to the row $x_1x_3$ and visit there $z$, a column $p$ and $w$. Then we switch to the row $x_2x_3$ and do the same, and switch back to $x_1x_2$, where we visit $z$. Now the free triple is $x_1x_2z$, and we take the event with $S=\{z,w\}$ and $r'=x_1x_2w$. From $x_1x_2w$ we step to a column in $P_1\cup P_2$. Two of the vertices $x_i$ determine $s$ and
+\[
+ \sigma=z+w,
+\]
+so together with $z$ or $w$ they determine the event. Also $x_i,z,w$ determine the event. Hence all triples which are created here are new. To go from the row $x_1x_2$ to the row $x_1'x_2'$ of the next event we use the switches
+\begin{equation}\label{eq:route}
+ x_1x_2\to x_1y\to x_1'y\to x_1'x_2'
+\end{equation}
+with some $y\in X_2$, or one switch if the rows have a common vertex.
+
+\emph{Condition $(*)$.} Let $q$ be a set of four vertices which becomes available in the event of $(s,z,w)$ and does not contain $x_1x_2w$. Then $q=\{x_i,z,w,y\}$, where $yzw$ is covered. In the first phase this implies that $y$ belongs to the event of some $(s',z,w)$, say $y=x_j(\cdot)$. As $x_iyw$ is covered, $x_i$ and $y$ are not in the same set by (A3), so $j\ne i$. If $s'=s$, $q$ is one of the new facets. Let $s'\ne s$. The triples $x_iyz$ and $x_iyw$ are covered, so they belong to events that are the present one or earlier. These events have the same value $\sigma^*$ of $\sigma$ and the same $s^*$, since both are determined by $x_i$ and $y$. The first event contains $z$ and has the time $z-(\sigma^*-z)=2z-\sigma^*$. The second one has the time $\sigma^*-2w$. Neither of them exceeds $z-w$. The mean of the two times is $z-w$, so both are equal to $z-w$ and $\sigma^*=z+w$. For given $\sigma$ the vertex $x_i$ determines $s$, and so does $y$. Hence $s^*=s=s'$, a contradiction.
+
+\emph{Second phase.} We visit all rows $xx'$ with $x\in X_i$, $x'\in X_j$, $i\ne j$, on a route that uses each row once and at most ten additional rows. For example we go through $X_2\times X_3$ row by row, back and forth, then through $X_1\times X_3$ and $X_1\times X_2$. In each row we visit all remaining $w\in W$, then a column in $P_i\cup P_j$, and then all remaining $z\in Z$. The last row is that of $x_1(1)$ and $x_2(2m-1)$, and there we visit $z=1$ last. This is possible, because a corresponding event would have $\sigma=2m$ and $w=2m-1>m$. Now all triples of the kinds (A2) and (A4) are covered, and the free triple is $x_1(1)\,x_2(2m-1)\,z$ with $z=1$. We step to $x_1(1)zq$ with $q\in Q$.
+
+\emph{Third phase.} Now we visit all rows $zw$ with $z\in Z$, $w\in W$. For fixed $z$ the vertex $w$ runs through $1,\dots,m$, and for the next $z$ in the opposite direction. We enter the row of $z$ and $w=k$ by the step from $x_1(k)zq$ to $wzq$ and leave it by a step from $wzq'$ to $x_1(k)zq'$ with $q'\ne q$. Here $x_1(k)zw$ is covered, since every $x_1$ occurs with every pair $z,w$. Between these rows we step from $x_1(k)zq'$ to $x_1(k\pm1)zq'$, or to $x_1(k)(z+1)q'$ after the last $w$ for this $z$. If $q$ runs through $Q$ periodically, no triple is created twice. In the row $zw$ we visit all vertices $v$ for which $vzw$ is not covered, except for the $z'\in Z$ for which the row $z'w$ comes later and the $w'\in W$ for which the row $zw'$ comes later. Vertices which are not normal alternate with normal ones. Then all steps in the row use initial triples or triples $z'wc$ and $zw'c$ with $c$ normal, which were covered in earlier rows. After this all triples of the kind (A1) are covered. We leave the last row not at a column in $Q$ but at some $r\in R$, and step from $zwr$ to $xwr$ with $x\in X$.
+
+\emph{Fourth phase.} Finally we visit all rows $xw$ with $x\in X$, $w\in W$. The vertices $x$ are taken in an order in which consecutive ones are in different sets $X_i$, and for each $x$ the vertex $w$ runs through $W$, back and forth. We enter each row at some $r\in R$ and leave it at some $r'\ne r$. The steps from $xwr$ to $xw'r$ and to $x'wr$ use initial triples and $xx'w$, which is covered. In the row $xw$ we visit all earlier $x'$ in the same set $X_i$ as $x$. The steps use triples $xrx'$ and $xx'x''$, which are initial, and $wrx'$ and $wx'x''$, which are initial or were created in the rows of $x'$ and $x''$. This covers all triples of the kind (A3), and all triples are covered at the end.
+
+\emph{Choices.} We show that a column in $P_1\cup P_2\cup P_3$ can always be chosen. Two vertices $x_i,x_j$ are in at most $m$ events. The vertex $x_1$ is in $m^2$ events, so at most $2m^2$ routes \eqref{eq:route} start or end at $x_1$. Hence there are at most $m$ elements $y\in X_2$ for which the row $x_1y$ was already used $2m$ times in the middle of a route. So for $m>4$ we can choose $y$ such that $x_1y$ and $x_1'y$ were used less often. Then no row is visited more than $4m+20$ times, and in each visit at most six columns are used. For a switch we need an element of $P_i$ that was not used in either of the two rows. It exists since $P_i$ has $1000m$ elements.
+
+\emph{Initial family.} The $35$ sets
+\begin{center}\small
+0124 0126 0134 0135 0137 0157 0167 0235 0236 0237 0246 0247 0256 0345 0357 0367 0456 1236\\
+1237 1245 1257 1347 1356 1456 1457 1467 1567 2345 2346 2356 2467 2567 3456 3457 3467
+\end{center}
+on eight vertices form a peelable family which covers all $56$ triples, and only $047$ is free. We start with this family on normal vertices and take $N=\{0,\dots,6\}$. The other vertices are added one after the other, first the normal ones and then $P_1,P_2,P_3,Q,R,Z,X_1,W,X_2,X_3$. Suppose that the present family $F'$ covers exactly the initial triples on the present vertex set and has exactly one free triple $\ell$. Let $v$ be the next vertex, and let $\Gamma$ be the graph of all pairs $uu'$ for which $uu'v$ is initial. If $\mathcal L$ is a peelable family of triangles which covers exactly $\Gamma$, consists of initial triples, contains $\ell$ and has exactly one free edge $e$, we can add all $\{v\}\cup t$ with $t\in\mathcal L$. The new family is peelable, since we can first remove the new sets in the order of a peeling of $\mathcal L$. Its only free triple is $\{v\}\cup e$, and it covers exactly the initial triples on the new vertex set.
+
+We obtain $\mathcal L$ from Lemma~\ref{lem:fill}. For the first $v$ we take $k=1$, $y_1=7$ and $\{p,a\}=\{0,4\}$, so that $\ell=y_1pa$. For later $v$ let $u$ be the vertex which was added before $v$. Then $\ell=\{u,y,c\}$ where $y$ is the last vertex of the path used for $u$, and $c\in N$. The path for $v$ consists of all present vertices outside $N$, except for those in $Z$ if $v\in W$. The columns are normal and come first. Then the vertices which are not normal alternate with normal ones, and the path ends with a normal vertex. If $v$ is normal, all vertices are normal and are columns. By induction $y$ is normal. We arrange that $u$ and $y$ are consecutive, by taking $y$ as the last column if $u$ is not normal, and take $p=c$. This is possible because $u$ is on the path. In fact, a vertex in $W$ is never added directly after one in $Z$. There are fewer than $3100m$ vertices which are not normal and more than $9\cdot10^4m$ normal ones, so the columns are sufficiently many. If $c$ is normal and $x$ is on the path, $xcv$ is initial. If $xy'\in\Gamma$ and $c$ is normal, $xy'c$ is initial, since otherwise $\{x,y'\}$ would meet $Z$ and $W$, and $xy'v$ would not be initial. So $\mathcal L$ consists of initial triples. For the last vertex $v\in X_3$ we let the path end with $p_0\in P_3$. Then the free triple is $vp_0c$ with $c\in N$, as required at the start.
+
+There are $m^3$ events. By Lemma~\ref{lem:principle} there is a maximal peelable family with at most $\binom{n-1}3-m^3+\binom{n-1}2$ members.
+\end{proof}
+
+\paragraph{Higher dimension.} Let $d>3$. The following lemma with $e=3$ and $|U|=\lceil n/2\rceil$ completes the proof of Theorem~\ref{thm:three}.
+
+\begin{lemma}
+Let $2\le e<d$ and $k=d-e$. Let $[n]$ be the disjoint union of $U$ and $V$, and let $G$ be a maximal peelable family of $(e+1)$-subsets of $U$. Then there is a maximal peelable family $F$ of facets on $[n]$ with
+\[
+ \binom{n-1}d-|F|=\binom{|V|}k\Bigl(\binom{|U|-1}e-|G|\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+Fix $w\in U$. For a facet we call the number of its elements in $V$ its level. Let $F$ consist of all facets which contain $w$ and have a level different from $k$, and of all $S\cup T$ with $S\subseteq V$, $|S|=k$, $T\in G$. The formula for $|F|$ is clear.
+
+We first remove the facets $f$ of level greater than $k$ through $f\setminus\{w\}$. Any other member of $F$ which contains this ridge would not contain $w$ and would have level $k$, which is impossible. Then we remove the facets of level $k$, for each $S$ in the order of a peeling of $G$, through $S\cup\pi$ with the pivots $\pi$. The other members which contain this ridge have the same $S$ or level $k+1$. Finally we remove the facets of lower level through $f\setminus\{w\}$.
+
+Let $q\notin F$ be a facet of level $j$. We have to find a core in $F\cup\{q\}$. If $j\notin\{k,k+1\}$, then $w\notin q$, and the facets contained in $q\cup\{w\}$ form a core.
+
+Let $j=k$, $q=S\cup\tau$, and let $J$ be a core in $G\cup\{\tau\}$. We take all $S\cup T$ with $T\in J$ and all $(S\setminus\{i\})\cup\{w\}\cup T$ with $i\in S$, $w\notin T\in J$. The latter have level $k-1$ and are in $F$. Ridges which contain $S$ are covered twice as $J$ is a core. A ridge $(S\setminus\{i\})\cup T$ with $w\notin T$ is contained in two of the sets. A ridge $(S\setminus\{i\})\cup\{w\}\cup\pi$ with $|\pi|=e$ is contained in as many of the sets as there are $T\in J$ which contain $\pi$, because the possible $T=\pi\cup\{w\}$ corresponds to $S\cup T$. A ridge which contains only $k-2$ elements of $S$ is contained in two sets.
+
+Let $j=k+1$ and $q=Q\cup\pi$ with $|Q|=k+1$. As $q\notin F$, $w\notin\pi$. Let $\tau=\pi\cup\{w\}$. If $\tau\in G$ let $J'=\{\tau\}$, otherwise let $J'=J\setminus\{\tau\}$ for a core $J$ in $G\cup\{\tau\}$. We take $q$, all $Q\cup(\tau\setminus\{u\})$ with $u\in\pi$, and all $(Q\setminus\{i\})\cup T$ with $i\in Q$, $T\in J'$. A ridge which contains $Q$ is contained in two of the first $e+1$ sets. The ridges $(Q\setminus\{i\})\cup(\tau\setminus\{u\})$ are covered by one of these sets and by a set with $T\in J'$. The other ridges with $k$ elements of $Q$ are covered twice, since $J$ is a core. A ridge with $k-1$ elements of $Q$ is contained in two sets.
+\end{proof}
+
+\section{Random order}\label{sec:random}
+
+\begin{proof}[Proof of Theorem~\ref{thm:random}]
+Give the facets independent uniform times in $[0,n]$ and propose them in this order. Let $H(t)$ be the family of all facets with time at most $t$. If a facet $\sigma$ with time $t$ is rejected, it is contained in a core whose members are $\sigma$ and accepted facets. So $\sigma$ belongs to a core in $H(t)$. We give a lower bound for the number of facets for which this is not the case.
+
+Consider the graph in which facets are joined to their ridges. Fix $t$. For a ridge $\varrho$ of a facet $\sigma$ let $a_0(\varrho,\sigma)=1$, and let $a_{j+1}(\varrho,\sigma)=1$ if there is a facet $\sigma'\ne\sigma$ in $H(t)$ containing $\varrho$ such that $a_j(\varrho',\sigma')=1$ for all $d$ ridges $\varrho'\ne\varrho$ of $\sigma'$. Otherwise it is $0$. If $\sigma$ is in a core in $H(t)$, induction shows that $a_j(\varrho,\sigma)=1$ for all its ridges $\varrho$ and all $j$. So $\sigma$ is accepted if one of these numbers is $0$ at its own time.
+
+Fix $j$ and $T$. A ridge is contained in $n-d$ facets, and each of them is in $H(t)$ with probability $t/n$. We explore the neighbourhood of radius $2j$ of a facet. As long as boundedly many vertices were found, the probability to meet one of them again in the next step in a new facet is $O(1/n)$. So the neighbourhood converges to a branching tree, in which each ridge has $\Pois(t)$ further facets, and each of these has $d$ further ridges. Hence, for $t\le T$, conditionally on the time $t$ of $\sigma$ the probability that all $a_j(\varrho,\sigma)$ are $1$ tends to $u_j(t)^{d+1}$, where $u_0=1$ and $u_{j+1}(t)=1-\exp(-tu_j(t)^d)$. Two facets without a common vertex have asymptotically independent neighbourhoods, also if their times are different. So the second moment method applies. Divided by $\binom nd$, the number of facets with time at most $T$ for which some $a_j(\varrho,\sigma)$ vanishes converges in probability to
+\[
+ \frac1{d+1}\int_0^T\bigl(1-u_j(t)^{d+1}\bigr)dt .
+\]
+The factor is correct as there are $\frac{n-d}{d+1}\binom nd$ facets, whose times have the density $\frac1n$. For $j\to\infty$, $u_j(t)$ decreases to the largest solution $u(t)$ of $u=1-\exp(-tu^d)$ in $[0,1]$. We let first $j$ and then $T$ tend to infinity. It remains to show that $\int_0^\infty(1-u^{d+1})dt=(d+1)L_d$. Let $t(v)=-\log(1-v)/v^d$ for $0<v<1$. This function has its only minimum at $v=x$ with the value $\lambda x^{-d}$. In fact $t'(v)=0$ means $e^\mu=1+d\mu$ for $\mu=-\log(1-v)$. So $u(t)=0$ for $t<t(x)$, and $u$ is the inverse function of $t(v)$ on $[x,1)$ after that. Integration by parts gives
+\[
+ \int_0^\infty(1-u^{d+1})dt=x^{d+1}t(x)+(d+1)\int_x^1v^dt(v)\,dv=\lambda x+(d+1)(1-x)(1+\lambda). \qedhere
+\]
+\end{proof}
+
+\paragraph{All orders.} For $d\ge3$ there is also a simple lower bound for all maximal families. For a set $\beta$ of $d-1$ vertices let $G_\beta$ be the graph on the other $n-d+1$ vertices in which $uv$ is an edge if $\beta\cup\{u,v\}\in F$. If $F$ is maximal and $G_\beta$ is not connected, no component of $G_\beta$ is a tree. Otherwise let $uv$ join a tree component to another component. The facet $q=\beta\cup\{u,v\}$ is in a core $J\subseteq F\cup\{q\}$. The edges $u'v'$ with $\beta\cup\{u',v'\}\in J$ form a graph without vertices of degree one, but the part of this graph in the tree component together with $uv$ has a vertex of degree one. So $G_\beta$ has at least $n-d$ edges. Every facet is counted for $\binom{d+1}2$ sets $\beta$. Hence
+\[
+ |F|\ge\frac{n-d}{\binom{d+1}2}\binom n{d-1}=\Bigl(\frac2{d+1}-o(1)\Bigr)\binom nd .
+\]
+
+\section{Status}\label{sec:status}
+
+AI systems developed, wrote and reviewed this work under Sinity's direction. No human has reviewed it independently.
+
+The folder \emph{lean} of the repository contains a formal proof of Theorem~\ref{thm:two}, including the asymptotic step (theorem \emph{Greedy.Triangles.maximal}), with Lean 4.37.1 and Mathlib. It uses Mathlib's version of the regularity lemma and only the standard axioms. Lemma~\ref{lem:count} and Lemma~\ref{lem:hits} are formalized for maximal families, with slightly different constants. The other theorems have written proofs only.
+
+A program in the repository carries out the constructions of Sections~\ref{sec:behrend} and \ref{sec:three} for small parameters with smaller auxiliary sets, and tests every facet. For $d=2$ it finds a maximal family on $907$ vertices with $8$ triangles fewer than $\binom{906}2$, from $12$ events. For $d=3$ it finds a maximal family on $267$ vertices with $4$ sets fewer than $\binom{266}3$, from $8$ events.
+
+In a literature search on 28 December 2026 we did not find an answer to the question of Linial and Peled. The search was not exhaustive.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
+\bibitem{Behrend} F. A. Behrend, On sets of integers which contain no three terms in arithmetical progression, \emph{Proc.\ Nat.\ Acad.\ Sci.\ USA}\ 32 (1946), 331--332.
+\bibitem{LP} N. Linial and Y. Peled, Enumeration and randomized constructions of hypertrees, \emph{Random Structures Algorithms}\ 55 (2019), 677--695, \arx{1801.02423}.
+\bibitem{RS} I. Z. Ruzsa and E. Szemer\'edi, Triple systems with no six points carrying three triangles, in \emph{Combinatorics (Keszthely, 1976)}, Colloq.\ Math.\ Soc.\ J\'anos Bolyai 18, 1978, 939--945.
+\end{thebibliography}
+\end{document}

@@ -1,9 +1,11 @@
 # Lean proofs
 
-Lean 4.37.1 with Mathlib v4.37.1. These files prove the finite statements
-below. They do not contain the asymptotic counts, the local limits, the rank
-estimates for the random constructions or the bounds on collapse probabilities.
-Those have written proofs only.
+Lean 4.37.1 with Mathlib v4.37.1. These files prove the statements below. The
+last four belong to the paper on greedy collapsible complexes and contain a
+complete proof of its Theorem 1, including the asymptotic step. All others are
+finite. The asymptotic counts, the local limits, the rank estimates for the
+random constructions and the bounds on collapse probabilities have written
+proofs only.
 
 | Statement | Where it is used | Lean |
 |---|---|---|
@@ -19,6 +21,10 @@ Those have written proofs only.
 | Hence a bound for the number of codes bounds the number of collapsible sets | the same | `Collapse.count`, `Collapse.simplex` |
 | Reverse count: planted sets with sum zero modulo 2 make a small binary corank unlikely | `cubes.pdf`, torsion of square trees | `Planting.reverse_count` |
 | The twenty squares of the 5-cube: 40 edges, each in two of the squares; sum zero modulo 2; linearly independent over the rationals | `cubes.pdf`, torsion of square trees | `FiveCube.incidence`, `FiveCube.even`, `FiveCube.independent` |
+| A maximal peelable family of triangles with a large deficit has many events with few hits | `greedy.pdf` Section 3 | `Greedy.Triangles.triangle_reduction` |
+| A dense family of edge-disjoint triangles with a linear order has cubically many hits | `greedy.pdf`, Section 4 | `Greedy.Dense.dense` |
+| A peelable family of triangles on n ≥ 1 vertices has at most C(n−1, 2) members | `greedy.pdf` | `Greedy.Triangles.upper` |
+| For every η > 0 and all large n, every maximal peelable family of triangles on n vertices has at least C(n−1, 2) − ηn² members | `greedy.pdf`, Theorem 1 | `Greedy.Triangles.maximal` |
 
 `HallCount.simplex` and `SignedSimplex.finite_bound` hold for all d < n and
 m > 0. The hypotheses of the other theorems are in their Lean statements.

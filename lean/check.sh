@@ -5,7 +5,7 @@
 set -euo pipefail
 here=$(cd -- "$(dirname -- "$0")" && pwd)
 tmp=$(mktemp -d)
-trap 'rm -rf -- "$tmp"' EXIT
+trap 'kill $(jobs -p) 2>/dev/null || true; rm -rf -- "$tmp"' EXIT
 cp "$here"/*.lean "$tmp/"
 if [[ -z "${LEAN_PATH:-}" ]]; then
   cd "$here"
@@ -16,10 +16,18 @@ export LEAN_PATH="$tmp:$LEAN_PATH" PATH
 test "$(lean --version | cut -d' ' -f3 | tr -d ,)" = '4.37.1'
 cd "$tmp"
 if grep -nwE 'sorry|admit|native_decide|axiom' ./*.lean; then echo 'Forbidden word' >&2; exit 1; fi
-for file in Hall Columns Extension Codes Boundary Count Torsion FiveCube; do
-  echo "Compiling $file"
-  lean -j1 -o "$file.olean" "$file.lean"
-done
+compile() {
+  local file
+  for file in "$@"; do
+    echo "Compiling $file"
+    lean -j1 -o "$file.olean" "$file.lean" || return 1
+  done
+}
+# The two groups do not depend on each other.
+compile Hall Columns Extension Codes Boundary Count Torsion FiveCube & first=$!
+compile Peel Packing Dense Greedy & second=$!
+wait "$first"
+wait "$second"
 lean -j1 Check.lean | tee Check.log
 python3 -I - "$tmp" <<'PY'
 from pathlib import Path

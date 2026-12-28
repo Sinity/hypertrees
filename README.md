@@ -18,6 +18,7 @@ sets of faces without redundancy that need not span.
 | [The torsion of uniform hypertrees](torsion.pdf) ([source](torsion.tex)) | How large is the finite homology group of a uniform hypertree? [Mészáros](https://arxiv.org/abs/2506.14694) answered this for the torsion-weighted measure. | It is smaller by an exponential factor than under the weighted measure. The exact upper edge on the exponential scale is found. The typical size stays open. |
 | [The binary homology of determinantal hypertrees](binary.pdf) ([source](binary.tex)) | For the torsion-weighted measure on two-dimensional hypertrees, homology modulo 2 [does not follow](https://arxiv.org/abs/2404.02308) the Cohen–Lenstra law. What is the limit of its dimension? | A Poisson number of small cocycles, with mean 0.000545… in closed form, plus the corank of a random binary matrix whose shape depends on that number. A law for the whole 2-primary part was announced before in a [preprint](https://doi.org/10.5281/zenodo.25147874) which is no longer available, and we claim no priority for the law. |
 | [The permanent of a random 1-out complex](one-out.pdf) ([source](one-out.tex)) | Every edge chooses a triangle containing it. Is the typical number of ways to match the chosen triangles back to edges determined by the local limit, as [Linial and Peled](https://arxiv.org/abs/1801.02423v1) asked? | Yes on the exponential scale, in every dimension. The constant is an integral against a spectral measure of the limiting tree. |
+| [Greedy collapsible complexes](greedy.pdf) ([source](greedy.tex)) | Add random triangles as long as the complex stays collapsible to a graph. How many does this process acquire, as [Linial and Peled](https://arxiv.org/abs/1801.02423) asked? | (1 − o(1))*n*²/2, whatever the order of the triangles. This theorem is verified in [Lean](lean/). From dimension three on, some orders lose a positive proportion of the faces. For a random order in these dimensions there is a lower bound. |
 | [Counting labelled rational hypertrees and the exponential cost of collapsibility](hypertrees.pdf) ([source](hypertrees.tex)) | How many hypertrees are there, and how many can be collapsed ([Linial and Peled](https://arxiv.org/abs/1801.02423v1), Conjecture 1.3 and Question 1.6)? | The exponential constant of the count, and an exponentially small bound on the fraction that collapse. The exact decay rate stays open. |
 
 ## An example
@@ -32,17 +33,19 @@ forests with fewer triangles, and [`forests/check.py`](computations/forests/chec
 formulas of the forest paper numerically. [`cubes/check.py`](computations/cubes/check.py) verifies a
 configuration of twenty squares used for torsion and counts the square trees of the 4-cube.
 [`covers/check.py`](computations/covers/check.py), [`torsion/check.py`](computations/torsion/check.py) and
-[`one-out/check.py`](computations/one-out/check.py) check finite identities of the other papers and compute their numerical tables. The programs need Python with NumPy. The proofs do not use them.
+[`one-out/check.py`](computations/one-out/check.py) check finite identities of the other papers and compute their numerical tables.
+[`greedy/check.py`](computations/greedy/check.py) builds two of the extremal families of the greedy paper and tests that they are maximal. The programs need Python with NumPy. The proofs do not use them.
 
 ## Proof status
 
 AI systems developed, wrote and reviewed the proofs under Sinity's direction.
-There has been no independent human review. The proofs are written proofs.
-The directory [lean](lean/) contains Lean 4 proofs of finite statements used in
+There has been no independent human review. The theorem on greedy triangle
+complexes has a complete Lean 4 proof. The other main theorems have written proofs.
+The directory [lean](lean/) also contains Lean proofs of finite statements used in
 them: the finite upper bounds for the counts, the rank of the simplicial
 boundary, the extension inequalities, the code for collapsible sets, the
 reverse count for torsion and the certificate for the twenty squares. Its
-[README](lean/README.md) lists them. The asymptotic statements, the local
+[README](lean/README.md) lists them. The other asymptotic statements, the local
 limits and the bounds for collapse probabilities are not formalized.
 
 ## Building

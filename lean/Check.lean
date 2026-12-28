@@ -3,6 +3,7 @@ import Count
 import Codes
 import Torsion
 import FiveCube
+import Greedy
 
 /-! The main statements and their axioms. `check.sh` accepts only `propext`,
 `Classical.choice` and `Quot.sound`. -/
@@ -24,3 +25,7 @@ import FiveCube
 #print axioms FiveCube.incidence
 #print axioms FiveCube.even
 #print axioms FiveCube.independent
+#print axioms Greedy.Triangles.triangle_reduction
+#print axioms Greedy.Dense.dense
+#print axioms Greedy.Triangles.upper
+#print axioms Greedy.Triangles.maximal
