@@ -1,0 +1,1147 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{174862}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Sinity},pdftitle={Collapsible hypertrees}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Collapsible hypertrees}
+\fancyhead[R]{\small Sinity}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pois}{\mathrm{Pois}}
+\newcommand{\Pro}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\rk}{\operatorname{rank}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Collapsible hypertrees\par}
+\medskip
+{\large Sinity}\qquad 28 December 2026\qquad Research preprint
+\end{center}
+\begin{abstract}
+A $d$-dimensional hypertree on $n$ labelled vertices is collapsible if all its $d$-faces can be removed one after the other, each through a free $(d-1)$-face. We answer several questions of Linial and Peled about these hypertrees. For fixed $d\ge2$ their number is $\bigl(e^{-J_d}n+o(n)\bigr)^{\binom{n-1}d}$ for a constant $J_d$ which is given by a variational problem, and a uniform rational hypertree is collapsible with probability $\exp(-\Omega(n^d))$. For $d=2$ we have $3-4\log2\le J_2<0.2712$. The greedy process, which adds random triangles as long as the complex stays collapsible, ends with $(1-o(1))\binom n2$ triangles for every order of the triangles, but in dimension $d\ge3$ some orders lose a positive proportion. The graph of all collapsible hypertrees, in which neighbours differ in one face, is connected for $d=2$. We give weak bounds for the mixing time of the corresponding chain and an exact sampler which takes time $\exp(O(n^{d-1/4}(\log n)^{5/4}))$. For trees made of $k$-dimensional faces of the $n$-cube the probability of collapse is again exponentially small if $k\ge3$. For $k=2$ it tends to zero more slowly, and the first homology of a uniform square tree has $2$-torsion of large rank.
+\end{abstract}
+
+\section{Results}
+
+\subsection{Collapsible families}\label{sec:defs}
+
+All logarithms are natural, except in Section~\ref{sec:sampler}. Fix $d\ge2$ and put
+\begin{equation}\label{eq:simplex}
+ a=d+1,\qquad b=n-d,\qquad D=\binom nd,\qquad M=\binom n{d+1}=\frac{bD}a,\qquad s=\binom{n-1}d .
+\end{equation}
+We call the $d$-subsets of $[n]$ \emph{ridges} and the $(d+1)$-subsets \emph{facets}. A ridge is \emph{covered} by a family $F$ of facets if it is contained in a member of $F$, and \emph{free} if it is contained in exactly one. We call $F$ \emph{collapsible} if it can be emptied by successive removal of facets which contain a free ridge of the remaining family. This is $d$-collapsibility of the simplicial complex which consists of $F$ and all faces of dimension less than $d$. There is no condition on collapses in lower dimension.
+
+If $F$ is collapsible and we choose a free ridge for each facet when it is removed, these ridges are different, and the boundaries of the facets, restricted to these rows, form a triangular matrix with entries $\pm1$ on the diagonal. So the boundaries are linearly independent over every field. They lie in a space of dimension $s$, the span of all boundaries, and $|F|\le s$. A \emph{hypertree} is a set of $s$ facets whose boundaries are linearly independent over $\mathbb Q$. A \emph{collapsible hypertree} is a collapsible family with $s$ members. An example is the \emph{cone} $K_o$, the set of all facets which contain the vertex $o$. Let $T$ be the number of hypertrees, $\mathcal C=\mathcal C_{n,d}$ the set of collapsible ones and $C=|\mathcal C|$.
+
+We use the same words for the $n$-dimensional cube. There we fix $2\le k<n$ and call the $(k-1)$-faces ridges and the $k$-faces facets. Now
+\begin{equation}\label{eq:cube}
+ a=2k,\qquad b=n-k+1,\qquad D=2^{n-k+1}\binom n{k-1},\qquad M=2^{n-k}\binom nk=\frac{bD}a ,
+\end{equation}
+and $s$ is the rank of the boundary matrix. The cube is contractible, so $D-s$ is the rank of the boundary map in dimension $k-1$, which is at most the number of $(k-2)$-faces, and
+\begin{equation}\label{eq:rho}
+ \varrho:=\frac{D-s}D\le\frac{2(k-1)}{b+1} .
+\end{equation}
+A \emph{cubical tree} is a set of $s$ facets with linearly independent boundaries, and $T$ and $C$ are the numbers of cubical trees and of collapsible ones. In both cases a facet contains $a$ ridges, a ridge lies in $b$ facets, and two ridges lie in at most one common facet. For the simplex $\varrho=\frac dn$.
+
+For $a\ge3$ let $\lambda=\lambda_a>0$ be the solution of $\frac1\lambda-\frac1{e^\lambda-1}=\frac1a$ and
+\begin{equation}\label{eq:Imax}
+ I_a=\max_{v>0}\Bigl(\log\frac v{1-e^{-v}}-\frac va\Bigr)=\log\frac\lambda{1-e^{-\lambda}}-\frac\lambda a .
+\end{equation}
+By \cite[Theorem~1]{uniform}, for the simplex and fixed $d$, and for the cube and fixed $k$,
+\begin{equation}\label{eq:count}
+ \log T=s(\log b-I_a)+o(D).
+\end{equation}
+
+Linial and Peled \cite{LP} proved $C\ge\bigl(e^{-\sum_{j=2}^d1/j}\,n\bigr)^{s(1+o(1))}$. They conjectured that $C/T\to0$, asked whether $C/T$ is exponentially small in $n^d$, and suggested to improve the lower bound for $C$. They also asked whether one can go from every collapsible hypertree to every other one by exchanging single facets, and how many facets a random greedy process acquires. We treat these questions in turn.
+
+\subsection{The number of collapsible hypertrees}
+
+\paragraph{Templates.} Let $\Lambda$ be a finite probability space, whose elements are called labels. A \emph{template} on $\Lambda$ consists of a finite totally ordered set of times and, for every $x\in\Lambda^d$, a joint law of a \emph{threshold} $U\in[0,1]$ and a time $\tau$. These laws are the same for $x$ and for all permutations of $x$. Let $x$ consist of $d$ independent labels, and let $y$ be a further independent label. We write $x^{i\leftarrow y}$ for the result of replacing $x_i$ with $y$. Put
+\[
+ q(x,t)=\E_y\prod_{i=1}^d\Pro\bigl(\tau<t\mid x^{i\leftarrow y}\bigr).
+\]
+The \emph{cost} and the \emph{defect} of the template are
+\[
+ H=\E_x\,\KL\bigl(\mathcal L(U\mid x)\,\|\,\mathrm{Unif}[0,1]\bigr),\qquad
+ B=\E\bigl(U-q(x,\tau)\bigr)_+ .
+\]
+Here $\KL$ is relative entropy, which may be infinite. Let
+\[
+ J_d=\lim_{\varepsilon\downarrow0}\ \inf\{H:\text{templates with }B\le\varepsilon\}.
+\]
+
+\begin{theorem}\label{thm:rate}
+For every fixed $d\ge2$ we have $\log C=s(\log n-J_d+o(1))$.
+\end{theorem}
+
+\begin{theorem}\label{thm:bounds}
+We have
+\[
+ 0.2274<3-4\log2\le J_2<0.2712,\qquad
+ I_a+\gamma_d\le J_d\le J_2+\sum_{j=3}^d\frac1j,\qquad \gamma_d=\Bigl(\tfrac32\log3-\tfrac{13}9\Bigr)\Bigl(\frac29\Bigr)^d .
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:rare}
+For every fixed $d\ge2$ a uniform hypertree is collapsible with probability $\exp(-s(J_d-I_a+o(1)))$, and $J_d-I_a\ge\gamma_d>0$. For $d=2$ we have $0.0547<J_2-I_3<0.0986$.
+\end{corollary}
+\begin{proof}
+This follows from \eqref{eq:count} and Theorems~\ref{thm:rate} and~\ref{thm:bounds}. We have $I_3=0.17264\ldots$ and $\gamma_d>\frac15(\frac29)^d$.
+\end{proof}
+
+This proves Conjecture 1.3 of \cite{LP} and gives an affirmative answer to their Question 1.6. The inequality $C\le e^{-s(\gamma_d-o(1))}T$ and the bound $J_2\ge3-4\log2$, stated as a bound for $C$, are also proved in Lean (Section~\ref{sec:status}). Up to factors $e^{o(n^2)}$ there are between $(0.762\,n)^{n^2/2}$ and $(0.797\,n)^{n^2/2}$ collapsible hypertrees for $d=2$, among approximately $(0.841\,n)^{n^2/2}$ hypertrees. The lower bound for $T$ in \cite{LP} is, for $d=2$, approximately $(0.751\,n)^{n^2/2}$. Linial and Peled suggested that $C$ could be smaller than this bound. This is not the case for $d=2$. We do not know a closed formula for $J_d$.
+
+\paragraph{Meaning of the variational problem.} We read a collapse backwards. Then ridges become active one after the other, and a ridge with threshold $U$ can become active as soon as there are $\lceil bU\rceil$ facets which contain it and whose other ridges are active. The number $C$ is $b^s$ times the probability that this activates all ridges for independent uniform thresholds, up to a factor $e^{o(s)}$. A template describes a profile of thresholds and activation times, $q$ is the available proportion of facets, and $H$ is the price for the thresholds. The order of the activation is chosen after the thresholds are known. Theorem~\ref{thm:rate} says that this freedom has no price.
+
+\subsection{Cubical trees}
+
+\begin{theorem}[Collapse for $k\ge3$]\label{thm:three}
+There is an absolute constant $c>0$ such that, for $k=k(n)\ge3$ with $b/(a^8\log a)\to\infty$ and large $n$,
+\[
+ \log C\le s(\log b-I_a)-\frac{cD}{a^2} .
+\]
+If $k\ge3$ is fixed, or if $k\to\infty$ with $b/(a^{14}\log^6a)\to\infty$, then a uniform cubical tree collapses with probability at most $e^{-cD/(2a^2)}$ for large $n$.
+\end{theorem}
+
+The condition on $b$ cannot be dropped entirely, since for $k=n-1$ every tree consists of all but one facet of the cube and collapses.
+
+\begin{theorem}[Collapse for $k=2$]\label{thm:two}
+Let $k=2$, so $D=n2^{n-1}$ and $s=D-2^n+1$. There are absolute constants $c,c'>0$ such that for large $n$
+\[
+ \exp\Bigl(-c'D\,\frac{(\log n)^{3/2}}{\sqrt n}\Bigr)\le\frac CT\le\exp\Bigl(-\frac{cD}{n^{16}}\Bigr) .
+\]
+The lower bound holds even for the proportion of trees that can be collapsed to one particular spanning tree of the cube graph.
+\end{theorem}
+
+\begin{theorem}[Torsion]\label{thm:torsion}
+Let $S$ be a uniform cubical tree for $k=2$ and $t=\bigl\lfloor2^{-23}(en)^{-20}2^{n-5}\binom n5\bigr\rfloor$. For large $n$, with probability at least $1-2^{-t}$, the finite group $H_1$ of the corresponding complex has more than $t$ even invariant factors. In particular its order exceeds $2^t$.
+\end{theorem}
+
+Here $t$ is of order $2^n/n^{15}$. So a uniform square tree is unlikely to be collapsible, but the exponential rate is $0$ on the scale $D$ of the entropy. The true order of $\log(T/C)$ is not determined.
+
+\subsection{Greedy collapsible families}
+
+Linial and Peled \cite[Section 5]{LP} suggest the following process. Add random facets one after the other, provided that the family stays collapsible, until this is no longer possible. ``How many $d$-faces does this process acquire before it halts?'' It halts at a collapsible family which is maximal under inclusion, and every maximal family is reached with positive probability. For $d=1$ the maximal families would be the spanning trees.
+
+\begin{theorem}\label{thm:gtwo}
+For every $\eta>0$ there is an $N$ such that for $n\ge N$ every maximal collapsible family $F$ of triangles on $n$ vertices satisfies
+\[
+ \binom{n-1}2-\eta n^2\le|F|\le\binom{n-1}2 .
+\]
+\end{theorem}
+
+So for $d=2$ the process acquires $(1-o(1))\binom n2$ triangles, whatever the random choices are. A complete proof of Theorem~\ref{thm:gtwo} has been checked with Lean (Section~\ref{sec:status}). The theorem has a robust version, which shows that the process is also fast.
+
+\begin{theorem}\label{thm:fast}
+For every $\varepsilon>0$ there is a constant $c$ with the following property. Let all triangles on $[n]$ be proposed in a uniformly random order, and accept a triangle if the accepted family stays collapsible. With probability tending to one, at least $(1-\varepsilon)\binom n2$ triangles have been accepted after $cn^2$ proposals.
+\end{theorem}
+
+The error term in Theorem~\ref{thm:gtwo} cannot be improved to a power of $n$ smaller than $n^2$.
+
+\begin{theorem}\label{thm:behrend}
+There is a constant $c$ such that for all large $n$ some maximal collapsible family of triangles on $n$ vertices has at most $\binom{n-1}2-n^2e^{-c\sqrt{\log n}}$ members.
+\end{theorem}
+
+In higher dimension maximal families can be much smaller than hypertrees.
+
+\begin{theorem}\label{thm:gthree}
+For every $d\ge3$ there is a $c_d>0$ such that for all large $n$ some maximal collapsible family of facets on $n$ vertices has at most $\binom{n-1}d-c_dn^d$ members. Every maximal family has at least $(\frac2{d+1}-o(1))\binom nd$ members.
+\end{theorem}
+
+The small family is the result for some orders of the facets, possibly with very small probability. For a random order we have the following bound. Let $\mu>0$ be the solution of $e^\mu=1+d\mu$, put $\xi=1-e^{-\mu}$ and
+\[
+ L_d=\frac{\mu\xi}{d+1}+(1-\xi)(1+\mu).
+\]
+
+\begin{theorem}\label{thm:random}
+Let $d\ge2$. With probability tending to one the greedy process on $n$ vertices halts with at least $(L_d-o(1))\binom nd$ facets.
+\end{theorem}
+
+We have $L_2=0.9419\ldots$, $L_3=0.8377\ldots$, $L_4=0.7446\ldots$ and $L_{10}=0.4440\ldots$. For $d=2$ Theorem~\ref{thm:gtwo} is stronger. For $d\ge3$ we do not know whether the process typically loses a positive proportion.
+
+\subsection{Exchange and exact sampling}
+
+In this part we also allow $d=1$, where $C=n^{n-2}$ and $\mathcal C$ is the set of spanning trees. Let $\mathcal G$ be the graph on $\mathcal C$ in which $X$ and $Y$ are adjacent if $|X\setminus Y|=1$. Linial and Peled \cite[Section~5]{LP} suggested to restrict the exchange chain for hypertrees to $\mathcal C$, and wrote that ``we do not even know whether the restricted chain is connected, not to speak of rapid mixing''.
+
+\begin{theorem}\label{thm:connected}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(i)] For $d=2$ and all $n\ge3$ the graph $\mathcal G$ is connected. The distance of $X$ to $K_o$ is $|X\setminus K_o|$. For $n\ge6$ the diameter is at least $s$. It is at most $s+2n-8$ for $n\ge7$ and at most $s+5$ for $n=6$.
+\item[(ii)] If $n\le d+3$, then $\mathcal G$ is connected with diameter at most $s$, and the distance of $X$ to $K_o$ is $|X\setminus K_o|$.
+\item[(iii)] For all $n$ and $d$ the cones are in the same component of $\mathcal G$, and this component has at least $C\exp(-s\,H_2(\frac{d+1}n))$ elements, where $H_2(v)=-v\log v-(1-v)\log(1-v)$.
+\end{itemize}
+\end{theorem}
+
+For fixed $d$ the exponent in (iii) is $O(n^{d-1}\log n)$, whereas $\log C=s\log n-O(s)$. We do not know whether $\mathcal G$ is connected for $d\ge3$ and $n\ge d+4$.
+
+The \emph{exchange chain} on $\mathcal C$ is defined as follows. Given $X$, choose a facet $f\notin X$ uniformly. Over $\mathbb Q$ the boundary of $f$ is a unique linear combination of the boundaries of the facets in $X$. Let $Q\subseteq X\cup\{f\}$ consist of $f$ and the facets which occur in it. Choose $g\in Q$ uniformly. If $X'=X\cup\{f\}\setminus\{g\}$ is collapsible, go to $X'$. Otherwise stay at $X$. The chain is symmetric, since the minimal dependent set $Q$ of $X\cup\{f\}$ is unique. So the uniform distribution on $\mathcal C$ is stationary.
+
+\begin{theorem}\label{thm:mixing}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(i)] For $d=2$ the spectral gap of the exchange chain is at least $e^{-(1/2+o(1))s}$.
+\item[(ii)] Let $d\ge2$ be fixed, and start the chain at a cone. After $\frac s{d+1}(\log n-\omega)$ steps with $\omega\to\infty$, the total variation distance to the uniform distribution on $\mathcal C$ tends to $1$.
+\end{itemize}
+\end{theorem}
+
+The bound in (i) is weak. But it is much better than the trivial estimate by a power of $C=e^{(1+o(1))s\log n}$. The analogous chain on all bases of a matroid is rapidly mixing \cite{ALOV}, which does not say anything about the restricted chain.
+
+\begin{theorem}\label{thm:sampler}
+Let $d\ge2$ be fixed. There is a randomized algorithm which outputs a uniformly random element of $\mathcal C_{n,d}$ after an expected number of
+\[
+ \exp\bigl(O_d(n^{d-1/4}(\log n)^{5/4})\bigr)
+\]
+bit operations, in polynomial space. A deterministic algorithm with the same bounds computes $\log C$ up to an additive error $O_d(n^{d-1/4}(\log n)^{5/4})$.
+\end{theorem}
+
+This should be compared with a simple method. Choose a set of $D-s$ ridges and a vector in $[b]^s$ uniformly, decode it as in Section~\ref{sec:codes}, and accept the result $X$ only if the chosen set is the first possible set of roots for $X$. Since $\log C=s\log n-O(s)$, this gives a uniform element of $\mathcal C$ in expected time $\exp(O(n^d))$. So the gain is a factor of order $n^{-1/4}(\log n)^{5/4}$ in the exponent. The result is theoretical. The algorithm is also a rejection method, whose proposals are products of independent choices. The point is that a family of only $\exp(O(n^{d-1/4}(\log n)^{5/4}))$ product measures suffices to cover $\mathcal C$ efficiently.
+
+\subsection{Methods}
+
+Section~\ref{sec:codes} encodes a collapse by an \emph{activation code}, a vector in $[b]^s$. Almost all later sections use it. The number of collapsible hypertrees becomes a large deviation probability for independent uniform marks. Sections~\ref{sec:converse} and~\ref{sec:achieve} prove Theorem~\ref{thm:rate}, by a regularity partition in which every star has its own time scale, and Sections~\ref{sec:lower} and~\ref{sec:upper} estimate $J_d$. In a cube the facets through a $(k-3)$-face are the triangles of a complete graph. For $k\ge3$ typical marks do not let the activation pass a certain density in most of these graphs (Section~\ref{sec:links}). For $k=2$ there are no such triangles. In Sections~\ref{sec:profile} and~\ref{sec:transfer} we construct activations that sweep through the cube along random directions, at a cost which vanishes in the limit. Section~\ref{sec:torsion} plants small configurations with torsion.
+
+In the proof of Theorem~\ref{thm:gtwo} (Sections~\ref{sec:cores} to~\ref{sec:density}) we build $F$ in the reverse order of a collapse and follow small classes of edges which are linked by triangles. A loss requires many \emph{events}, in which such a class ends. The events form a family of edge-disjoint triangles with a time order, and the maximality of $F$ limits the number of triangles which consist of edges of different events. A version of the triangle removal argument \cite{RS}, in which only a graph without time order is regularized, shows that there are $o(n^2)$ events. For tetrahedra the corresponding argument breaks down since a tetrahedron through a new edge needs two older triangles, and these can be created at times which exclude each other. Section~\ref{sec:three} exploits this. In the opposite direction, the constructions of Sections~\ref{sec:one} to~\ref{sec:three} keep exactly one free ridge at all times. Then every other facet that becomes available contains this ridge and closes the whole family. The exchanges in Section~\ref{sec:conn} change one entry of a certificate at a time, and the sampler in Section~\ref{sec:sampler} replaces the regularity partition by an effective approximation of codes by product measures.
+
+\section{Activation codes}\label{sec:codes}
+
+This section holds for the simplex and for the cube. Fix a set $Z$ of $D-s$ ridges, the \emph{roots}. The other ridges are called \emph{pivots}. A \emph{certificate} with roots $Z$ is a function $\phi$ which assigns to every pivot $e$ a facet $\phi(e)\supset e$ such that all ridges become active if we start with the roots as active ridges and activate a pivot $e$ as soon as all other ridges of $\phi(e)$ are active. A \emph{code} is a vector $L=(L_e)_{e\notin Z}$ in $[b]^s$. For a code we start again with the roots as active ridges. Fix an order of all pairs $(e,f)$ with $e\subset f$, $e\notin Z$. A pair is \emph{ready} if $e$ is not active and all other ridges of $f$ are active. As long as there is a ready pair which has not been tested, test the first one. When $L_e$ pairs with the ridge $e$ have been tested, activate $e$, and let $\phi_L(e)$ be the facet in the last of these tests. The code is \emph{successful} for $Z$ if finally all ridges are active.
+
+\begin{lemma}\label{lem:codes}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(i)] This part holds for every set $Z$ of ridges. The final set of active ridges is the smallest set $A\supseteq Z$ which contains every ridge $e$ having at least $L_e$ facets whose other ridges are all in $A$. In particular we may activate the ridges in any order in which each $e$ has at least $L_e$ such facets at its activation.
+\item[(ii)] The map $L\mapsto\phi_L$ is a bijection from the successful codes for $Z$ to the certificates with roots $Z$.
+\item[(iii)] If $\phi$ is a certificate, the facets $\phi(e)$ are different and form a collapsible set of $s$ facets. This set $X$ and $Z$ determine $\phi$. Conversely each collapsible set of $s$ facets arises from a certificate for some set of roots.
+\item[(iv)] For a successful code each facet is tested at most once. Hence $\sum_{e\in A\setminus Z}L_e$ is at most the number of facets all of whose ridges are in $A$, if $A$ is the set of active ridges at some time. In particular $\sum_{e\notin Z}L_e\le M$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(i) At the end all ready pairs have been tested, so the final set has the property. Conversely, by induction all ridges that are activated belong to every set with the property.
+
+(ii) Given a certificate $\phi$, run the same procedure and activate $e$ exactly when it is tested with $\phi(e)$. If the procedure stopped early, take the first inactive ridge $e$ in an order in which $\phi$ activates everything. Then $(e,\phi(e))$ is ready and was tested, a contradiction. Let $L_e$ be the number of tests of $e$. By induction the procedure for $L$ makes the same tests, and $\phi_L=\phi$. If on the other hand $L$ is successful, then $\phi_L$ is a certificate, and the procedure for $\phi_L$ makes the same tests as that for $L$.
+
+(iii) Let $e_1,\dots,e_s$ be an order of activation. All ridges of $\phi(e_i)$ are in $Z\cup\{e_1,\dots,e_i\}$. So the facets $\phi(e_i)$ are different, and we can remove $\phi(e_s),\dots,\phi(e_1)$ in this order through $e_s,\dots,e_1$. The boundary matrix of these facets, restricted to the rows $e_i$, is triangular. A triangular matrix with nonzero diagonal has only one nonzero term in the expansion of its determinant. So $X$ and $Z$ determine $\phi$. Conversely a collapse of $X$ gives $s$ different ridges through which the facets are removed. With the set $Z$ of all other ridges and the inverse order we obtain a certificate.
+
+(iv) When $f$ is tested with $e$, all its other ridges are active, so it cannot be tested with another ridge before or afterwards. The $L_e$ facets tested with $e$ have only active ridges after the activation of $e$.
+\end{proof}
+
+Let $U=(U_e)_{e\notin Z}$ consist of independent uniform numbers in $(0,1]$, and let $\mathcal S(Z)$ be the event that the code $L_e=\lceil bU_e\rceil$ is successful for $Z$. The lemma gives for every set $Z$ of $D-s$ ridges
+\begin{equation}\label{eq:codes}
+ b^s\,\Pro(\mathcal S(Z))\le C\le\binom Ds\,b^s\max_{Z'}\Pro(\mathcal S(Z')) .
+\end{equation}
+Dong \cite{Dong} gives a related bijection. Let $H$ be the bipartite graph of the pivots and the facets. The vectors $(L_e-1)$ for the successful codes are exactly the nonnegative $B$-parking functions of $H$ on the set of pivots, and Theorem~4.1 of \cite{Dong} maps them to the uniquely restricted matchings of $H$ that cover all pivots.
+
+For upper bounds we shall also use marks which are not uniform. Let
+\[
+ f_\lambda(u)=\frac{\lambda e^{-\lambda u}}{1-e^{-\lambda}}=e^{I_a+\lambda/a-\lambda u}\qquad(0\le u\le1)
+\]
+with the $\lambda$ of \eqref{eq:Imax}. This is a probability density with mean $\frac1\lambda-\frac1{e^\lambda-1}=\frac1a$. Since $\frac1{e^\lambda-1}>0$ we have $\lambda<a$. Put $x=f_\lambda(1)=\frac\lambda{e^\lambda-1}=1-\frac\lambda a$. Then $f_\lambda(0)=\lambda+x=1+\lambda(1-\frac1a)<a$, so $x\le f_\lambda\le a$.
+
+\begin{lemma}\label{lem:tilt}
+Let $\Pro_\lambda$ be the law under which the marks $U_e$ are independent with density $f_\lambda$. Then
+\[
+ C\le\binom Ds\,b^s\,e^{-sI_a+\varrho D}\max_Z\Pro_\lambda(\mathcal S(Z)) .
+\]
+\end{lemma}
+\begin{proof}
+On $\mathcal S(Z)$ we have $\sum U_e\le\frac1b\sum L_e\le\frac Mb=\frac Da$ by Lemma~\ref{lem:codes}(iv). So the density of the uniform law with respect to $\Pro_\lambda$ is at most $\exp(-s(I_a+\frac\lambda a)+\frac{\lambda D}a)=\exp(-sI_a+\frac\lambda a\varrho D)$ there. Use \eqref{eq:codes}.
+\end{proof}
+
+\section{From an activation order to a template}\label{sec:converse}
+
+In this and the next section we prove Theorem~\ref{thm:rate}. Since $\log\binom Ds=\log\binom D{D-s}=O(\frac{D\log n}n)=o(s)$ and $\log b=\log n+o(1)$, it follows from \eqref{eq:codes} and two statements:
+\begin{align}
+ -\log\Pro(\mathcal S(Z))&\ge s(J_d-o(1))\quad\text{uniformly in }Z,\label{eq:converse}\\
+ -\log\Pro(\mathcal S(Z_1))&\le s(J_d+o(1))\quad\text{for the set }Z_1\text{ of all ridges which contain the vertex }1.\label{eq:achieve}
+\end{align}
+The set $Z_1$ has $\binom{n-1}{d-1}=D-s$ elements. We have $J_d<\infty$. In fact, let $\Lambda$ have one element, let $V$ be uniform in $[0,1]$, $U=V^d$, and let $\tau$ be $V$ rounded up to a multiple of $\frac1k$. Then $q(x,\tau)\ge(V-\frac1k)_+^d$. So $B\to0$ for $k\to\infty$, while $H=d-1-\log d$ for all $k$.
+
+Now we prove \eqref{eq:converse}. Let the roots also have independent uniform numbers $U_e$, which are not used. Suppose that $\mathcal S(Z)$ holds. We order all $D$ ridges, first the roots and then the others in the order of an activation. A global partition of this order into boundedly many intervals would lose too much information. For example, if $d=2$ and the edges are ordered by their larger vertex, most pairs of edges with a common larger vertex are in the same interval. We therefore use separate intervals for each star.
+
+\paragraph{Colours.} Let $G,P,m\in\mathbb N$ and $\delta>0$ be constants. For every $(d-1)$-set $\sigma$ we divide the $n-d+1$ ridges which contain $\sigma$, in the given order, into $G$ groups of consecutive ridges, whose sizes differ by at most one. Let $\mathcal I_{\sigma,1},\dots,\mathcal I_{\sigma,G}$ be the intervals of positions in $\{1,\dots,D\}$ which end at the positions of the last elements of the groups, where the last interval ends at $D$. All these intervals together are called the \emph{schedule}. The number of possible schedules is at most $D^{G\binom n{d-1}}=e^{o(D)}$. Let $x=(x_1,\dots,x_d)$ consist of different elements of $[n]$. The colour of $x$ is $(\kappa_1,\dots,\kappa_d,\beta)$, where $\kappa_i$ is the number of the group of the ridge $\{x_1,\dots,x_d\}$ in the star of $\sigma=\{x_j:j\ne i\}$, and $\beta$ is the number of the interval $(\frac{\beta-1}P,\frac\beta P]$ which contains $U_e$ for this ridge $e$. The position of the ridge is contained in all intervals $\mathcal I_{\sigma,\kappa_i}$, so their intersection is not empty. All $x\in[n]^d$ with a repetition have one further colour.
+
+Let $e=\{x_1,\dots,x_d\}$ be a ridge that is not a root, and $y\notin e$. The ridge $x^{i\leftarrow y}$ is in the same star of $\{x_j:j\ne i\}$ as $e$. If its group in this star has a smaller number than that of $e$, it precedes $e$ in the order. For at least $bU_e$ vertices $y$ all $d$ ridges $x^{i\leftarrow y}$ precede $e$. For at most $d(\frac{n-d+1}G+1)$ of these $y$ one of them is in the same group as $e$. Let $z(x)$ be the proportion of all $y\in[n]$ such that $y\notin e$ and for $i=1,\dots,d$ the number of the group of $x^{i\leftarrow y}$ is smaller than $\kappa_i(x)$. Then
+\begin{equation}\label{eq:z}
+ \frac{\beta(x)}P-z(x)\le\frac1P+\frac dG+O\Bigl(\frac1n\Bigr).
+\end{equation}
+
+\paragraph{Regularization.} We consider partitions of $[n]^d$ which are invariant under permutations of the coordinates. Start with the common refinement of the following partitions: into $x$ with and without repetitions, and for each $\kappa\in[G]^d$ into $x$ for which the intersection of the $\mathcal I_{\sigma,\kappa_i}$ is empty and those for which it is not. This partition depends only on the schedule. For a colour $c$ let $f_c$ be its indicator function and $g_c$ the function which is equal to the average of $f_c$ on each cell. Suppose that for some $c$ there are $h_1,\dots,h_d:[n]^d\to\{0,1\}$, where $h_i(x)$ does not depend on $x_i$, with
+\[
+ \bigl|\E\,(f_c-g_c)h_1\cdots h_d\bigr|>\delta
+\]
+for the uniform distribution on $[n]^d$. Then we refine the partition by $h_1,\dots,h_d$ and all their images under permutations of coordinates. The product $h_1\cdots h_d$ is constant on the new cells. By the Cauchy--Schwarz inequality and orthogonality $\E g_c^2$ increases by more than $\delta^2$, and $\E g_{c'}^2$ does not decrease for the other colours. As $\sum_c\E g_c^2\le1$, we stop after at most $\delta^{-2}$ steps. The number of cells at the end is bounded in terms of $d,G,P,\delta$. The number of possible partitions for a given schedule is at most $e^{O(n^{d-1})}$, since each function $h_i$ is given by $n^{d-1}$ bits.
+
+\paragraph{The template.} Let $\Lambda=[n]$ with the uniform distribution. For $x\in[n]^d$ we choose the colour $c$ with probability $g_c(x)$. If $x$ has a repetition, let $\tau=1$ and let $U$ be uniform in $[0,1]$. Otherwise the colour is $(\kappa,\beta)$. Let $U$ be uniform in $(\frac{\beta-1}P,\frac\beta P]$, and let $\tau$ be the first position in the intersection of the $d$ intervals $\mathcal I_{\sigma,\kappa_i}$. This intersection is not empty. In fact, $g_c(x)>0$ implies that the cell of $x$ contains an element of colour $c$, and by the choice of the first partition all elements of the cell have the property in question. Permutations of coordinates permute the cells and the colours, so we have a template.
+
+\begin{lemma}\label{lem:defect}
+The defect of this template is at most
+$\frac1P+\frac dG+\frac1{\sqrt m}+N\delta+O_{d}(\frac1n)$, where $N$ depends only on $d,G,P,m$.
+\end{lemma}
+\begin{proof}
+If $x$ and $x^{i\leftarrow y}$ have no repetitions and get the colours $(\kappa,\beta)$ and $(\kappa',\beta')$ with $\kappa_i'<\kappa_i$, the time of the second is smaller, because the times are contained in the disjoint intervals $\mathcal I_{\sigma,\kappa'_i}$ and $\mathcal I_{\sigma,\kappa_i}$ of the same star. Hence $q(x,\tau)\ge z^g(x,\kappa)$ with
+\[
+ z^g(x,\kappa)=\E_y\prod_{i=1}^d\ \sum_{c:\,\kappa_i(c)<\kappa_i}g_c(x^{i\leftarrow y}),
+\]
+where only colours of $x$ without repetition occur. For the defect we obtain
+\[
+ B\le O(\tfrac1n)+\E_x\sum_cg_c(x)\,\bigl(\tfrac{\beta(c)}P-z^g(x,\kappa(c))\bigr)_+ .
+\]
+Let $z^f$ be the same expression with $f_c$ in place of $g_c$. With $f_c$ in place of $g_c$ in both places, the last expectation is the average of $(\frac{\beta(x)}P-z(x))_+$ over $x$ without repetition. By \eqref{eq:z} it is at most $\frac1P+\frac dG+O(\frac1n)$, since the roots are only a proportion $\frac dn$ of all ridges.
+
+It remains to compare the two expressions. For fixed $u\in[0,1]$ the function $(u-z)_+$ differs from its Bernstein polynomial of degree $m$ on $[0,1]$ by at most $\frac1{2\sqrt m}$. We replace it by this polynomial, at the total cost $\frac1{\sqrt m}$. The moments of $z^g$ and $z^f$ can be written with independent elements $y_1,\dots,y_j$, $j\le m$. We expand all products. Then both expressions are combinations of a bounded number of terms with bounded coefficients of the kind
+\[
+ \E\ g_{c_0}(x)\prod_{l=1}^j\prod_{i=1}^dg_{c_{l,i}}(x^{i\leftarrow y_l}),
+\]
+respectively with $f$. We replace the $g$ by $f$ one after the other. Consider the change of one factor, which depends on $d$ of the variables $x_1,\dots,x_d,y_1,\dots,y_j$. No other factor depends on all these $d$ variables, because the $1+jd$ sets of variables are different $d$-sets. We fix the variables which are not in this factor. Each of the other factors is then a function which does not depend on one of the $d$ coordinates. So they can be combined to $h_1\cdots h_d$, where $h_i$ has values in $[0,1]$ and does not depend on the $i$th coordinate. If we write $h_i$ as an integral of indicator functions of its level sets, the stopping rule shows that the change is at most $\delta$.
+\end{proof}
+
+\paragraph{Probability.} Suppose that $\mathcal S(Z)$ holds. Then for the observed schedule and final partition we get a template with a defect as in Lemma~\ref{lem:defect}. Consider a fixed schedule, a fixed partition and fixed numbers of elements of each colour in the cells. For a cell $Q$ without repetitions let $p_Q$ be the distribution of $\beta$ in $Q$. Let $O$ be an orbit of cells under permutations of the coordinates, and $E_O$ the set of ridges $e$ whose orderings are in cells of $O$. All $e\in E_O$ have the same number of orderings in $Q\in O$, namely the order of the stabilizer of $Q$. So $p_Q$ is the distribution of $\lceil PU_e\rceil$ for $e\in E_O$. For independent uniform $U_e$ the probability of this is at most $\exp(-|E_O|\,\KL(p_Q\|\mathrm{Unif}[P]))$. The product over all orbits is $\exp(-\frac{n^d}{d!}H)$, where $H$ is the cost of the template. The number of choices for the schedule, the partition and the numbers is $e^{o(D)}$. So
+\[
+ \Pro(\mathcal S(Z))\le e^{o(D)}\exp\bigl(-D\inf\{H:B\le\varepsilon\}\bigr),
+\]
+if first $G,P,m$ are chosen large, then $\delta$ small and then $n$ large, depending on $\varepsilon$. As $D\ge s$, this proves \eqref{eq:converse}.
+
+\section{From a template to thresholds}\label{sec:achieve}
+
+Now we prove \eqref{eq:achieve}. Let a template with $H<\infty$ and defect $B$ be given. Let $0<p<\frac12$ and $r=p^d/4$. We construct random thresholds $U'_e$ for the ridges and show that $\mathcal S(Z_1)$ holds for them with high probability.
+
+Give the vertices independent random labels. For each ridge $e$ choose a pair $(U_e,\tau_e)$ according to the template and the labels $x$ of its vertices, and a uniform number $\zeta_e\in[0,1]$, all independent given the labels. Let $\zeta_0=n^{-1/(2d)}$. Independently for the ridges let
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(a)] $U'_e$ be uniform in $[0,\frac1b]$ if $\zeta_e\le\zeta_0$,
+\item[(b)] $U'_e$ be uniform in $[0,\frac12\zeta_e^d]$ if $\zeta_0<\zeta_e\le p$,
+\item[(c)] $U'_e=(1-p^d)U_e$ if $\zeta_e>p$ and $U_e\le q(x,\tau_e)+r$,
+\item[(d)] $U'_e$ be uniform in $[0,r]$ if $\zeta_e>p$ and $U_e>q(x,\tau_e)+r$.
+\end{itemize}
+
+\paragraph{Success.} We activate the ridges with $\zeta_e\le p$ in the order of $\zeta_e$, and then the others in the order of $\tau_e$. In case (a) one facet is needed, and $e\cup\{1\}$ is available since its other ridges are roots. Let $e$ be a ridge in case (b). For different $y$ the ridges $\ne e$ in $e\cup\{y\}$ are different. Hence, given $\zeta_e$, the number of $y$ for which all these ridges $e'$ have $\zeta_{e'}<\zeta_e$ is binomial with parameters $b$ and $\zeta_e^d\ge n^{-1/2}$. It is at least half its mean except with probability $e^{-\Omega(\sqrt n)}$. For $e$ in case (c) and (d) we condition on the labels $x$ of $e$, on $U_e$, $\tau_e$ and $\zeta_e$. Consider the vertices $y$ for which every ridge $e'\ne e$ in $e\cup\{y\}$ satisfies $\zeta_{e'}\le p$ or $\tau_{e'}<\tau_e$. These events are independent for different $y\ne1$, and each has at least the probability
+\[
+ q+p^d(1-q),\qquad q=q(x,\tau_e),
+\]
+since the $d$ marks $\zeta_{e'}$ are all at most $p$ with probability $p^d$, independently of the times. This exceeds $U'_e$ by at least $p^d-r=\frac34p^d$ in both cases. By Hoeffding's inequality the number of these $y$ is at least $\lceil bU'_e\rceil$ except with probability $e^{-\Omega(n)}$. As there are only $D$ ridges, $\mathcal S(Z_1)$ holds with probability $1-o(1)$.
+
+\paragraph{Cost.} Let $\mathcal Q$ be the law of $(U'_e)_{e\notin Z_1}$. It is a mixture over the labels of product measures. As relative entropy is convex,
+\[
+ \KL(\mathcal Q\|\Pro)\le s\,\E_x\,\KL(\mathcal L(U'_e\mid x)\|\mathrm{Unif}[0,1]).
+\]
+By convexity again we can condition on $\zeta_e$. The cases (a) and (b) contribute at most
+\[
+ \zeta_0\log b+\int_0^p\log\frac2{\zeta^d}\,d\zeta .
+\]
+Let $\theta$ be the indicator of the event $U_e>q+r$. Conditioning $U_e$ on $\theta$ increases the expected relative entropy by the mutual information of $U_e$ and $\theta$, which is at most the entropy of $\theta$. In case (d) the new threshold has relative entropy $\log\frac1r$, and in case (c) the scaling adds $-\log(1-p^d)$. By Markov's inequality $\theta=1$ has a probability $\beta\le B/r$. Altogether
+\[
+ \frac1s\KL(\mathcal Q\|\Pro)\le H+\zeta_0\log b+\int_0^p\log\frac2{\zeta^d}\,d\zeta+H_2(\beta)+\beta\log\frac1r-\log(1-p^d),
+\]
+where $H_2$ is the entropy function of Theorem~\ref{thm:connected} (for $B/r\le\frac12$ we can replace $\beta$ by $B/r$ in it). For every event $\mathcal S$ we have $\mathcal Q(\mathcal S)\log\frac1{\Pro(\mathcal S)}\le\KL(\mathcal Q\|\Pro)+\log2$. Let first $n\to\infty$, then $B\to0$ along templates with $H\to J_d$, and then $p\to0$. This proves \eqref{eq:achieve} and Theorem~\ref{thm:rate}.
+\section{Lower bounds for \texorpdfstring{$J_d$}{J\_d}}\label{sec:lower}
+
+Consider a template with finite cost $H$ and defect $B$. We estimate $H$ from below as $B\to0$.
+
+\subsection{A continuous path}
+
+Let $\eta>0$. We may assume that $\Pro(\tau=t\mid x)\le\eta$ for all $x$ and $t$. For this replace $\tau$ by a pair $(\tau,\tau')$ in lexicographic order, where $\tau'$ is independent and uniform in a finite set. This does not change $H$, and $q$ does not decrease. Let $X_0,\dots,X_d$ be independent labels and $X_{-i}=(X_j)_{j\ne i}$. For symmetric $v:\Lambda^d\to[0,1]$ let
+\[
+ W(v)=\E\prod_{i=0}^dv(X_{-i}),\qquad
+ A(v)=\E_x\int_0^{v(x)}Q_x(z)\,dz,
+\]
+where $Q_x$ is the quantile function of $U$ given $x$. Let $v^k(x)=\Pro(\tau\le t_k\mid x)$ for the times $t_1<t_2<\cdots$, and $v^0=0$. Choose for the $a$ vectors $X_{-i}$ independent times according to the template. Then $q(x,\tau)$ for $x=X_{-i}$ is the probability that the times of the other $d$ vectors are smaller than that of $X_{-i}$. This can happen for only one $i$. Therefore
+\[
+ A(v^k)\le\E\,U\mathbf 1_{\tau\le t_k}\le B+\E\,q(x,\tau)\mathbf 1_{\tau\le t_k}\le B+\tfrac1aW(v^k).
+\]
+We connect $v^{k-1}$ and $v^k$ by a segment. As $v^k-v^{k-1}\le\eta$, and $A$ and $W$ are nondecreasing, all $v$ on this path from $0$ to $1$ satisfy
+\begin{equation}\label{eq:pooled}
+ A(v)\le\tfrac1aW(v)+B+\eta .
+\end{equation}
+
+\subsection{All dimensions}
+
+We prove $J_d\ge I_a+\gamma_d$. Put $e=B+\eta$. For $v=1$ the inequality \eqref{eq:pooled} says $\E\,U\le\frac1a+e$. With the density $f_\lambda$ of Section~\ref{sec:codes} and $\nu_x=\mathcal L(U\mid x)$ this gives
+\[
+ H=\E_x\KL(\nu_x\|f_\lambda)+I_a+\frac\lambda a-\lambda\,\E\,U\ge I_a-\lambda e+\E_x\KL(\nu_x\|f_\lambda).
+\]
+The relative entropy on the right is bounded from below by a second constraint, at an intermediate time. Let $0<t<1$. As $W$ is continuous on the path, there is a $v$ on it with $W(v)=t^a$. Let $V=\E\,v(x)^2$. Each factor in $W(v)$ misses one of the $d+1$ variables, so by the inequality of Loomis and Whitney
+\[
+ t^a=W(v)\le(\E\,v^d)^{a/d}\le V^{a/d},\qquad\text{hence}\qquad V\ge t^d .
+\]
+Let $0<c\le1$. For every $x$ we have $\int(cv(x)-u)_+\,d\nu_x(u)\ge\int_0^{v(x)}(cv(x)-Q_x(z))\,dz$. We take the mean and use \eqref{eq:pooled}. So
+\[
+ \E\,\bigl(cv(x)-U\bigr)_+\ge cV-A(v)\ge cV-\frac{t^a}a-e .
+\]
+Let $\theta>0$. As $f_\lambda\le a$, the exponential moment under $f_\lambda$ satisfies
+\[
+ \log\int_0^1f_\lambda(u)\,e^{\theta(cv(x)-u)_+}du\le a\int_0^{cv(x)}\bigl(e^{\theta u}-1\bigr)du\le\frac a\theta\bigl(e^{\theta c}-1-\theta c\bigr)v(x)^2 ,
+\]
+since the power series of $e^{z}-1-z$ starts in degree two and $v(x)\le1$. By the variational formula for relative entropy
+\[
+ \E_x\KL(\nu_x\|f_\lambda)\ge\Bigl(\theta c-\frac a\theta\bigl(e^{\theta c}-1-\theta c\bigr)\Bigr)V-\frac{\theta t^a}a-\theta e .
+\]
+We put $\theta=2a$, $\theta c=\log3$ and $t=\frac29$. Then the factor of $V$ is $\frac32\log3-1>0$, and with $V\ge t^d$ the right side is at least $(\frac32\log3-1-2t)t^d-2ae=\gamma_d-2ae$. For $B,\eta\to0$ we obtain $J_d\ge I_a+\gamma_d$. The number $\frac32\log3-\frac{13}9=0.2034\ldots$ is larger than $\frac15$.
+
+\subsection{Dimension two}
+
+For $d=2$ we show that
+\begin{equation}\label{eq:goal}
+ H\ge3-4\log2-o(1)\qquad(B\to0).
+\end{equation}
+We replace $Q_x$ by the continuous function which agrees with it at the multiples of $\frac1l$, except that it is $0$ at $0$, and is linear between them. At $1$ we use the essential supremum of $U$. For the corresponding law of $U$ the cost is
+\[
+ H=-\E_x\int_0^1\log Q_x'(z)\,dz .
+\]
+By Jensen's inequality for the density of $U$ on the $l$ intervals it is not larger than the old cost. Every integral $\int_0^vQ_x$ increases by at most $\frac1l$. So \eqref{eq:pooled} holds with the error $e=B+\eta+\frac1l$, and now $Q_x$ is piecewise linear with positive slopes.
+
+We use the parameter $t=(\E\,v^2)^{1/2}\in[0,1]$ on the path and write $v_t$. This parameter is strictly increasing, if we omit times of probability zero. The matrix with the entries $\sqrt{p_ip_j}\,v(i,j)$, where $p_i$ are the probabilities of the labels, has the Hilbert--Schmidt norm $t$, and the trace of its third power is $W(v)$. So $W(v_t)\le t^3$. Let $T_x(z)$ be the parameter for which $v_t(x)=z$, the first one if there are several. We write $\langle g\rangle=\E_x\int_0^1g_x(z)\,dz$. For bounded measurable functions $\psi$ we have
+\begin{equation}\label{eq:measure}
+ \langle z\,\psi(T)\rangle=\int_0^1t\,\psi(t)\,dt,
+\end{equation}
+because $\langle z\mathbf 1_{T\le t}\rangle=\frac12\E v_t^2=\frac12t^2$.
+
+\paragraph{Linearization.} Let $0<\rho<1$ and
+\[
+ S(t)=\max(t,\rho),\qquad h(t)=\frac2{1+S(t)},\qquad\chi(t)=\frac{h(t)}{S(t)} .
+\]
+These functions are bounded, and $h$ and $\chi$ are nonincreasing. From $A(v_t)\le\frac13t^3+e$ we get by integration by parts
+\[
+ \langle\chi(T)Q\rangle\le\int_0^1\chi(t)t^2\,dt+e\chi(0)\le\int_0^1t\,h(t)\,dt+e\chi(0)=\langle z\,h(T)\rangle+e\chi(0).
+\]
+Put $w=z\,h(T)$. The left side is $\langle w\,Y\rangle$ with $Y=Q/(z\,S(T))$. As $Y\ge1+\log Y$, it follows that
+\[
+ 0\ge\langle w\log Q\rangle-\langle w\log z\rangle-\int_0^1t\,h(t)\log S(t)\,dt-e\chi(0).
+\]
+We add this to $H$. For fixed $x$ let
+\[
+ \xi(u)=\frac1u\int_0^uw(z)\,dz\le\frac u{1+\rho}<1 .
+\]
+With $R=-\log Q$ we have $-\log Q'=-\log(-R')+R$. Integration by parts gives
+\[
+ \int_0^1\bigl(-\log Q'+w\log Q\bigr)dz=\bigl(1-\xi(1)\bigr)R(1)+\int_0^1\bigl(-\log(-R')+u(1-\xi(u))(-R')\bigr)du .
+\]
+The boundary term at $0$ vanishes since $Q$ is linear near $0$. We have $R(1)\ge0$ and $-\log y+cy\ge1+\log c$ for $c,y>0$. As $\int_0^1(1+\log u)\,du=0$, the right side is at least $\int_0^1\log(1-\xi(u))\,du$. Let
+\[
+ \Psi(y)=-\log(1-y)-y .
+\]
+Since $\int_0^1\xi(u)\,du=-\int_0^1w\log z\,dz$, the linear parts cancel, and we obtain
+\begin{equation}\label{eq:two}
+ H\ge-\E_x\int_0^1\Psi(\xi(u))\,du-\int_0^1t\,h(t)\log S(t)\,dt-e\chi(0).
+\end{equation}
+
+\paragraph{Rearrangement.} The function $\Psi$ is convex and increasing on $[0,1)$. We write $\xi(u)$ as the average of $\frac12u\,h(T(z))$ with respect to the probability density $2z/u^2$ on $[0,u]$. By Jensen's inequality
+\[
+ \E_x\Psi(\xi(u))\le\frac2{u^2}\,\E_x\int_0^uz\,\Psi\bigl(\tfrac12u\,h(T_x(z))\bigr)dz .
+\]
+Consider the measure $\E_x\,z\,dz$ on the pairs $(x,z)$. The set $z\le u$ has the measure $\frac12u^2$, and by \eqref{eq:measure} the set $T\le u$ has the same measure. The integrand is a nonincreasing function of $T$. So the integral does not decrease if we replace the first set by the second one. By \eqref{eq:measure}
+\[
+ \E_x\int_0^1\Psi(\xi(u))\,du\le\int_0^1\frac2{u^2}\int_0^ut\,\Psi\bigl(\tfrac12u\,h(t)\bigr)dt\,du
+ =\int_0^1t\,\mathcal K(h(t),t)\,dt,
+\]
+where
+\[
+ \mathcal K(l,t)=\int_t^1\frac2{u^2}\Psi\Bigl(\frac{ul}2\Bigr)du .
+\]
+We insert this in \eqref{eq:two}. Let first $B,\eta,\frac1l\to0$ for fixed $\rho$, so that $e\to0$, and then $\rho\to0$. The integrands converge monotonically or are dominated by $2t|\log t|$. Hence
+\[
+ J_2\ge\int_0^1t\bigl(-h(t)\log t-\mathcal K(h(t),t)\bigr)dt,\qquad h(t)=\frac2{1+t}.
+\]
+From $\Psi'(y)=\frac y{1-y}$ we get
+\[
+ \frac{\partial\mathcal K}{\partial l}(l,t)=\int_t^1\frac{l/2}{1-ul/2}\,du=\log\frac{1-tl/2}{1-l/2}.
+\]
+As $\mathcal K(0,t)=0$, the integral over $0\le l\le h(t)$ gives
+\[
+ h(t)\log t+\mathcal K(h(t),t)=\frac{2}{t}\bigl(t\log t+(1-t)\log(1+t)\bigr),
+\]
+and
+\[
+ J_2\ge-2\int_0^1\bigl(t\log t+(1-t)\log(1+t)\bigr)dt=3-4\log2 .
+\]
+This is \eqref{eq:goal}. The choice of $h$ is optimal for this argument, since $\log t+\partial\mathcal K/\partial l$ vanishes at $l=h(t)$.
+\section{Upper bounds for \texorpdfstring{$J_d$}{J\_d}}\label{sec:upper}
+
+\paragraph{Reduction to $d=2$.} Linial and Peled \cite[(1)]{LP} use the inequality $C_{n+1,d}\ge C_{n,d}\,C_{n,d-1}$ for the numbers $C=C_{n,d}$ of collapsible hypertrees. For $d\ge3$ we obtain from Theorem~\ref{thm:rate}
+\[
+ \log C_{n,d}\ge\sum_{k<n}\log C_{k,d-1}=\sum_{k<n}\binom{k-1}{d-1}\bigl(\log k-J_{d-1}+o(1)\bigr)=s\Bigl(\log n-\frac1d-J_{d-1}+o(1)\Bigr),
+\]
+as $\int_0^1dt^{d-1}\log t\,dt=-\frac1d$. Hence $J_d\le J_{d-1}+\frac1d$.
+
+\paragraph{A template for $d=2$.} We use labels $i\in(0,1]$ with the distribution function $\frac45\sqrt i$ for $i<1$ and the mass $\frac15$ at $i=1$. For $0\le t\le1$ let
+\[
+ g_i(t)=\sqrt t\,\min\bigl(1,(t/i)^{5/2}\bigr).
+\]
+So $g_i(t)$ is $t^{1/2}$ for $t\ge i$ and $i^{-5/2}t^3$ for $t\le i$. We have
+\[
+ \E_i\,g_i(t)=\sqrt t\,\Bigl(\frac45\sqrt t+\int_t^1\Bigl(\frac ti\Bigr)^{5/2}\frac{2\,di}{5\sqrt i}+\frac15t^{5/2}\Bigr)
+ =\frac45t+\frac15(t-t^3)+\frac15t^3=t .
+\]
+Let $v_{ij}(t)=\sqrt{g_i(t)g_j(t)}$, which is an increasing function with $v_{ij}(0)=0$ and $v_{ij}(1)=1$. For a pair of labels $(i,j)$ let $\tau$ have the distribution function $v_{ij}$, and put $U=\tau v_{ij}(\tau)$. For a third label $k$ we have
+\begin{equation}\label{eq:exact}
+ \E_k\,v_{ik}(t)v_{kj}(t)=v_{ij}(t)\,\E_kg_k(t)=t\,v_{ij}(t).
+\end{equation}
+So $U$ is equal to $q$, except that labels and times are not finite. We first compute the cost. If $t$ is different from $i$ and $j$, then $\beta=tv_{ij}'/v_{ij}$ is the mean of two numbers in $\{\frac12,3\}$, which belong to the labels $i$ and $j$. The density of $U$ at $tv_{ij}(t)$ is
+\[
+ \frac{v_{ij}'}{(tv_{ij})'}=\frac{\beta}{t(1+\beta)}.
+\]
+Integration by parts gives $-\int_0^1v_{ij}'\log t\,dt=\int_0^1v_{ij}\frac{dt}t$. Hence
+\[
+ H=\int_0^1\E_{i,j}\,v_{ij}(t)\,\phi(\beta)\,\frac{dt}t,\qquad\phi(\beta)=1-\beta\log\Bigl(1+\frac1\beta\Bigr).
+\]
+Now $v_{ij}$ is a product. The contributions to $\E\sqrt{g_i(t)}$ of the labels $i\le t$ and $i>t$ are
+\[
+ \frac45t^{3/4}\qquad\text{and}\qquad\frac8{15}t^{3/4}-\frac13t^{3/2}.
+\]
+Therefore
+\[
+ H=\frac{32}{75}\,\phi\Bigl(\frac12\Bigr)+2\Bigl(\frac{64}{225}-\frac{16}{135}\Bigr)\phi\Bigl(\frac74\Bigr)
+ +\Bigl(\frac{128}{675}-\frac{64}{405}+\frac1{27}\Bigr)\phi(3)=0.27106\ldots
+\]
+
+\paragraph{Finite labels and times.} Let $i_k$ be $i$ rounded up to a multiple of $\frac1k$, and use the labels $i_k$. Let $\mu_k(t)=\E g_{i_k}(t)$. Since $g_i(t)$ is decreasing in $i$ and larger than $t^3$, we have $t^3\le\mu_k(t)\le t$. For fixed $t$ the function $i\mapsto g_i(t)$ is continuous, so $\mu_k(t)\to t$, and this is uniform as the functions are increasing. Let $\tau$ have the distribution function $v_{ij}$ for the new labels and put $U=\mu_k(\tau)v_{ij}(\tau)$, which corresponds to \eqref{eq:exact}. The density of $U$ is
+\[
+ \frac{v_{ij}'}{(\mu_kv_{ij})'}=\Bigl(\mu_k+\mu_k'\,\frac t\beta\Bigr)^{-1},\qquad t\mu_k'=\E\,tg_{i_k}'(t)\in\bigl[\tfrac12\mu_k,3\mu_k\bigr].
+\]
+So its logarithm is bounded by $c(1+|\log t|)$ for a constant $c$, and $v_{ij}'\le3v_{ij}/t\le3t^{-1/2}$. For almost all $t,i,j$ the values converge to those above, also $\mu_k'(t)\to1$. By dominated convergence the costs converge to $H$. For fixed $k$ we round the times up to multiples of $\frac1l$ and do not change $U$. This changes $q$ by at most a quantity which tends to $0$ for $l\to\infty$, because the finitely many functions $v_{ij}$ are continuous. So the defects tend to $0$, and $J_2\le H<0.2712$. This completes the proof of Theorem~\ref{thm:bounds}.
+
+\section{The obstruction for \texorpdfstring{$k\ge3$}{k at least 3}}\label{sec:links}
+
+In this section the host is the cube.
+
+\begin{proof}[Proof of the first part of Theorem \ref{thm:three}]
+Assume that $b/(a^8\log a)\to\infty$. By \eqref{eq:rho}, $\varrho\le a/b$ and $H_2(\varrho)+\varrho=o(a^{-2})$. By Lemma~\ref{lem:tilt} it suffices to show that $\Pro_\lambda(\mathcal S(Z))\le\exp(-c_0D/a^2)$ for an absolute constant $c_0>0$ and all $Z$.
+
+\emph{Links.} Let $g$ be a $(k-3)$-face of the cube. It has $m=b+2$ fixed directions. The ridges containing $g$ correspond to the pairs of these directions, the facets containing $g$ to the triples, and incidence is inclusion. We speak of the edges and triangles of the \emph{link} of $g$, and put $\mathsf N=\binom m2$. Each ridge lies in $h=4\binom{k-1}2$ links. So the average over $g$ of the proportion of roots in the link is $\varrho$. Put
+\[
+ \tau=\frac1{100a}.
+\]
+Call a link \emph{good} if at most $\frac{\tau^4}{100}\mathsf N$ of its edges are roots. Since $\varrho/\tau^4=O(a^5/b)\to0$, at least half of the links are good for large $n$. The number of links is $hD/\mathsf N$.
+
+\emph{What success requires.} Suppose the code is successful and let $g$ be good. Call a triangle \emph{internal} if its three edges are active. Initially the proportion of internal triangles is at most that of roots. At the end it is $1$. Consider the first time at which it is at least $\tau^3$, and let $F$ be the adjacency matrix of the graph of active edges in the link at this time. The last activation created at most $b$ internal triangles, so their number is at most $\tau^3\binom m3+b$. If $e$ is an active edge of the link other than a root, then the $L_e$ facets tested with $e$ contain $g$, since $e$ does, and they are now internal triangles. By Lemma~\ref{lem:codes}(iv) they are different for different $e$. So $\sum_eF_eL_e\le\tau^3\binom m3+b$, where the sum is over the edges that are not roots. Write $[\,\cdot\,]$ for the sum over these edges divided by $\mathsf N$. As $\binom m3=\frac b3\mathsf N$, we get
+\begin{equation}\label{eq:F}
+ [FU]\le\frac{\tau^3}3+\frac1{\mathsf N},\qquad \operatorname{tr}F^3\ge m(m-1)(m-2)\tau^3 .
+\end{equation}
+
+\emph{Reduction to few matrices.} Let $G$ be the part of the spectral decomposition of $F$ with eigenvalues of absolute value at least $m\tau^3/4$. Since $\|F\|_{\mathrm{HS}}\le m$, its rank is at most $R=\lceil16\tau^{-6}\rceil$, and the cubes of the other eigenvalues have absolute sum at most $m^3\tau^3/4$. So $\|G\|_{\mathrm{HS}}^3\ge\operatorname{tr}G^3\ge\frac12m^3\tau^3$ for large $m$. Put $q=\|G\|_{\mathrm{HS}}/m$. Then $\frac\tau2\le q\le1$, and $\langle F,G\rangle=\|G\|_{\mathrm{HS}}^2$.
+
+There is a set $\mathcal A$ of symmetric matrices, which does not depend on $F$, with $\log|\mathcal A|=O(mR\log(R/\tau))$, such that every such $G$ has distance at most $m\tau^2/1000$ from some $A\in\mathcal A$. For this write $G/m=\sum_{j\le R}\theta_jv_jv_j^{\mathsf T}$ with $|\theta_j|\le1$ and unit vectors $v_j$, and approximate the $\theta_j$ and $v_j$ up to $\frac{\tau^2}{4000R}$ by elements of a finite subset of $[-1,1]$ and of the unit ball, respectively. We have
+\[
+ [FG]\ge\frac{\|G\|_{\mathrm{HS}}^2}{2\mathsf N}-\frac{\tau^2}{10}\,\frac{\|G\|_{\mathrm{HS}}}{\sqrt{2\mathsf N}},\qquad
+ \bigl|[FA]-[FG]\bigr|\le\frac{m\tau^2}{1000\sqrt{2\mathsf N}},\qquad
+ \sqrt{[A^2]}\le\frac{\|G\|_{\mathrm{HS}}+m\tau^2/1000}{\sqrt{2\mathsf N}},
+\]
+where the second term in the first bound accounts for the roots, by the Cauchy--Schwarz inequality, and $A^2$ denotes the matrix of squares of entries. As $\tau\le2q$, $\tau\le\frac1{400}$ and $2\mathsf N=m(m-1)$, it follows for large $m$ that
+\[
+ [FA]\ge0.9\,q^2,\qquad[A^2]\le1.1\,q^2 .
+\]
+By \eqref{eq:F}, and since $\frac{\tau^3}3\le\frac{4q^2}{300a}$ and $\frac1{\mathsf N}=o(\tau^2/a)$,
+\[
+ \Bigl[\Bigl(\frac Aa-U\Bigr)_+\Bigr]\ge\Bigl[F\Bigl(\frac Aa-U\Bigr)\Bigr]\ge\frac{0.8\,q^2}a .
+\]
+
+\emph{One link.} Fix $A\in\mathcal A$ and put $w=[A^2]$. Because $f_\lambda\le a$, $\E(\frac{A_e}a-U_e)_+\le\frac{A_e^2}{2a}$, so the expectation of the left side is at most $\frac w{2a}\le\frac{0.55q^2}a$. We have $q^2\ge v:=\max(\frac{\tau^2}4,\frac w{1.1})$. So the left side exceeds its expectation by at least $\frac v{5a}$. It is the average of $\mathsf N$ independent terms (some of them possibly zero) which vary in intervals of length $|A_e|/a$. By Hoeffding's inequality this has probability at most
+\[
+ \exp\Bigl(-\frac{2\mathsf N^2(v/5a)^2}{\mathsf Nw/a^2}\Bigr)=\exp\Bigl(-\frac{2\mathsf Nv^2}{25w}\Bigr)\le\exp\Bigl(-\frac{\mathsf N\tau^2}{100}\Bigr)
+\]
+if $w>0$, as $v^2\ge\frac{\tau^2}4\cdot\frac w{1.1}$. For $w=0$ it is impossible. Now $\log|\mathcal A|=O(ma^6\log a)$, and $\mathsf N\tau^2$ is of order $m^2/a^2$, which is larger by a factor tending to infinity. Let $\mathcal E_g$ be the event that some $A\in\mathcal A$ satisfies the inequality in question. For large $n$, $\Pro_\lambda(\mathcal E_g)\le\exp(-\mathsf N\tau^2/200)$ for every good $g$.
+
+\emph{All links.} The event $\mathcal S(Z)$ is contained in $\bigcap\mathcal E_g$, the intersection over all good $g$. The event $\mathcal E_g$ depends only on the marks of the ridges in the link of $g$, and each ridge is in $h$ links. Hölder's inequality, applied to one mark after the other, gives $\Pro_\lambda(\bigcap\mathcal E_g)\le\prod\Pro_\lambda(\mathcal E_g)^{1/h}$. There are at least $\frac{hD}{2\mathsf N}$ good links. So $\Pro_\lambda(\mathcal S(Z))\le\exp(-D\tau^2/400)$, as desired.
+\end{proof}
+
+\begin{proof}[Proof of the second part of Theorem \ref{thm:three}]
+In both cases $\log T=s(\log b-I_a)+o(D/a^2)$. For fixed $k$ this is \eqref{eq:count}, and for $k\to\infty$ with $b/(a^{14}\log^6a)\to\infty$ it is \cite[Theorem~6]{uniform}. So the claim follows from the first part.
+\end{proof}
+
+\section{A deterministic profile for squares}\label{sec:profile}
+
+In this and the next two sections the host is the cube with $k=2$, so $a=4$. Ridges are edges and facets are squares. Let $\Phi(u)=\int_0^uf_\lambda$ be the distribution function of $f_\lambda$ and $Q$ its inverse, so with $\vartheta=1-e^{-\lambda}$
+\[
+ \Phi(u)=\frac{1-e^{-\lambda u}}{\vartheta},\qquad Q(p)=-\frac{\log(1-\vartheta p)}\lambda .
+\]
+If every edge were active with probability $p$, independently, about $bp^3$ squares would be ready at an edge, and with codes $\lceil bU_e\rceil$ activation would lead to the density $\Phi(p^3)$. This map has the fixed point $1$, but $0$ is a stable fixed point too, and a uniform start with small density does not lead to $1$. A moving front does, because of the following. Put $V_0(p)=\int_0^pQ(v)\,dv-\frac{p^4}4$.
+
+\begin{lemma}\label{lem:V}
+$V_0(0)=V_0(1)=0$ and $V_0>0$ on $(0,1)$. For $0<\delta<\frac14$ and $\delta\le p\le1$ let
+\[
+ \Phi_\delta(z)=\delta+(1-\delta)\Phi(z),\qquad q=\Phi_\delta^{-1}:[\delta,1]\to[0,1],\qquad V(p)=\int_\delta^pq(v)\,dv-\frac{p^4}4 .
+\]
+Then $V(p)>V(1)$ for $\delta\le p<1$. Moreover $q$ is convex and $q(p)/p$ is strictly increasing on $[\delta,1]$.
+\end{lemma}
+\begin{proof}
+$\int_0^1Q$ is the mean $\frac14$ of $f_\lambda$, so $V_0(1)=0$. The function $Q(p)/p^3=\frac1\lambda\sum_{j\ge1}\frac{\vartheta^j}jp^{j-3}$ is strictly convex on $(0,1]$, tends to infinity at $0$ and equals $1$ at $1$. If it were at least $1$ everywhere, $V_0$ would increase strictly. So it is first larger and then smaller than $1$, and $V_0$ first increases and then decreases to $0$. We have $q(p)=Q(\frac{p-\delta}{1-\delta})<Q(p)$ for $p<1$, so $V(1)-V(p)=\int_p^1(q(v)-v^3)dv<V_0(1)-V_0(p)\le0$. Convexity of $q$ follows from that of $Q$. As $q(\delta)=0$, $pq'(p)-q(p)=\delta q'(p)+\int_\delta^p(q'(p)-q'(v))dv>0$.
+\end{proof}
+
+\paragraph{The iteration.} Let $G\ge1$. We consider edges of types $(i,t)$ with $i\in\{1,\dots,G\}$ and $t\in\mathbb Z$. This stands for an edge in a direction of weight $i$ whose upper end has height $t$, and whose lower end has height $t-i$. A square with directions of weights $i,j$ and top height $t$ has edges of types $(i,t)$, $(j,t)$, $(i,t-j)$, $(j,t-i)$. For a function $p=(p_i(t))$ with values in $[0,1]$ let
+\[
+ A_i(t)=\frac1{2G}\sum_{j=1}^G\bigl[p_j(t)\,p_i(t-j)\,p_j(t-i)+p_i(t+j)\,p_j(t+j)\,p_j(t+j-i)\bigr] .
+\]
+This is the expected product of the values at the other three edges, for a random square through an edge of type $(i,t)$, whose second direction has a uniform weight and goes down or up with probability $\frac12$ each. Let $p^{(0)}_i(t)=1$ for $t\le0$ and $=\delta$ for $t>0$. Given $p^{(l)}$ with corresponding $A^{(l)}$ let $p_i^{(l+1)}(t)=\Phi_\delta(A_i^{(l)}(t))$ for $t>0$ and $p_i^{(l+1)}(t)=1$ for $t\le0$.
+
+\begin{lemma}\label{lem:profile}
+For every $\delta\in(0,\frac14)$ there is $G$ such that $\lim_lp_i^{(l)}(t)\ge1-\frac\delta2$ for all $i$ and $t$.
+\end{lemma}
+\begin{proof}
+By induction $p^{(l)}_i(t)$ is weakly increasing in $l$ and weakly decreasing in $t$. Let $p$ be the limit and $A$ the corresponding averages. Then $q(p_i(t))=A_i(t)$ for $t>0$. Let $r_i=\lim_{t\to\infty}p_i(t)$. Taking limits, $q(r_i)=r_i\cdot\frac1G\sum_jr_j^2$. Since $q(p)/p$ is strictly increasing, all $r_i$ have the same value $r\ge\delta$. We compare $p$ with its shift $p_i(t-1)=p_i(t)+h_i(t)$. Here $h_i(t)\ge0$, $h_i(t)=0$ for $t\le0$, and $\sum_th_i(t)=1-r$. Put
+\[
+ P_{ij}(t)=p_i(t)p_j(t)p_i(t-j)p_j(t-i),\qquad
+ \mathcal E(t)=\frac1G\sum_i\int_\delta^{p_i(t)}q-\frac1{4G^2}\sum_{i,j}P_{ij}(t) .
+\]
+Then $\mathcal E(t)\to V(1)$ as $t\to-\infty$ and $\mathcal E(t)\to V(r)$ as $t\to\infty$. So
+\begin{equation}\label{eq:tele}
+ V(1)-V(r)=\sum_t\bigl[\mathcal E(t-1)-\mathcal E(t)\bigr],
+\end{equation}
+where the sum converges absolutely. We expand it in the increments $h$.
+
+The part of $\sum_t\frac1{4G^2}\sum_{ij}P_{ij}(t)$ which is linear in $h$ is $\sum_{i,t}\frac1GA_i(t)h_i(t)$, since every edge type occurs as the first or third factor of $P_{ij}$, with the second direction going down or up, and by symmetry as the second or fourth. The linear part of the first term of $\mathcal E$ is $\sum_{i,t}\frac1Gq(p_i(t))h_i(t)$. They cancel, as $q(p_i(t))=A_i(t)$ where $h_i(t)\ne0$. By Lemma~\ref{lem:V}, $q(p+v)\ge q(p)(1+\frac vp)$ for $v\ge0$. So the first term contributes, beyond its linear part, at least
+\[
+ \sum_{i,t}\frac1G\,\frac{q(p_i(t))\,h_i(t)^2}{2p_i(t)}=\frac1{4G^2}\sum_{t,i,j}\frac{P_{ij}(t)}2\sum_{\text{4 factors}}\Bigl(\frac hp\Bigr)^2,
+\]
+using $q(p_i(t))=A_i(t)$ again and the same counting of incidences. Consider one product $P_{ij}(t)$ with four factors, and let $\bar x\ge\bar y\ge\bar z\ge\bar w$ be the increments of its factors in decreasing order. Its expansion has eleven terms of degree at least two. The term containing just $\bar x\bar y$ is at most $\frac P2\sum(h/p)^2$. Each of the other ten is at most $\bar x\bar z$. Therefore
+\[
+ V(1)-V(r)\ge-\frac{10}{4G^2}\sum_{t,i,j}\bar x\bar z .
+\]
+The first and third factor of $P_{ij}(t)$, and the second and fourth, belong to opposite edges of the square. Among the factors with increments $\bar x,\bar y,\bar z$ two are opposite, so $\bar z^2\le h_i(t)h_i(t-j)+h_j(t)h_j(t-i)$. Since $\sum_{t,j}h_i(t)h_i(t-j)\le(\sum_th_i(t))^2\le1$, we get $\sum_{t,i,j}\bar z^2\le2G$. Moreover $\sum_{t,i,j}\bar x^2\le4G\sum_{i,t}h_i(t)^2\le4G^2$. By the Cauchy--Schwarz inequality $V(r)-V(1)\le\frac{10}{4G^2}\sqrt{8G^3}<\frac8{\sqrt G}$. By Lemma~\ref{lem:V} and continuity, this forces $r\ge1-\frac\delta2$ if $G$ is large. Since $p_i(t)\ge r$, the claim follows.
+\end{proof}
+
+\paragraph{A periodic version.} Given $\delta$, take $G$ from the lemma and $R\ge G/\delta$. Let the heights be residues modulo $R$. The types $(i,t)$ with $t\in\{-G+1,\dots,0\}$ modulo $R$ are \emph{pinned}: their values are always $1$. Otherwise start with $\delta$ and iterate as before. The average $A_i(t)$ involves heights between $t-G$ and $t+G$ only. So, by induction, for $1\le t\le R-G$ the values are at least those of the iteration on $\mathbb Z$. There are finitely many types, and so there is $l_*$ such that $p_i^{(l_*)}(t)\ge1-\delta$ for all $i$ and $t$. The parameters $G,R,l_*$ depend on $\delta$ in an uncontrolled way. This will not matter.
+
+\section{Many collapsible square trees}\label{sec:transfer}
+
+\subsection{One cube}
+
+Let $m$ be large, $E=m2^{m-1}$ the number of edges of the $m$-cube, $h=m-1$, and
+\[
+ \delta=4\sqrt{\frac{\log m}h} .
+\]
+Take $G,R,l_*$ for this $\delta$. Constants $c_1,c_2,\dots$ are absolute.
+
+\begin{proposition}\label{prop:onecube}
+There is a set $\mathcal Z$ of at most $c_1\delta E$ edges of the $m$-cube and a family of at least
+\[
+ \tfrac12\,h^{E-|\mathcal Z|}\exp\bigl(-E\,[I_4+\lambda\delta+H_2(c_1\delta)]\bigr)
+\]
+functions $e\mapsto L_e\in\{1,\dots,h\}$ on the edges outside $\mathcal Z$ for which, with $\mathcal Z$ as the set of roots, all edges become active.
+\end{proposition}
+\begin{proof}
+Give every direction an independent uniform weight in $\{1,\dots,G\}$, and choose an independent uniform offset modulo $R$. The \emph{height} of a vertex is the offset plus the sum of the weights of its coordinates equal to $1$, modulo $R$. So every edge has a type $(i,t)$. Give the edges independent marks $U$ of density $f_\lambda$. An edge of type $(i,t)$ is \emph{ideally active} in round $l$ if $\Phi(U)\le p_i^{(l)}(t)$. This property is preserved when $l$ increases.
+
+Consider a uniform random edge, and condition on its direction, the weight of this direction and the height $t$. Because of the offset, the weights of the other directions and the other coordinates are still independent and uniform. Each of the other $h$ directions gives a square through the edge, and the types of its three other edges are determined by the weight of this direction and the coordinate of the edge in it. Different squares through the edge have no other edge in common. So the events that all three other edges of the square are ideally active in round $l$, considered as processes in $l$, are independent and identically distributed for the $h$ squares. The probability of the event for round $l$ is $A_i^{(l)}(t)$. Note that this holds for the joint law of weights, offset, edge and marks.
+
+Call an edge \emph{bad} if for some $l<l_*$ the proportion of such squares in round $l$ is less than $A_i^{(l)}(t)-\delta$. For a multiple $\ell\in[0,1]$ of $\delta/2$ consider the first round $l_\ell$ with $A_i^{(l_\ell)}(t)\ge\ell$, if there is one. If the proportion in round $l$ is too small, let $\ell$ be the largest multiple not exceeding $A_i^{(l)}(t)$. Then $l_\ell\le l$, and the proportion in round $l_\ell$ is less than $\ell-\frac\delta2\le A_i^{(l_\ell)}(t)-\frac\delta2$. By Hoeffding's inequality an edge is bad with probability at most
+\[
+ \Bigl(1+\frac2\delta\Bigr)e^{-h\delta^2/2}=\Bigl(1+\frac2\delta\Bigr)m^{-8}=o(\delta),
+\]
+no matter how large $l_*$ is.
+
+Put $\gamma=(1+\frac1x)\delta$, where $x=\min f_\lambda$. Let $\mathcal Z$ consist of the edges that are pinned, bad, not ideally active in round $l_*$, or have $U\le\gamma$. The expected proportion of these is at most $\frac GR+o(\delta)+\delta+4\gamma=O(\delta)$. Give each edge outside $\mathcal Z$ the code $L_e=\lceil h(U_e-\gamma)\rceil\in\{1,\dots,h\}$.
+
+\emph{All edges become active.} We show by induction on $l\le l_*$ that all edges that are ideally active in round $l$ are in the final active set. For $l=l_*$ this suffices. Let the edge be outside $\mathcal Z$. For $l=0$ we would have $\Phi(U)\le\delta$, so $U\le\delta/x\le\gamma$, a contradiction. If the edge is ideally active in round $l+1\le l_*$, then $\Phi(U)\le\Phi_\delta(A_i^{(l)}(t))\le\Phi(A_i^{(l)}(t))+\delta$, so $U\le A_i^{(l)}(t)+\frac\delta x$ and $h(U-\gamma)\le h(A_i^{(l)}(t)-\delta)$. Since the edge is not bad, at least this many squares through it have three other edges which are ideally active in round $l$, and hence finally active. Their number is an integer, so it is at least the code. By Lemma~\ref{lem:codes}(i) the edge is active.
+
+\emph{Counting.} By Markov's and Chebyshev's inequalities, for a suitable $c_1$ and large $m$ the event $|\mathcal Z|\le c_1\delta E$, $\sum U\ge E(\frac14-\delta)$ has probability at least $\frac12$. Fix the weights and the offset such that this remains true conditionally. There are at most $e^{EH_2(c_1\delta)}$ sets of at most $c_1\delta E$ edges. So there is one set $\mathcal Z$ which occurs, together with $\sum U\ge E(\frac14-\delta)$, with probability at least $\frac12e^{-EH_2(c_1\delta)}$. On this event the density of the marks is $e^{E(I_4+\lambda/4)-\lambda\sum U}\le e^{E(I_4+\lambda\delta)}$. So it has volume at least $\frac12\exp(-E[I_4+\lambda\delta+H_2(c_1\delta)])$. The mark vectors with this $\mathcal Z$ and a given code have volume at most $h^{-(E-|\mathcal Z|)}$, since each mark outside $\mathcal Z$ is confined to an interval of length $\frac1h$. This gives the number of codes.
+\end{proof}
+
+\subsection{The lower bound of Theorem \ref{thm:two}}
+
+Let $\ell=\lceil\log_2n\rceil$ and $m=n-\ell$. We write the vertices of the $n$-cube as pairs $(u,v)\in\{0,1\}^m\times\{0,1\}^\ell$. Define a spanning tree $Z$: from $(u,v)$ with $v\ne0$ go to $(u,v')$, where $v'$ arises from $v$ by changing the first $1$ into $0$. From $(u,0)$ with $u\ne0$ go to $(u',0)$, with $u'$ defined in the same way. This has $2^n-1=D-s$ edges, and we take it as the set of roots. We give the remaining edges codes as follows.
+
+(a) \emph{Edges in the cubes $\{u\}\times\{0,1\}^\ell$ and $\{0,1\}^m\times\{0\}$ have the code $1$.} They all become active. Consider the edge from $w$ to $w-e_j$ in such a cube, where the first $1$ of $w$ is at $l\ne j$. In the square with vertices $w,w-e_j,w-e_l,w-e_j-e_l$ the edge from $w$ to $w-e_l$ is a root. The other two edges have upper ends with fewer ones, and we use induction on the number of ones.
+
+(b) \emph{For $v\ne0$ the copies in $\{0,1\}^m\times\{v\}$ of the edges in the set $\mathcal Z$ of Proposition~\ref{prop:onecube} have code $1$.} They become active, by induction on the number of ones in $v$: consider the square which contains the edge and its copy at $v'$. Its two other edges are active by (a), and the copy is active by (a) or by induction.
+
+(c) \emph{For each $v\ne0$ choose one of the codes of Proposition~\ref{prop:onecube} for the other edges in $\{0,1\}^m\times\{v\}$,} independently. These edges become active by (b), Lemma~\ref{lem:codes}(i) and the squares within the layer. We have $h\le b$.
+
+By Lemma~\ref{lem:codes} different choices give different trees that collapse to $Z$. There are $2^\ell-1$ layers with $v\neq0$, and
+\[
+ \frac{(2^\ell-1)E}D=(1-2^{-\ell})\frac mn=1-O\Bigl(\frac{\log n}n\Bigr).
+\]
+So
+\[
+ \log C\ge(2^\ell-1)E\Bigl[(1-c_1\delta)\log h-I_4-\lambda\delta-H_2(c_1\delta)-\frac{\log2}E\Bigr]\ge s(\log b-I_4)-O\Bigl(D\frac{(\log n)^{3/2}}{\sqrt n}\Bigr),
+\]
+as $\delta\log n$ is the largest error. On the other hand $\log T\le s(\log b-I_4)+D(H_2(\varrho)+\varrho+O(\frac1b))$ by \cite[(28)]{uniform}, and the error is $O(D\frac{\log n}n)$ by \eqref{eq:rho}. This proves the lower bound for $C/T$. It also shows again that $\log T=s(\log b-I_4)+o(D)$.\qed
+
+\section{Torsion in uniform square trees}\label{sec:torsion}
+
+For a cubical tree $S$ with $k=2$ put $\nu(S)=s-\rk_2(S)$, where $\rk_2$ is the rank modulo $2$ of the facets in $S$. The complex $X_S$ formed by $S$ and the graph of the cube is connected, so $H_0$ is free and $\dim H_1(X_S;\mathbb F_2)=\dim H_1(X_S;\mathbb Z)\otimes\mathbb F_2$. The left side is the dimension $s$ of the cycle space of the graph minus $\rk_2(S)$. So the finite group $H_1(X_S;\mathbb Z)$ has exactly $\nu(S)$ even invariant factors. If $S$ collapses, then it has a minor of order $s$ equal to $\pm1$, and $\nu(S)=0$. So Theorem~\ref{thm:torsion} implies the upper bound in Theorem~\ref{thm:two}.
+
+\paragraph{The configuration.} Identify the vertices of the $5$-cube with the subsets of $\mathbb Z/5$. For $i\in\mathbb Z/5$ let $A_i=\{i,i+1,i+3\}$. Let $\mathcal P$ consist of the following $20$ squares, given by their smallest and largest vertices: for every $i$ the three squares $[\{v\},A_i]$, $v\in A_i$, and the square $[\varnothing,\{i,i+1\}]$, called a \emph{cap}.
+
+\begin{lemma}\label{lem:config}
+The squares of $\mathcal P$ contain $40$ edges, each of them in exactly two squares. $\mathcal P$ is connected by common edges. The boundaries of the $20$ squares are linearly independent over $\mathbb Q$, and their sum is $0$ modulo $2$.
+\end{lemma}
+\begin{proof}
+The three squares $[\{v\},A_i]$ form a disk $\Delta_i$, a triangle with corners $\{v\}$, $v\in A_i$, whose sides pass through the three pairs in $A_i$. Its three inner edges, from the pairs to $A_i$, lie in two of the squares. The sides of $\Delta_i$ correspond to $\{i,i+1\}$ and to the two pairs $\{i+1,i+3\}$ and $\{i+3,i\}$ of the form $\{v,v+2\}$. A pair $\{v,v+1\}$ occurs in $\Delta_v$ only, and in one cap. A pair $\{v,v+2\}$ occurs in $\Delta_{v-1}$ and $\Delta_{v-3}$ and in no cap. The edges at $\varnothing$ lie in two caps. This proves the first statement, with $15+20+5=40$ edges, and the last one. The caps form a ring, and each $\Delta_i$ has a side in common with a cap.
+
+Consider a rational linear relation. Orient the squares of $\Delta_i$ consistently, so that the boundary of $\Delta_i$ runs from $\{i\}$ to $\{i+1\}$ to $\{i+3\}$ to $\{i\}$. The inner edges show that the three squares have the same coefficient $\gamma_i$. The side belonging to $\{v,v+2\}$ is traversed from $\{v\}$ to $\{v+2\}$ in both $\Delta_{v-1}$ and $\Delta_{v-3}$, since $i+3=(i+1)+2$ and $i=(i+3)+2$. So $\gamma_{v-1}+\gamma_{v-3}=0$ for all $v$. As $5$ is odd, all $\gamma_i$ vanish. Then the edges at the pairs $\{v,v+1\}$ show that the coefficients of the caps vanish.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:torsion}]
+Put $\mathsf N=2^{n-5}\binom n5$, the number of $5$-faces of the cube. We may assume $t\ge1$, and prove $\Pro(\nu\le t)\le2^{-t}$ with $t=\lfloor\mathsf N/(2^{23}(eb)^{20})\rfloor$. This is at least the number in the theorem as $b<n$. In every $5$-face take the copy of $\mathcal P$ obtained by identifying the free directions in increasing order with $0,\dots,4$. Copies in different faces are different, because all five directions occur. Every edge lies in $\binom{n-1}4$ faces of dimension $5$. So a copy shares an edge with at most $40\binom{n-1}4$ copies, and as $40t\binom{n-1}4\le\mathsf N/2$ for large $n$, there are at least $(\mathsf N/2)^t/t!$ sets of $t$ copies which have pairwise no common edges. Let $\mathcal F$ be the set of the unions $\Pi$ of such copies. By the connectivity in Lemma~\ref{lem:config} the union determines the copies.
+
+Fix a set $W_0$ of $20$ edges for which the corresponding minor of $\mathcal P$ is nonzero, and let $W(\Pi)$ be the union of its copies, a set of $20t$ edges. Let $\Gamma(\Pi)$ be the set of all squares of the cube that contain an edge in $W(\Pi)$. So $\Pi\subset\Gamma(\Pi)$ and $|\Gamma(\Pi)|\le20tb$.
+
+Let $S$ be a cubical tree with $\nu(S)\le t$, and $\Pi\in\mathcal F$. On the rows in $W(\Pi)$ the boundaries of the squares in $S\setminus\Gamma(\Pi)$ vanish and those of the squares in $\Pi$ are independent. So $(S\setminus\Gamma(\Pi))\cup\Pi$ is independent. Extend it by squares of $S$, in some fixed way, to a cubical tree $S'$. We bound the number of pairs $(S,\Pi)$ which lead to the same $S'$. The set $S'\setminus\Pi$ consists of $s-20t$ members of $S$, so $\rk_2(S')\ge\rk_2(S)-20t\ge s-21t$. The boundaries of the squares in $\Pi$ have sum $0$ modulo $2$. So the indicator of $\Pi$ is in the kernel of the matrix of $S'$ modulo $2$, which has at most $2^{21t}$ elements. Given $S'$ and $\Pi$, the set $S$ arises from $S'\setminus\Pi$ by adding $20t$ members of $\Gamma(\Pi)$. There are at most $\binom{20tb}{20t}\le(eb)^{20t}$ possibilities. Therefore
+\[
+ \Pro(\nu\le t)\,\frac{(\mathsf N/2)^t}{t!}\le2^{21t}(eb)^{20t},\qquad
+ \Pro(\nu\le t)\le\Bigl(\frac{2t}{\mathsf N}\,2^{21}(eb)^{20}\Bigr)^t\le2^{-t}. \qedhere
+\]
+\end{proof}
+
+\section{Cores}\label{sec:cores}
+
+In Sections~\ref{sec:cores} to~\ref{sec:random} the host is the simplex, and we study maximal collapsible families.
+
+A \emph{core} is a nonempty family of facets without a free ridge. If we remove facets with free ridges as long as possible, we end with the empty family or with a core, and no member of a core contained in $F$ can ever be removed. So $F$ is collapsible if and only if it contains no core. In particular subfamilies of collapsible families are collapsible. If $F$ is collapsible and $F\cup\{q\}$ is not, we say that $q$ is \emph{blocked} by $F$. Then a core in $F\cup\{q\}$ contains $q$. A facet which is blocked by $F$ is blocked by every larger collapsible family. A facet $q\notin F$ which is not blocked is \emph{addable}.
+
+In a collapse choose for each removed facet a free ridge, its \emph{pivot}. The pivots of different facets are different. So a collapsible family has at most as many members as it covers ridges. By Section~\ref{sec:defs} we also have $|F|\le\binom{n-1}d$.
+
+\section{Triangles: events}\label{sec:events}
+
+Let $d=2$, so $D=\binom n2$. Let $F$ be a collapsible family of triangles with $g$ members, let $A$ be the number of addable triangles, and let $u$ be the number of edges which are not covered. We order $F=\{\sigma_1,\dots,\sigma_g\}$ in the reverse order of a collapse. So $\sigma_i$ has $b_i\ge1$ \emph{fresh} edges, which are not covered by $F_{i-1}=\{\sigma_1,\dots,\sigma_{i-1}\}$. Let $G_i$ be the graph of the edges covered by $F_i$. \emph{If all edges of a triangle $q\notin F_i$ are in $G_i$ and $q$ is addable to $F_i$, then $q$ is addable to $F$.} In fact $q\notin F$, since later triangles have edges outside $G_i$. In $F\cup\{q\}$ we can first remove $\sigma_g,\dots,\sigma_{i+1}$ through their fresh edges, which are not in $q$, and then the members of $F_i\cup\{q\}$.
+
+\paragraph{Classes.} Fix an integer $h\ge3$. At each time $i$ we have some disjoint sets of edges in $G_i$, the \emph{classes}, with at least $2$ and fewer than $h$ elements. Some of the triangles will be called \emph{events}, with two of their edges designated as \emph{sides}. We start without classes, and in step $i$ we do the following.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(a)] If $b_i\ge2$ and no old edge of $\sigma_i$ is in a class, two fresh edges form a new class.
+\item[(b)] If $b_i=2$ and the old edge is in a class, $\sigma_i$ is an event with the two fresh edges as sides. The class is deleted.
+\item[(c)] If $b_i=1$ and exactly one of the two old edges is in a class, the fresh edge is added to this class. The class is deleted if it now has $h$ elements.
+\item[(d)] If $b_i=1$ and both old edges are in classes, $\sigma_i$ is an event with the two old edges as sides. The class or the two classes are deleted.
+\end{itemize}
+Edges in deleted classes and edges of events are never in a class again.
+
+Let $\mathcal B$ be a class at time $i$. Every triangle in $F_i$ which contains an edge in $\mathcal B$ contains exactly two such edges. If we view these triangles as links between elements of $\mathcal B$, we obtain a tree on $\mathcal B$. This holds when $\mathcal B$ is created, and step (c) adds one element and one link.
+
+\begin{lemma}\label{lem:single}
+Let $\mathcal B$ be a class at time $i$, and let $q$ be a triangle with all edges in $G_i$ which contains exactly one edge in $\mathcal B$. Then $q$ is addable to $F$. The same holds at time $i$ in case \textup{(b)} for the set $\mathcal B$ of the two fresh edges of $\sigma_i$.
+\end{lemma}
+\begin{proof}
+By the property just stated $q\notin F_i$. If $q$ is blocked by $F_i$, there is a core $\{q\}\cup J$ with $J\subseteq F_i$. The edge of $q$ in $\mathcal B$ is contained in a member of $J$. So the links in $J$ form a nonempty forest on $\mathcal B$, which has at least two leaves. The leaves are edges contained in exactly one member of $J$, and at most one of them is in $q$. So the other one is free, a contradiction. Hence $q$ is addable to $F_i$ and to $F$. In case (b) the two fresh edges with the link $\sigma_i$ are a tree as well.
+\end{proof}
+
+\begin{lemma}\label{lem:count}
+Let $m$ be the number of events. If $n>h+2$, then
+\[
+ D-g\le\frac{2D}h+5m+\frac{3A}{n-2}+\frac{6A}{n-2-h}.
+\]
+\end{lemma}
+\begin{proof}
+Every triangle which contains an edge that is not covered is addable. So $u(n-2)\le3A$. We have $D-u-g=\sum(b_i-1)$. If $b_i=3$, a class is created. If $b_i=2$, a class is created or $\sigma_i$ is an event. So the sum is at most $2t+m$, where $t$ is the number of classes created. At most $D/h$ classes were deleted with $h$ elements, since these are disjoint. At most $2m$ were deleted in events. Let $r$ be the number of classes at the end. For each of them choose one of its edges $e$. There are $n-2$ triangles which contain $e$, and fewer than $h$ of them contain another edge of the class. Each of the others is addable, because it contains an edge that is not covered or by Lemma~\ref{lem:single}. So $r(n-2-h)\le3A$.
+\end{proof}
+
+\paragraph{Hits.} We number the events from $1$ to $m$ in their order in time. The sides of event $k$ have a common vertex $z_k$. We write $x_kz_k$ and $y_kz_k$ for the sides, and call $x_ky_k$ the chord. \emph{The events are edge-disjoint.} In fact, all edges of an event except for the chord in case (b) and (d) are fresh or in a class. In case (b) the chord was in a class, and in case (d) it is fresh. After the event none of the edges is fresh or in a class.
+
+A \emph{hit} is a triple $(x,y,z)$ of different vertices for which there are $i<j$ such that $x=x_i=x_j$, $y=y_i$, $z=z_j$, and $yz$ is a side of some event.
+
+\begin{lemma}\label{lem:hits}
+There are at most $12hm+6A$ hits.
+\end{lemma}
+\begin{proof}
+Let $(x,y,z)$ be a hit with $i<j$, and let $yz$ be a side of event $k$. Put $l=\max(j,k)$. The triangle $q=xyz$ contains a side $e$ of event $l$, namely $xz$ or $yz$. Its other edges belong to events with numbers at most $l$. If they belong to event $l$ itself, they are sides. Consider the time directly after event $l$ in case (b), and directly before it in case (d). At this time all edges of $q$ are covered, and $e$ is in a set $\mathcal B$ as in Lemma~\ref{lem:single}. So $q$ is addable to $F$ or it contains two edges in $\mathcal B$. The latter holds for at most $h$ triangles for each of the $2m$ sides. So there are at most $2hm+A$ triangles $q$, and each corresponds to at most six triples.
+\end{proof}
+
+\section{Triangles: density}\label{sec:density}
+
+\begin{proposition}\label{prop:dense}
+For every $\eta>0$ there are $c>0$ and $N$ such that the following holds for $n\ge N$. Let $(x_k,y_k,z_k)$, $1\le k\le m$, be triples of different elements of $[n]$ such that no pair is contained in two of them. If $m\ge\eta n^2$, there are at least $cn^3$ hits.
+\end{proposition}
+\begin{proof}
+Let $\mathcal S$ be the graph on $[n]$ with the edges $y_kz_k$. We do not need the other sides. Let $\varepsilon>0$ be small compared with $\eta$. By Szemer\'edi's regularity lemma there is an equipartition of $[n]$ into at least $4/\varepsilon$ and at most $N_0=N_0(\varepsilon)$ cells for which all but an $\varepsilon/8$ fraction of the pairs of cells are $\varepsilon/8$-regular. As usual, after deletion of at most $\varepsilon n^2$ edges from $\mathcal S$ all remaining edges are between different cells $V,V'$ which form a regular pair of density at least $\varepsilon/4$. We delete all indices $k$ for which $y_kz_k$ was deleted.
+
+For a vertex $x$ and a cell $V$ consider the indices $k$ with $x_k=x$ and $y_k\in V$. We delete those for which there are fewer than $\varepsilon|V|/8$ smaller indices of this kind. Similarly we delete those with $x_k=x$ and $z_k\in V$ for which there are fewer than $\varepsilon|V|/8$ larger ones of this kind. In all these lists we count also indices which were deleted before. For each $x$ we delete at most $\sum_V2(\varepsilon|V|/8+1)\le\varepsilon n/4+2N_0$ indices. So at least $\frac\eta2n^2$ indices remain, for large $n$. They have at least $\frac\eta2n$ different values $x_k$, since $x_k$ and $y_k$ determine $k$.
+
+Let $k$ be a remaining index and $x=x_k$, $y_k\in V$, $z_k\in V'$. There is a set of at least $\varepsilon|V|/8$ vertices $y_i\in V$ with $x_i=x$, $i<k$, and a set of at least $\varepsilon|V'|/8$ vertices $z_j\in V'$ with $x_j=x$, $j>k$. The vertices in each set are different. By regularity the density of $\mathcal S$ between these sets is at least $\varepsilon/8$. Each edge gives a hit $(x,y_i,z_j)$. As $|V|,|V'|\ge n/(2N_0)$, there are at least $(\varepsilon/8)^3n^2/(2N_0)^2$ hits for this $x$. Summation over at least $\frac\eta2n$ values of $x$ proves the claim.
+\end{proof}
+
+It is important that the lists of the $y_i$ and $z_j$ are not restricted to indices which belong to the same pair of cells, since these could be very few.
+
+\begin{proposition}\label{prop:robust}
+For every $\varepsilon>0$ there are $\rho>0$ and $N$ such that for $n\ge N$ every collapsible family $F$ with $|F|\le(1-\varepsilon)\binom n2$ has at least $\rho n^3$ addable triangles.
+\end{proposition}
+\begin{proof}
+Choose $h\ge8/\varepsilon$, $h\ge3$, and suppose $A<\rho n^3$. By Lemma~\ref{lem:count}, $\frac34\varepsilon D\le5m+10\rho n^2$ for large $n$. If $\rho$ is small this implies $m\ge\eta n^2$ with $\eta=\varepsilon/20$. By Proposition~\ref{prop:dense} and Lemma~\ref{lem:hits}, $cn^3\le12hm+6A\le12hn^2+6\rho n^3$. This is false for $\rho<c/12$ and large $n$.
+\end{proof}
+
+Theorem~\ref{thm:gtwo} is the case without addable triangles.
+
+\begin{proof}[Proof of Theorem~\ref{thm:fast}]
+If a triangle was proposed and rejected, it is blocked for ever. So all addable triangles have not been proposed yet. As long as fewer than $(1-\varepsilon)\binom n2$ triangles are accepted, the next proposal is accepted with conditional probability at least $\rho$ by Proposition~\ref{prop:robust}. If this is the case during the first $\lceil n^2/\rho\rceil$ proposals, then a variable is less than $\frac12n^2$ which stochastically dominates a binomial variable of mean at least $n^2$. The probability tends to zero.
+\end{proof}
+
+\section{Families with one free ridge}\label{sec:one}
+
+In this section $F$ is a collapsible family with exactly one free ridge $r$. We use two kinds of steps.
+
+\emph{Serial step to $r'$.} Let $r'$ be a ridge which is not covered such that $f=r\cup r'$ is a facet and all ridges of $f$ except $r'$ are covered. We add $f$.
+
+\emph{Event.} Let $S$ be a set of $d-1$ vertices, and $x_1,x_2,x_3$ further vertices. Suppose that the ridges $S\cup\{x_i\}$ are not covered. Of the ridges which consist of two of the $x_i$ and $d-2$ elements of $S$ suppose that one is $r$, one, called $r'$, is not covered, and the others are covered. We add the three facets $S\cup\{x_i,x_j\}$.
+
+In both cases the new family has exactly one free ridge, which is $r'$, and it is collapsible. In an event we can first remove the facet which contains $r'$ and then the two others, through the ridges $S\cup\{x_i\}$. A serial step adds one facet and covers one new ridge. An event adds three facets and covers four new ridges.
+
+\begin{lemma}\label{lem:principle}
+Let $F_0$ be a collapsible family with exactly one free ridge. Suppose that a sequence of serial steps and $E$ events starting from $F_0$ leads to a family $F$ which covers all ridges. Suppose that the following holds for every event.
+\begin{itemize}
+\item[$(*)$] Let $q$ be a facet whose ridges are all covered after the event, but not all before it. Then $q$ is one of the three new facets or it contains $r'$.
+\end{itemize}
+Then every maximal collapsible family which contains $F$ has at most $\binom{n-1}d-E+\binom{n-1}{d-1}$ members.
+\end{lemma}
+\begin{proof}
+Let $F^*\supseteq F$ be collapsible, and let $R_0$ be the set of ridges covered by $F_0$. The members of $F^*$ with all ridges in $R_0$ form a collapsible family, so there are at most $|R_0|$ of them. Let $q\in F^*$ be any other facet, and consider the step in which its last ridge is covered. If $q$ was not added in this step, it contains $r'$. This is clear for a serial step, and $(*)$ is the same statement for events. After the step all ridges are covered twice except for $r'$, so $q$ closes a core, contrary to $q\in F^*$. So all these $q$ were added in the steps. If there are $\ell$ serial steps, $|F^*|\le|R_0|+\ell+3E$, whereas $|R_0|+\ell+4E=\binom nd=\binom{n-1}d+\binom{n-1}{d-1}$.
+\end{proof}
+
+We shall describe the steps first. \emph{A ridge is called initial if it is not covered for the first time in one of the steps.} So the initial ridges are determined by the sequence of steps. When we say that a ridge is covered at some time, it is initial or it was created before. Afterwards we construct $F_0$, which has to cover exactly the initial ridges. The next lemma is used for this. Let
+\[
+ \mathcal T=\{015,045,156,126,026,023,034,046,245,124,123,134,235,346,356\}
+\]
+on the vertices $0,\dots,6$. In the given order these triangles can be removed through the edges
+\[01,05,15,16,26,02,03,04,45,24,12,13,23,34,35.\]
+All $21$ edges are covered, and only $01$ is free.
+
+\begin{lemma}\label{lem:fill}
+Let $V$ be the disjoint union of a set $N$ of seven vertices and of $\{y_1,\dots,y_k\}$, $k\ge1$, and let $\Gamma$ be a graph on $V$. Let $1\le k_0\le k$ with $k_0>k-k_0$. The elements of $N\cup\{y_1,\dots,y_{k_0}\}$ are called columns. Suppose that $\Gamma$ contains all edges which contain a column and all edges $y_iy_{i+1}$. Let $p,a\in N$ be different. Then there is a collapsible family $\mathcal L$ of triangles with the following properties. It covers exactly the edges in $\Gamma$ and has only one free edge, which joins $y_k$ to a vertex in $N$. Every member contains a column. It contains the triangles $y_iy_{i+1}p$, $1\le i<k$, and the triangle $y_1pa$ if $k=1$.
+\end{lemma}
+\begin{proof}
+We identify $N$ with $\{0,\dots,6\}$ such that $p=0$, $a=2$, and put $q=1$, $b=3$. If a vertex $y$ is new and $uvw$ is a triangle in a family, we can replace $uvw$ by $yuv,yuw,yvw$. The new edges are covered twice, the other multiplicities do not change, and the family stays collapsible. In $\mathcal T$ we replace $pab$ in this way with $y_1$, then $y_1pa$ with $y_2$, then $y_2pa$ with $y_3$, and so on. The only free edge is still $pq$. Now $y_i$ is adjacent to $p,a,y_{i-1},y_{i+1}$ and $y_1$ also to $b$.
+
+We go on with serial steps. The first one leads to $qy_1$. Then we deal with the vertices $y_1,\dots,y_k$ one after the other. When we come to $y_i$, the free edge is $y_ic$ for some $c\in N\setminus\{p,a,b\}$. We can step from $y_iu$ to $y_iv$ if $uv$ is covered. If $i>k_0$, we first visit all $y_j$ with $k_0<j<i-1$ and $y_jy_i\in\Gamma$, and after each of them a column which is not yet adjacent to $y_i$. This is possible since $y_j$ was already joined to all columns, and there are at least $k_0-1\ge k-k_0$ such columns. Then we visit all remaining columns, or for $i\le k_0$ all remaining elements of $N\cup\{y_1,\dots,y_{i-1}\}$. We end with an element $c'\ne c$ of $N\setminus\{p,a,b\}$. If $i<k$ we step from $y_ic'$ to $y_{i+1}c'$ through the triangle $y_iy_{i+1}c'$. All triangles contain a column, and all edges in $\Gamma$ are covered at the end.
+\end{proof}
+
+\section{Triangles: a loss of \texorpdfstring{$n^{2-o(1)}$}{n\textasciicircum(2-o(1))}}\label{sec:behrend}
+
+\begin{proof}[Proof of Theorem~\ref{thm:behrend}]
+Let $N=\lfloor n/10^5\rfloor$. By Behrend's construction \cite{Behrend} there is a set $B\subseteq\{1,\dots,N\}$ with $|B|\ge Ne^{-c_0\sqrt{\log N}}$ such that for $1\le i<j\le3$ the equation
+\begin{equation}\label{eq:behrend}
+ jb'=ib+(j-i)b''
+\end{equation}
+has only the solutions $b=b'=b''$ in $B$. We use the following disjoint sets of vertices: $Z=\{1,\dots,N\}$, the sets $X_i=\{x_i(z+ib):z\in Z,b\in B\}$ for $i=1,2,3$, which have at most $4N$ elements, and sets $P_1,P_2,P_3,S$ of $1000N$ elements each. All other vertices are called \emph{normal}. Let $X=X_1\cup X_2\cup X_3$ and $P=P_1\cup P_2\cup P_3$.
+
+The steps create all edges which meet $Z$, all edges in $X$, some edges $xp$ with $x\in X_i$, $p\in P_i$, and some edges $ps$ with $p\in P$, $s\in S$. All other edges are initial. For the edges $xp$ and $ps$ we have a choice. We always create edges which were not created before and were not used before as covered edges. We say that we are in the \emph{row} $x\in X_i$ if the free edge is $xp$ with $p\in P_i$. The following sequences of serial steps are possible.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(i)] $xp\to xp'$ with $x\in X_i$, $p,p'\in P_i$. This uses the initial edge $pp'$.
+\item[(ii)] $xp\to xx'\to xp'$ if $x'p,x'p'$ are covered. For $x'\in X_j$ with $j\ne i$ they are initial.
+\item[(iii)] $xp\to ps\to sp'\to p'x'$ from row $x\in X_i$ to row $x'\in X_j$, with $p\in P_i$, $s\in S$, $p'\in P_j$. This uses the initial edges $xs$, $pp'$, $x's$.
+\end{itemize}
+
+\emph{Start.} The free edge of $F_0$ will be $s_0c$ with $s_0\in S$ and a normal vertex $c$. We go to $s_0p$ and to $px$ with $x\in X_3$, $p\in P_3$.
+
+\emph{First phase.} For all pairs $(z,b)\in Z\times B$ in any order let $x_i=x_i(z+ib)$. We go to the row $x_3$ and then
+\[
+ x_3p\to x_3x_1\to x_3p'\to x_3x_2 .
+\]
+The edge $x_1x_3$ is covered, and $x_1x_2$ is not. This and the first two steps use that $x_i,x_j$ for $i\neq j$ determine $b$ and $z$. The edges $zx_i$ are not covered, as $z$ and $x_i$ determine $b$. We take the event with $S=\{z\}$ and $r'=x_1x_2$. Then we go to $x_1p''$ with $p''\in P_1$.
+
+\emph{Condition $(*)$.} Let $q$ be a triangle which becomes available in the event of $(z,b)$ and does not contain $x_1x_2$. Then $q=zx_iy$ for some $i$, and $zy$ is covered. So $y=x_j(z+jb')$ with $b'\in B$. As $x_iy$ is covered and edges in $X_i$ do not occur in the first phase, we have $j\ne i$ and $x_iy$ belongs to the event of some $(z'',b'')$. Thus $jb'-ib=(j-i)b''$. By \eqref{eq:behrend}, for $i<j$ as it stands and for $i>j$ with the roles of $b,b'$ exchanged, $b=b'=b''$, and $q$ is one of the new triangles.
+
+\emph{Second phase.} We visit all rows $x\in X$, and in row $x$ we use (ii) for all $x'$ which were visited before in this phase and for which $xx'$ is not covered. After this all edges in $X$ are covered.
+
+\emph{Third phase.} We treat $z=1,\dots,N$ in this order. Choose $x\in X_1$ such that $xz$ is covered. We go to the row $x$, and from $xp$ to $zp$. Then we visit all vertices $v$ for which $zv$ is not covered, except for those in $Z$ which are larger than $z$. This is done in the following order. We begin with a normal vertex, and then the vertices in $X\cup Z$ alternate with normal vertices. After another normal vertex we visit $P$, after another one $S$, and then the remaining normal vertices. All steps use initial edges or edges $z'c$ with $z'<z$ and $c$ normal. We omit one $p'\in P_1$ for which $xp'$ can be created, visit it last, and step to $xp'$ through $xz$. At the end all edges are covered.
+
+\emph{Choices.} At each $x\in X$ fewer than $100N$ edges $xp$ are created or used, since $x$ is in at most $N$ events, is involved in at most $12N$ sequences (ii) in the second phase, and is chosen at most $N$ times in the third. There are at most $N^2+20N$ sequences (iii), so fewer than $100N$ elements of $P$ are contained in more than $300N$ created edges $ps$. We avoid these $p$ in all choices. So there is always a choice for $p$, $p'$ and $s$.
+
+\emph{Initial family.} We apply Lemma~\ref{lem:fill} to the graph $\Gamma$ of the initial edges. The vertex set is $[n]\setminus Z$. The set $N$ of the lemma consists of seven normal vertices, and the path starts with normal vertices, which are the columns. After them the vertices which are not normal alternate with normal ones, and the last vertex is $s_0$. There are fewer than $5000N$ vertices that are not normal and more than $9\cdot10^4N$ normal ones. All edges at normal vertices outside $Z$ are initial. So the assumptions are satisfied.
+
+There are $N|B|$ events. Lemma~\ref{lem:principle} proves the theorem, as $N|B|-n\ge n^2e^{-c\sqrt{\log n}}$.
+\end{proof}
+
+\section{Tetrahedra: a loss of a positive proportion}\label{sec:three}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gthree} for $d=3$]
+Let $m=\lfloor n/10^5\rfloor$. We use the following disjoint sets of vertices. The sets $Z$ and $W$ have $m$ elements, which we denote by the numbers $1,\dots,m$. For $s,z,w\in\{1,\dots,m\}$ let
+\[
+ x_1=x_1(s),\qquad x_2=x_2(z+w-s),\qquad x_3=x_3(z+w+s).
+\]
+These vertices form the sets $X_1$ with $m$ elements and $X_2,X_3$ with $3m-2$ elements. Let $X=X_1\cup X_2\cup X_3$. Further we have $P_1,P_2,P_3$ with $1000m$ elements each and $Q,R$ with three elements each. All other vertices are normal. There will be one event for every $(s,z,w)$, with the sets $\{z,w\}$ and $x_1,x_2,x_3$.
+
+The steps create the following triples:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(A1)] all triples which meet both $Z$ and $W$,
+\item[(A2)] all triples $xx'z$ and $xx'w$ with $x\in X_i$, $x'\in X_j$, $i\ne j$, $z\in Z$, $w\in W$,
+\item[(A3)] all triples $xx'w$ with $x,x'$ in the same $X_i$ and $w\in W$,
+\item[(A4)] some triples $xx'p$ with $x\in X_i,x'\in X_j$, $i\ne j$, $p\in P_i\cup P_j$,
+\item[(A5)] some triples $xzq$ with $x\in X_1$, $z\in Z$, $q\in Q$, and some triples $xwr$ with $x\in X$, $w\in W$, $r\in R$.
+\end{itemize}
+All other triples are initial. If the free triple is $uvc$, we say that we are in the row $uv$ at the column $c$. The step from $uvc$ to $uvc'$ uses $ucc'$ and $vcc'$, and the step from $uvc$ to $uv'c$ uses $uvv'$ and $vv'c$.
+
+\emph{Rows $xx'$ with $x\in X_i$, $x'\in X_j$, $i\ne j$.} Within such a row we can step between columns in $P_i\cup P_j$, and between such a column and an element of $Z$ or $W$. From the row $xy$ we can step to the row $xy'$ at a column $p\in P_i$, if $x\in X_i$ and $y,y'\notin X_i$. All triples used are initial. In particular $yy'p$ is not of the kind (A4). This is called a switch.
+
+\emph{Start.} The free triple of $F_0$ will be $xp_0c$ with $x\in X_3$, $p_0\in P_3$ and a normal vertex $c$. We step to $xp_0x'$ with $x'\in X_2$.
+
+\emph{First phase.} We take the triples $(s,z,w)$ in an order in which $z-w$ does not decrease. For each of them we go to the row $x_1x_2$, switch to the row $x_1x_3$ and visit there $z$, a column $p$ and $w$. Then we switch to the row $x_2x_3$ and do the same, and switch back to $x_1x_2$, where we visit $z$. Now the free triple is $x_1x_2z$, and we take the event with $S=\{z,w\}$ and $r'=x_1x_2w$. From $x_1x_2w$ we step to a column in $P_1\cup P_2$. Two of the vertices $x_i$ determine $s$ and
+\[
+ \sigma=z+w,
+\]
+so together with $z$ or $w$ they determine the event. Also $x_i,z,w$ determine the event. Hence all triples which are created here are new. To go from the row $x_1x_2$ to the row $x_1'x_2'$ of the next event we use the switches
+\begin{equation}\label{eq:route}
+ x_1x_2\to x_1y\to x_1'y\to x_1'x_2'
+\end{equation}
+with some $y\in X_2$, or one switch if the rows have a common vertex.
+
+\emph{Condition $(*)$.} Let $q$ be a set of four vertices which becomes available in the event of $(s,z,w)$ and does not contain $x_1x_2w$. Then $q=\{x_i,z,w,y\}$, where $yzw$ is covered. In the first phase this implies that $y$ belongs to the event of some $(s',z,w)$, say $y=x_j(\cdot)$. As $x_iyw$ is covered, $x_i$ and $y$ are not in the same set by (A3), so $j\ne i$. If $s'=s$, $q$ is one of the new facets. Let $s'\ne s$. The triples $x_iyz$ and $x_iyw$ are covered, so they belong to events that are the present one or earlier. These events have the same value $\sigma^*$ of $\sigma$ and the same $s^*$, since both are determined by $x_i$ and $y$. The first event contains $z$ and has the time $z-(\sigma^*-z)=2z-\sigma^*$. The second one has the time $\sigma^*-2w$. Neither of them exceeds $z-w$. The mean of the two times is $z-w$, so both are equal to $z-w$ and $\sigma^*=z+w$. For given $\sigma$ the vertex $x_i$ determines $s$, and so does $y$. Hence $s^*=s=s'$, a contradiction.
+
+\emph{Second phase.} We visit all rows $xx'$ with $x\in X_i$, $x'\in X_j$, $i\ne j$, on a route that uses each row once and at most ten additional rows. For example we go through $X_2\times X_3$ row by row, back and forth, then through $X_1\times X_3$ and $X_1\times X_2$. In each row we visit all remaining $w\in W$, then a column in $P_i\cup P_j$, and then all remaining $z\in Z$. The last row is that of $x_1(1)$ and $x_2(2m-1)$, and there we visit $z=1$ last. This is possible, because a corresponding event would have $\sigma=2m$ and $w=2m-1>m$. Now all triples of the kinds (A2) and (A4) are covered, and the free triple is $x_1(1)\,x_2(2m-1)\,z$ with $z=1$. We step to $x_1(1)zq$ with $q\in Q$.
+
+\emph{Third phase.} Now we visit all rows $zw$ with $z\in Z$, $w\in W$. For fixed $z$ the vertex $w$ runs through $1,\dots,m$, and for the next $z$ in the opposite direction. We enter the row of $z$ and $w=k$ by the step from $x_1(k)zq$ to $wzq$ and leave it by a step from $wzq'$ to $x_1(k)zq'$ with $q'\ne q$. Here $x_1(k)zw$ is covered, since every $x_1$ occurs with every pair $z,w$. Between these rows we step from $x_1(k)zq'$ to $x_1(k\pm1)zq'$, or to $x_1(k)(z+1)q'$ after the last $w$ for this $z$. If $q$ runs through $Q$ periodically, no triple is created twice. In the row $zw$ we visit all vertices $v$ for which $vzw$ is not covered, except for the $z'\in Z$ for which the row $z'w$ comes later and the $w'\in W$ for which the row $zw'$ comes later. Vertices which are not normal alternate with normal ones. Then all steps in the row use initial triples or triples $z'wc$ and $zw'c$ with $c$ normal, which were covered in earlier rows. After this all triples of the kind (A1) are covered. We leave the last row not at a column in $Q$ but at some $r\in R$, and step from $zwr$ to $xwr$ with $x\in X$.
+
+\emph{Fourth phase.} Finally we visit all rows $xw$ with $x\in X$, $w\in W$. The vertices $x$ are taken in an order in which consecutive ones are in different sets $X_i$, and for each $x$ the vertex $w$ runs through $W$, back and forth. We enter each row at some $r\in R$ and leave it at some $r'\ne r$. The steps from $xwr$ to $xw'r$ and to $x'wr$ use initial triples and $xx'w$, which is covered. In the row $xw$ we visit all earlier $x'$ in the same set $X_i$ as $x$. The steps use triples $xrx'$ and $xx'x''$, which are initial, and $wrx'$ and $wx'x''$, which are initial or were created in the rows of $x'$ and $x''$. This covers all triples of the kind (A3), and all triples are covered at the end.
+
+\emph{Choices.} We show that a column in $P_1\cup P_2\cup P_3$ can always be chosen. Two vertices $x_i,x_j$ are in at most $m$ events. The vertex $x_1$ is in $m^2$ events, so at most $2m^2$ routes \eqref{eq:route} start or end at $x_1$. Hence there are at most $m$ elements $y\in X_2$ for which the row $x_1y$ was already used $2m$ times in the middle of a route. So for $m>4$ we can choose $y$ such that $x_1y$ and $x_1'y$ were used less often. Then no row is visited more than $4m+20$ times, and in each visit at most six columns are used. For a switch we need an element of $P_i$ that was not used in either of the two rows. It exists since $P_i$ has $1000m$ elements.
+
+\emph{Initial family.} The $35$ sets
+\begin{center}\small
+0124 0126 0134 0135 0137 0157 0167 0235 0236 0237 0246 0247 0256 0345 0357 0367 0456 1236\\
+1237 1245 1257 1347 1356 1456 1457 1467 1567 2345 2346 2356 2467 2567 3456 3457 3467
+\end{center}
+on eight vertices form a collapsible family which covers all $56$ triples, and only $047$ is free. We start with this family on normal vertices and take $N=\{0,\dots,6\}$. The other vertices are added one after the other, first the normal ones and then $P_1,P_2,P_3,Q,R,Z,X_1,W,X_2,X_3$. Suppose that the present family $F'$ covers exactly the initial triples on the present vertex set and has exactly one free triple $\ell$. Let $v$ be the next vertex, and let $\Gamma$ be the graph of all pairs $uu'$ for which $uu'v$ is initial. If $\mathcal L$ is a collapsible family of triangles which covers exactly $\Gamma$, consists of initial triples, contains $\ell$ and has exactly one free edge $e$, we can add all $\{v\}\cup t$ with $t\in\mathcal L$. The new family is collapsible, since we can first remove the new sets in the order of a collapse of $\mathcal L$. Its only free triple is $\{v\}\cup e$, and it covers exactly the initial triples on the new vertex set.
+
+We obtain $\mathcal L$ from Lemma~\ref{lem:fill}. For the first $v$ we take $k=1$, $y_1=7$ and $\{p,a\}=\{0,4\}$, so that $\ell=y_1pa$. For later $v$ let $u$ be the vertex which was added before $v$. Then $\ell=\{u,y,c\}$ where $y$ is the last vertex of the path used for $u$, and $c\in N$. The path for $v$ consists of all present vertices outside $N$, except for those in $Z$ if $v\in W$. The columns are normal and come first. Then the vertices which are not normal alternate with normal ones, and the path ends with a normal vertex. If $v$ is normal, all vertices are normal and are columns. By induction $y$ is normal. We arrange that $u$ and $y$ are consecutive, by taking $y$ as the last column if $u$ is not normal, and take $p=c$. This is possible because $u$ is on the path. In fact, a vertex in $W$ is never added directly after one in $Z$. There are fewer than $3100m$ vertices which are not normal and more than $9\cdot10^4m$ normal ones, so the columns are sufficiently many. If $c$ is normal and $x$ is on the path, $xcv$ is initial. If $xy'\in\Gamma$ and $c$ is normal, $xy'c$ is initial, since otherwise $\{x,y'\}$ would meet $Z$ and $W$, and $xy'v$ would not be initial. So $\mathcal L$ consists of initial triples. For the last vertex $v\in X_3$ we let the path end with $p_0\in P_3$. Then the free triple is $vp_0c$ with $c\in N$, as required at the start.
+
+There are $m^3$ events. By Lemma~\ref{lem:principle} there is a maximal collapsible family with at most $\binom{n-1}3-m^3+\binom{n-1}2$ members.
+\end{proof}
+
+\paragraph{Higher dimension.} Let $d>3$. The following lemma with $e=3$ and $|U|=\lceil n/2\rceil$ completes the proof of the first statement of Theorem~\ref{thm:gthree}.
+
+\begin{lemma}
+Let $2\le e<d$ and $k=d-e$. Let $[n]$ be the disjoint union of $U$ and $V$, and let $G$ be a maximal collapsible family of $(e+1)$-subsets of $U$. Then there is a maximal collapsible family $F$ of facets on $[n]$ with
+\[
+ \binom{n-1}d-|F|=\binom{|V|}k\Bigl(\binom{|U|-1}e-|G|\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+Fix $w\in U$. For a facet we call the number of its elements in $V$ its level. Let $F$ consist of all facets which contain $w$ and have a level different from $k$, and of all $S\cup T$ with $S\subseteq V$, $|S|=k$, $T\in G$. The formula for $|F|$ is clear.
+
+We first remove the facets $f$ of level greater than $k$ through $f\setminus\{w\}$. Any other member of $F$ which contains this ridge would not contain $w$ and would have level $k$, which is impossible. Then we remove the facets of level $k$, for each $S$ in the order of a collapse of $G$, through $S\cup\pi$ with the pivots $\pi$. The other members which contain this ridge have the same $S$ or level $k+1$. Finally we remove the facets of lower level through $f\setminus\{w\}$.
+
+Let $q\notin F$ be a facet of level $j$. We have to find a core in $F\cup\{q\}$. If $j\notin\{k,k+1\}$, then $w\notin q$, and the facets contained in $q\cup\{w\}$ form a core.
+
+Let $j=k$, $q=S\cup\tau$, and let $J$ be a core in $G\cup\{\tau\}$. We take all $S\cup T$ with $T\in J$ and all $(S\setminus\{i\})\cup\{w\}\cup T$ with $i\in S$, $w\notin T\in J$. The latter have level $k-1$ and are in $F$. Ridges which contain $S$ are covered twice as $J$ is a core. A ridge $(S\setminus\{i\})\cup T$ with $w\notin T$ is contained in two of the sets. A ridge $(S\setminus\{i\})\cup\{w\}\cup\pi$ with $|\pi|=e$ is contained in as many of the sets as there are $T\in J$ which contain $\pi$, because the possible $T=\pi\cup\{w\}$ corresponds to $S\cup T$. A ridge which contains only $k-2$ elements of $S$ is contained in two sets.
+
+Let $j=k+1$ and $q=Q\cup\pi$ with $|Q|=k+1$. As $q\notin F$, $w\notin\pi$. Let $\tau=\pi\cup\{w\}$. If $\tau\in G$ let $J'=\{\tau\}$, otherwise let $J'=J\setminus\{\tau\}$ for a core $J$ in $G\cup\{\tau\}$. We take $q$, all $Q\cup(\tau\setminus\{u\})$ with $u\in\pi$, and all $(Q\setminus\{i\})\cup T$ with $i\in Q$, $T\in J'$. A ridge which contains $Q$ is contained in two of the first $e+1$ sets. The ridges $(Q\setminus\{i\})\cup(\tau\setminus\{u\})$ are covered by one of these sets and by a set with $T\in J'$. The other ridges with $k$ elements of $Q$ are covered twice, since $J$ is a core. A ridge with $k-1$ elements of $Q$ is contained in two sets.
+\end{proof}
+
+\section{Random order}\label{sec:random}
+
+\begin{proof}[Proof of Theorem~\ref{thm:random}]
+Give the facets independent uniform times in $[0,n]$ and propose them in this order. Let $H(t)$ be the family of all facets with time at most $t$. If a facet $\sigma$ with time $t$ is rejected, it is contained in a core whose members are $\sigma$ and accepted facets. So $\sigma$ belongs to a core in $H(t)$. We give a lower bound for the number of facets for which this is not the case.
+
+Consider the graph in which facets are joined to their ridges. Fix $t$. For a ridge $\varrho$ of a facet $\sigma$ let $a_0(\varrho,\sigma)=1$, and let $a_{j+1}(\varrho,\sigma)=1$ if there is a facet $\sigma'\ne\sigma$ in $H(t)$ containing $\varrho$ such that $a_j(\varrho',\sigma')=1$ for all $d$ ridges $\varrho'\ne\varrho$ of $\sigma'$. Otherwise it is $0$. If $\sigma$ is in a core in $H(t)$, induction shows that $a_j(\varrho,\sigma)=1$ for all its ridges $\varrho$ and all $j$. So $\sigma$ is accepted if one of these numbers is $0$ at its own time.
+
+Fix $j$ and $\Theta$. A ridge is contained in $n-d$ facets, and each of them is in $H(t)$ with probability $t/n$. We explore the neighbourhood of radius $2j$ of a facet. As long as boundedly many vertices were found, the probability to meet one of them again in the next step in a new facet is $O(1/n)$. So the neighbourhood converges to a branching tree, in which each ridge has $\Pois(t)$ further facets, and each of these has $d$ further ridges. Hence, for $t\le\Theta$, conditionally on the time $t$ of $\sigma$ the probability that all $a_j(\varrho,\sigma)$ are $1$ tends to $u_j(t)^{d+1}$, where $u_0=1$ and $u_{j+1}(t)=1-\exp(-tu_j(t)^d)$. Two facets without a common vertex have asymptotically independent neighbourhoods, also if their times are different. So the second moment method applies. Divided by $\binom nd$, the number of facets with time at most $\Theta$ for which some $a_j(\varrho,\sigma)$ vanishes converges in probability to
+\[
+ \frac1{d+1}\int_0^\Theta\bigl(1-u_j(t)^{d+1}\bigr)dt .
+\]
+The factor is correct as there are $\frac{n-d}{d+1}\binom nd$ facets, whose times have the density $\frac1n$. For $j\to\infty$, $u_j(t)$ decreases to the largest solution $u(t)$ of $u=1-\exp(-tu^d)$ in $[0,1]$. We let first $j$ and then $\Theta$ tend to infinity. It remains to show that $\int_0^\infty(1-u^{d+1})dt=(d+1)L_d$. Let $t(v)=-\log(1-v)/v^d$ for $0<v<1$. This function has its only minimum at $v=\xi$ with the value $\mu\xi^{-d}$. In fact $t'(v)=0$ means $e^w=1+dw$ for $w=-\log(1-v)$. So $u(t)=0$ for $t<t(\xi)$, and $u$ is the inverse function of $t(v)$ on $[\xi,1)$ after that. Integration by parts gives
+\[
+ \int_0^\infty(1-u^{d+1})dt=\xi^{d+1}t(\xi)+(d+1)\int_\xi^1v^dt(v)\,dv=\mu\xi+(d+1)(1-\xi)(1+\mu). \qedhere
+\]
+\end{proof}
+
+\paragraph{All orders.} We prove the second statement of Theorem~\ref{thm:gthree}. For a set $\beta$ of $d-1$ vertices let $G_\beta$ be the graph on the other $n-d+1$ vertices in which $uv$ is an edge if $\beta\cup\{u,v\}\in F$. If $F$ is maximal and $G_\beta$ is not connected, no component of $G_\beta$ is a tree. Otherwise let $uv$ join a tree component to another component. The facet $q=\beta\cup\{u,v\}$ is in a core $J\subseteq F\cup\{q\}$. The edges $u'v'$ with $\beta\cup\{u',v'\}\in J$ form a graph without vertices of degree one, but the part of this graph in the tree component together with $uv$ has a vertex of degree one. So $G_\beta$ has at least $n-d$ edges. Every facet is counted for $\binom{d+1}2$ sets $\beta$. Hence
+\[
+ |F|\ge\frac{n-d}{\binom{d+1}2}\binom n{d-1}=\Bigl(\frac2{d+1}-o(1)\Bigr)\binom nd .
+\]
+
+\section{Connectivity}\label{sec:conn}
+
+In the last three sections the host is again the simplex, and we prove the results on the graph $\mathcal G$ and on sampling. We use certificates $(Z,\phi)$ as in Section~\ref{sec:codes} and say that $(Z,\phi)$ is a certificate of $X=\{\phi(e):e\notin Z\}$. For example, the cone $K_o$ has a certificate whose roots are all ridges that contain $o$, with $\phi(e)=e\cup\{o\}$. We call this set of $\binom{n-1}{d-1}=D-s$ roots the \emph{star} of $o$.
+
+\begin{lemma}\label{lem:sweep}
+Let $X,Y\in\mathcal C$ have certificates $(Z,\phi)$ and $(Z,\psi)$ with the same roots. Then their distance in $\mathcal G$ is at most the number of $e\notin Z$ with $\phi(e)\ne\psi(e)$, hence at most $s$.
+\end{lemma}
+\begin{proof}
+Let $e_1,\dots,e_s$ be an order of activation for $\psi$. Let $\phi_k$ agree with $\psi$ on $e_1,\dots,e_k$ and with $\phi$ on the other pivots. With $\phi_k$ we can activate $e_1,\dots,e_k$ and then the others in an order for $\phi$, since additional active ridges do no harm. So $(Z,\phi_k)$ is a certificate of some $X_k\in\mathcal C$. We have $X_0=X$, $X_s=Y$. Two consecutive sets are equal or differ in one facet.
+\end{proof}
+
+\begin{lemma}\label{lem:dual}
+Let $d'=n-d-1\ge1$, and let $\bar f=[n]\setminus f$. If $(Z,\phi)$ is a certificate of $X\in\mathcal C_{n,d}$, then $X^\circ=\{\bar e:e\notin Z\}$ is an element of $\mathcal C_{n,d'}$ which has a certificate with the pivots $\{\bar f:f\in X\}$.
+\end{lemma}
+\begin{proof}
+Let $X=\{f_1,\dots,f_s\}$ be removed in this order through $e_1,\dots,e_s$. This means $e_i\subset f_i$ and $e_i\not\subset f_j$ for $j>i$. Hence $\bar f_i\subset\bar e_i$ and $\bar f_j\not\subset\bar e_i$ for $j>i$. So $\bar e_s,\dots,\bar e_1$ can be removed in this order through $\bar f_s,\dots,\bar f_1$. Here $|\bar e_i|=d'+1$, $|\bar f_i|=d'$, and $s=\binom{n-1}{d'}$.
+\end{proof}
+
+\paragraph{The case $d=2$.} The ridges are the edges of the complete graph. If a pivot $xy$ is activated through $xyz$, its ends were already joined by a path of active edges. So the components of the graph of active edges do not change, and the $n-1$ roots form a spanning tree.
+
+Let $X\in\mathcal C$ have a certificate $(Z,\phi)$, and let $o$ be a vertex. If $Z$ is not the star of $o$, there are $x,y$ with $ox,xy\in Z$ and $oy\notin Z$. If we change $\phi(oy)$ to $oxy$, we get a certificate of some $X'$ with distance at most one to $X$, since $oy$ can be activated first. Now $X'$ has another certificate, with $xy$ replaced by $oy$ in the set of roots and with $\phi(xy)=oxy$. In fact, we can first activate $xy$, and then the active edges are the same as before. The degree of $o$ in the tree of roots increased by one. After $n-1-\deg_Z(o)$ such steps we get an element of $\mathcal C$ which has a certificate $(Z_o,\phi_o)$ whose roots are the star of $o$. An edge $e\not\ni o$ is changed only when it leaves the set of roots. So $\phi_o(e)=e\cup\{o\}$ for $e\in Z$, and $\phi_o(e)=\phi(e)$ for $e\notin Z$.
+
+Let $X,Y\in\mathcal C$ have the certificates $(Z,\phi)$ and $(Z',\psi)$. We do this for both, and let $m(o)$ be the number of edges $e\not\ni o$ with $\phi_o(e)=\psi_o(e)$. With Lemma~\ref{lem:sweep} we obtain
+\begin{equation}\label{eq:dist}
+ \operatorname{dist}(X,Y)\le s+2(n-1)-\deg_Z(o)-\deg_{Z'}(o)-m(o).
+\end{equation}
+This proves connectivity. For the diameter we take the average over $o$. The sum of $\deg_Z(o)+\deg_{Z'}(o)$ over $o$ is $4(n-1)$. Let $n\ge4$. If $e$ is in $Z$ and not in $Z'$, then $\phi_o(e)=\psi_o(e)$ for the vertex $o$ with $\psi(e)=e\cup\{o\}$. The same is true with $Z$ and $Z'$ exchanged. If $e$ is in both, then $\phi_o(e)=\psi_o(e)$ for all $n-2\ge2$ vertices $o\notin e$. Hence $\sum_om(o)\ge|Z|+|Z'|=2(n-1)$. So for some $o$ the right-hand side of \eqref{eq:dist} is at most $s+2(n-1)-6\frac{n-1}n=s+2n-8+\frac6n$. This is the upper bound for the diameter.
+
+For the lower bound we need disjoint elements of $\mathcal C$. For $n=6$ let
+\[
+ X=\{456,346,136,126,245,235,135,234,124,123\}.
+\]
+In this order the triangles can be removed, for example through $56,46,36,16,45,25,15,34,14,12$. The other ten triangles can be removed in the order $125,134,345,145$ through $12,13,34,45$, and then the remaining ones, which all contain $6$, through the opposite edges. If $X$ and $Y$ are disjoint elements of $\mathcal C_{n,2}$ with $n\ge4$, choose two edge-disjoint spanning trees of the complete graph on $[n]$, and add the triangles which consist of the new vertex $n+1$ and an edge of the first, respectively of the second tree. By removing leaves of these trees we can first remove the new triangles. So we get disjoint elements of $\mathcal C_{n+1,2}$. Disjoint elements have at least the distance $s$.
+
+\paragraph{The distance to a cone for $d=2$.} The distance of $X$ to $K_o$ is at least $|X\setminus K_o|$. We show that for $X\ne K_o$ there is a neighbour $X'$ with $|X'\setminus K_o|=|X\setminus K_o|-1$. Consider a certificate and an order of activation. Let $p=xy$ be the last pivot for which $F=\phi(p)$ does not contain $o$, and let $F=\{x,y,w\}$. Let $\mathcal A$ be the set of edges which are active directly before $p$, so $xw,yw\in\mathcal A$ and $p\notin\mathcal A$. All pivots which are activated after $p$ use triangles that contain $o$. They are of two kinds. A pivot $q\not\ni o$ uses $q\cup\{o\}$ after both edges from $o$ to $q$ are active. A pivot $ou$ uses a triangle $ouv$ after $ov$ and $uv$ are active. In the second case $uv\in\mathcal A\cup\{p\}$, because otherwise $uv$ would be activated after $p$ through the same triangle.
+
+Let $U$ be the set of all vertices $u\neq o$ with $ou\notin\mathcal A$. Consider the graph with vertex set $U\cup\{*\}$ in which each pivot $ou$ with $u\in U$ and $\phi(ou)=ouv$ gives an edge between $u$ and $v$, where $*$ takes the place of $v$ if $v\notin U$. Every $u\in U$ is joined to a vertex which is $*$ or was reached earlier. So this graph is a tree. Conversely, let $\mathcal T$ be a tree on $U\cup\{*\}$ whose edges are given by edges $uv\in\mathcal A$ in this way. Then all edges $ou$ with $u\in U$ can be activated from $\mathcal A$ through the triangles $ouv$, starting at $*$.
+
+If there is no $u\in U$ with $\phi(ou)=oxy$, all pivots after $p$ which contain $o$ can be activated without $p$. Then we activate $p$ through $oxy$ and the remaining pivots as before. So $X'=X\setminus\{F\}\cup\{oxy\}$ has a certificate. Here $oxy\notin X$, since $X'$ has $s$ elements by Lemma~\ref{lem:codes}. If on the other hand $oxy=\phi(ou)$ for a $u\in U$, then $x$ and $y$, with $*$ in place of vertices outside $U$, are joined by an edge of the tree. If we delete it, two components remain, and one of the edges $xw$ and $yw$ joins them, again with $*$ in place of vertices outside $U$. This edge is in $\mathcal A$. We add it and obtain a tree as above. So all $ou$ can be activated without $p$, using a new triangle $oxw$ or $oyw$ instead of $oxy$. After that we activate $p$ through $oxy$ and the remaining pivots as before. Again $X'$ arises from $X$ by replacing $F$ with a triangle that contains $o$. This completes the proof of (i).
+
+\paragraph{The case $n\le d+3$.} For $n=d+1$ there is only one facet. Let $d'=n-d-1\in\{1,2\}$, $X\in\mathcal C_{n,d}$ and $o\in[n]$. We claim that $X$ has a certificate whose roots are the star of $o$. By Lemma~\ref{lem:dual} there is an $X^\circ\in\mathcal C_{n,d'}$ which has a certificate with the pivots $\bar f$, $f\in X$. Let $Z^\circ$ be the set of its roots. Then the cone $K_o$ in dimension $d'$ also has a certificate with the roots $Z^\circ$. In fact, for $d'=1$ there is only one root, a vertex $z$. If $z\neq o$, we activate $o$ through $oz$, and then each other vertex $u$ through $ou$. For $d'=2$ the roots form a spanning tree. We can activate all edges $ou$ which are not roots in the order of the distance of $u$ from $o$ in this tree, using the triangles $ouv$ where $v$ is the neighbour of $u$ on the path to $o$. Then we activate all other edges $q$ through $q\cup\{o\}$. This proves the claim about the cone. Now apply Lemma~\ref{lem:dual} to this certificate of the cone in dimension $d'$. Its pivots are $\bar f$ with $f\in X$, so we get a certificate of $X$, whose pivots are the complements of the $(d'+1)$-sets that contain $o$. These are the ridges which do not contain $o$.
+
+By Lemma~\ref{lem:sweep} it follows that the diameter is at most $s$. For $K_o$ with $\psi(e)=e\cup\{o\}$ the number of $e$ with $\phi(e)\ne\psi(e)$ is $|X\setminus K_o|$. This proves (ii).
+
+\paragraph{The general case.} For $o\ne o'$ the cone $K_o$ has a certificate with the star of $o'$ as roots. In fact, we can activate the ridges $e$ which contain $o$ but not $o'$ through $e\cup\{o'\}$, and then those which contain neither through $e\cup\{o\}$. By Lemma~\ref{lem:sweep} all cones are in one component $\mathcal K$.
+
+Fix $o$. Let $X\in\mathcal C$ have a certificate $(Z,\phi)$, let $B=X\setminus K_o$, and let $P$ be the set of the pivots $e$ with $\phi(e)\in B$. They do not contain $o$. Put
+\[
+ \pi(X)=B\cup\{q\cup\{o\}:q\text{ a ridge},\ o\notin q\notin P\}.
+\]
+From $\pi(X)$ we can first remove the elements of $B$ in the same order and through the same ridges as in $X$, because $q\cup\{o\}$ with $q\notin P$ does not contain any element of $P$. Then we remove each $q\cup\{o\}$ through $q$. So $\pi(X)\in\mathcal C$ has a certificate with the star of $o$ as roots. By Lemma~\ref{lem:sweep} we have $\pi(X)\in\mathcal K$. As $B=\pi(X)\setminus K_o$, there are at most $|\mathcal K|$ possible sets $B$.
+
+Now let $X$ be uniform in $\mathcal C$. Then $\log C$ is the entropy of $X$, which is at most the entropy of $B$ plus the sum of the entropies of the indicators of $f\in X$ for $f\in K_o$. By symmetry $\Pro(f\in X)=s/\binom n{d+1}=\frac{d+1}n$ for every facet. Hence $\log C\le\log|\mathcal K|+s\,H_2(\frac{d+1}n)$. This proves (iii).
+
+\section{The exchange chain}\label{sec:chain}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mixing} \textup{(i)}]
+For all $X,Y\in\mathcal C$ we define a random path in $\mathcal G$ from $X$ to $Y$. For $3\le j\le n$ let $\tau_j$ be independent uniformly random spanning trees of the complete graph on $[j-1]$, with root $1$. Let $W$ have the star of $1$ as roots and $\psi(jx)=jxx'$ for $2\le x<j$, where $x'$ is the parent of $x$ in $\tau_j$. This is a certificate. In fact, we can activate the pivots for increasing $j$ and for given $j$ in the order of the distance of $x$ from the root. Fix this order. Now go from $X$ to an element $X^*$ with a certificate that has the star of $1$ as roots, by at most $n$ steps as in Section~\ref{sec:conn}. Then go from $X^*$ to $W$ as in Lemma~\ref{lem:sweep}. Do the same for $Y$ and reverse the path. Finally remove cycles from the path. The length is at most $2(s+n)$, and every edge is used at most once.
+
+We estimate $N(V)=\sum_{X\in\mathcal C}\Pro(\text{the path from }X\text{ to }W\text{ visits }V)$ for $V\in\mathcal C$. The degrees in $\mathcal G$ are at most $n^6$. So at most $e^{O(n\log n)}$ sets $X$ visit $V$ on the way to $X^*$, and each $X^*$ belongs to at most this number of $X$. Let $V$ be the element $X_k$ in the proof of Lemma~\ref{lem:sweep}, for the path from $X^*$ to $W$. The set $V$ with the star of $1$ as roots determines its certificate. This certificate agrees with that of $X^*$ on the pivots after the first $k$, and with $\psi$ on the first $k$ pivots. Let $j$ be the number for which the first $k$ pivots contain all pivots in $[j]$ but not all in $[j+1]$. There are at most $n^{\binom{j-1}2+n}$ possibilities for $X^*$, and the certificate of $V$ agrees with $\psi$ on $[j]$ with probability at most $\prod_{i=3}^j(i-1)^{-(i-3)}$, as there are $(i-1)^{i-3}$ trees $\tau_i$. Hence
+\[
+ \log N(V)\le O(n\log n)+\max_{j\le n}\sum_{i=3}^ji\log\frac ni\le O(n\log n)+n^2\int_0^1t\log\frac1t\,dt=\frac{n^2}4+O(n\log n),
+\]
+where the sum over $k\le s$ is contained in the error term. The right side is $(\frac12+o(1))s$.
+
+The probability of every edge of $\mathcal G$ as a step of the chain is at least $n^{-6}$. By the standard comparison with random paths \cite{Sinclair}, the inverse of the spectral gap is at most
+\[
+ n^6\cdot2(s+n)\cdot\max_V\frac1C\sum_{X,Y}\Pro(\text{the path from }X\text{ to }Y\text{ visits }V)\le n^6\cdot2(s+n)\cdot2\max_VN(V).\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mixing} \textup{(ii)}]
+Let the chain start at $K_o$. We call a ridge $q\not\ni o$ \emph{untouched} if no facet $f\supset q$ was chosen for insertion so far. As long as this is the case, $q\cup\{o\}$ is the only facet of the present set $X$ which contains $q$. In fact, every ridge is contained in a facet of $X$, because the boundaries of $X$ span all boundaries, and $q$ occurs in some of them. So $q\cup\{o\}$ cannot be removed.
+
+There are $\binom n{d+1}-s=\binom{n-1}{d+1}=\frac{s(b-1)}{d+1}$ facets outside $X$. If $q$ is untouched, $b-1$ of them contain $q$. So $q$ is touched in the next step with probability $\eta=\frac{d+1}s$. For two different untouched ridges at most one facet contains both. After $l=\lfloor\frac1\eta(\log n-\omega)\rfloor$ steps the number of untouched ridges has the expectation $s(1-\eta)^l\sim se^\omega/n$, where we may assume that $\omega\le\frac12\log n$. For the second moment the probability that two ridges are both untouched is at most $(1-2\eta+\frac{d+1}{s(b-1)})^l=(1+o(1))(1-\eta)^{2l}$, as $l/(sb)=O(\frac{\log n}n)$. So with probability $1-o(1)$ the present set contains at least $\frac12se^\omega/n$ elements of $K_o$. For the uniform distribution the expected number of these elements is $s\frac{d+1}n$. By Markov's inequality the total variation distance tends to $1$.
+\end{proof}
+
+\section{The sampler}\label{sec:sampler}
+
+In this section $d\ge2$ is fixed, $n$ is large, logarithms have base $2$ (except for $\ln$), and constants in $O(\cdot)$ depend only on $d$.
+
+\paragraph{Codes.} We use the codes $L=(L_e)_{e\notin Z}$ of Section~\ref{sec:codes}. By Lemma~\ref{lem:codes} the successful codes for $Z$ are in bijection with the $X\in\mathcal C$ which have a certificate with roots $Z$. In both directions the bijection can be computed in polynomial time. For given $X$ and $Z$ we can also find $\phi$ in polynomial time or see that it does not exist.
+
+\paragraph{Product laws.} For given $Z$ we consider a law $\mathcal P$ of independent pairs $(L_e,T_e)\in[b]\times[D]$, $e\notin Z$. We call $T_e$ the time of $e$. For $e\in Z$ put $T_e=0$. Let
+\[
+ q_{\mathcal P}(e,t)=\frac1b\sum_{y\notin e}\ \prod_{\substack{e'\subset e\cup\{y\}\\ e'\ne e}}\mathcal P(T_{e'}<t),
+\]
+where $e'$ runs through ridges. Let $r$ be a power of $\frac12$ with $r^4$ of order $\frac{\log n}n$. We say that $(e,l,t)$ is \emph{flagged} if $\frac lb>q_{\mathcal P}(e,t)+r$. Let $\beta(\mathcal P)$ be the average over $e\notin Z$ of the probability that $(e,L_e,T_e)$ is flagged. Let $p_e$ be the law of $L_e$, and
+\[
+ u_e(l)=(1-n^{-2})p_e(l)+\frac{n^{-2}}b,\qquad \mathcal H(\mathcal P)=\sum_{e\notin Z}\mathcal H(p_e),
+\]
+where $\mathcal H(p_e)$ is the entropy in bits. We put $m=5\lceil\log n\rceil$.
+
+\begin{lemma}\label{lem:cover}
+There is a number $N=O(n^{d-1}r^{-3}(\log n)^2)$ and a map from a subset of $\{0,1\}^N$ to pairs $(Z,\mathcal P)$ with $\beta(\mathcal P)\le2r$, with the following property. For every $X\in\mathcal C$ there is a pair $(Z,\mathcal P)$ in the image such that $X$ corresponds to a successful code $L$ for $Z$, and
+\begin{equation}\label{eq:likely}
+ -\sum_{e\notin Z}\log u_e(L_e)\le \mathcal H(\mathcal P)+s\Bigl(mr+\frac4{n^2}\Bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $X$ be given by a certificate with roots $Z$, let $L$ be the vector for it, and let $t_e\in[D]$ be the positions of the pivots in an order of activation in which $e$ has at least $L_e$ available facets at its activation. Let $\mathcal A$ be the law which is concentrated at the pairs $(L_e,t_e)$. Then $\frac{L_e}b\le q_{\mathcal A}(e,t_e)$. We start with the uniform law $\mathcal P$ and improve it by a bounded number of updates. For functions $g=(g_e(l,t))$ with values in $[0,1]$ let $\Delta(g)$ be the average over $e\notin Z$ of $\E_{\mathcal A}g_e-\E_{\mathcal P}g_e$. For $0<\lambda\le1$ the update by $g$ multiplies the probabilities of the pairs $(l,t)$ for $e$ with $1+\lambda g_e(l,t)$ and normalizes them for every $e$. Let $\Phi(\mathcal P)$ be the average over $e\notin Z$ of $\ln\mathcal P\bigl((L_e,T_e)=(l_e,t_e)\bigr)$, where $l_e$ is the given value of $L_e$. By $x-x^2\le\ln(1+x)\le x$ for $x\ge0$ the update increases $\Phi$ by at least
+\begin{equation}\label{eq:gain}
+ \lambda\Delta(g)-\lambda^2\,\operatorname{avg}_e\E_{\mathcal A}\,g_e^2 .
+\end{equation}
+
+\emph{Case 1.} Let $g_e(l,t)=-\frac1m\log u_e(l)$. This is in $[0,1]$ since $u_e\ge n^{-3}$. If $\Delta(g)>r$, we update by $g$, rounded to a multiple of a power of $\frac12$ between $\frac r{32}$ and $\frac r{16}$, with $\lambda=\frac r4$. The gain is at least $\frac{r^2}8$. If $\Delta(g)\le r$, then \eqref{eq:likely} holds, since $\E_{\mathcal P}[-\log u_e(L_e)]\le \mathcal H(p_e)-\log(1-n^{-2})$.
+
+\emph{Case 2.} Suppose that $\beta(\mathcal P)>2r$ and that at most $rs$ of the $(e,l_e,t_e)$ are flagged. Let $g$ be $1$ if $(e,l,t)$ is not flagged and $0$ otherwise. Then $\Delta(g)>r$, and an update with $\lambda=\frac r4$ gains at least $\frac{r^2}8$.
+
+\emph{Case 3.} Suppose that $\beta(\mathcal P)>2r$ and that $\rho s$ of the $(e,l_e,t_e)$ are flagged, where $\rho>r$. Let $w_e=1$ if $(e,l_e,t_e)$ is flagged and $w_e=0$ otherwise, also for $e\in Z$. If $w_e=1$, then $q_{\mathcal A}(e,t_e)-q_{\mathcal P}(e,t_e)>r$. We write $e-i+y$ for $e\setminus\{i\}\cup\{y\}$. The products in $q$ have one factor for each $i\in e$, which belongs to $e'=e-i+y$. We replace $\mathcal P$ by $\mathcal A$ in one factor after the other, in the order of $i$. For every vertex $i$ let $g^{(i)}$ be defined as follows. If $f\notin Z$ and $i\notin f$, let
+\[
+ g^{(i)}_f(l,t)=\frac1d\sum_{y\in f}w_e\mathbf 1_{t<t_e}\prod_{j\in e,\,j\ne i}\mathcal P_j(T_{e-j+y}<t_e),\qquad e=f-y+i,
+\]
+where $\mathcal P_j=\mathcal A$ for $j<i$ and $\mathcal P_j=\mathcal P$ for $j>i$. For $i\in f$ let $g^{(i)}_f=0$. All ridges $e$ and $e-j+y$ in this formula contain $i$. So $g^{(i)}$ is determined by $\mathcal P$ and by the numbers $w_e,t_e$ for the $\binom{n-1}{d-1}$ ridges $e\ni i$. Changing the order of summation we obtain
+\[
+ \sum_{i=1}^n\Delta(g^{(i)})=\frac1{ds}\sum_ew_e\,b\bigl(q_{\mathcal A}(e,t_e)-q_{\mathcal P}(e,t_e)\bigr)>\frac{b\rho r}d,
+ \qquad \sum_{i=1}^n\operatorname{avg}_f\E_{\mathcal A}(g_f^{(i)})^2\le b\rho .
+\]
+The second sum is estimated by the sum without squares, in which every triple $(e,i,y)$ with $w_e=1$ contributes at most $\frac1{ds}$. With $\lambda=\frac r{2d}$ the sum over $i$ of the gains \eqref{eq:gain} is more than $\frac{b\rho r^2}{4d^2}$. So for some $i$ the gain is at least $\frac bn\cdot\frac{r^3}{4d^2}\ge\frac{r^3}{8d^2}$. If $g^{(i)}$ is rounded down to multiples of a power of $\frac12$ between $\frac{r^2}{32d}$ and $\frac{r^2}{16d}$, a gain of at least $\frac{r^3}{16d^2}$ remains.
+
+If none of the cases applies, $\beta(\mathcal P)\le2r$ and \eqref{eq:likely} hold. At the beginning $\Phi=-\ln(bD)$, and always $\Phi\le0$. So we stop after $O(r^{-3}\log n)$ updates. The final law $\mathcal P$ is determined by $Z$ and the sequence of updates. The description of an update consists of the number of the case, and in case 3 of $i$ and of $w_e,t_e$ for the ridges $e\ni i$. These are $O(n^{d-1}\log n)$ bits. The set $Z$ is given by $O(n^{d-1}\log n)$ bits as well. We encode this in strings of length $N$ and ignore the strings which are not of this form or for which $\beta(\mathcal P)>2r$.
+\end{proof}
+
+\begin{lemma}\label{lem:entropy}
+If $\beta(\mathcal P)\le2r$, then $\mathcal H(\mathcal P)\le\log C+O(sr\log n)$.
+\end{lemma}
+\begin{proof}
+Choose $(L_e,T_e)$, $e\notin Z$, according to $\mathcal P$. We change $L$ to a vector $L'$ which is successful for the star $Z_1$ of the vertex $1$, and lose little information. Put $p=4r$ and $h=\lceil2pb\rceil$. Mark every vertex independently with probability $p$, and choose for every ridge $e$ an independent uniform $h$-subset $S_e$ of $[b]$. For $e\notin Z\cup Z_1$ let
+\[
+ l_e=L_e-|S_e\cap[L_e]|,\qquad N_e=\bigl|\{y\notin e:\ y\text{ is marked, or }T_{e'}<T_e\text{ for all ridges }e'\ne e\text{ in }e\cup\{y\}\}\bigr| .
+\]
+Let $L'_e=1$ for $e\in Z\setminus Z_1$, and also if $e$ contains a marked vertex or if $L_e\in S_e$. For the other $e\notin Z_1$ let $L_e'=l_e$ if $l_e\le N_e$, and $L_e'=1$ otherwise.
+
+\emph{$L'$ is successful for $Z_1$.} All $e\notin Z_1$ with $L'_e=1$ can be activated first through $e\cup\{1\}$. Activate the other ones in the order of $T_e$. Let $y$ be counted in $N_e$. If $y$ is marked, the ridges $e'\ne e$ in $e\cup\{y\}$ contain $y$, so they are roots or $L'_{e'}=1$. Otherwise $T_{e'}<T_e$ for these ridges, so each is a root, or $L'_{e'}=1$, or it was activated before $e$. So $e$ has at least $N_e\ge L'_e$ available facets.
+
+\emph{Lost ridges.} We call $e\notin Z$ lost if $e\in Z_1$ or if $L'_e$ was set to $1$ by one of the rules, instead of $l_e$. We show that the expected number of lost ridges is $O(sr)$. There are $D-s=O(\frac sn)$ ridges in $Z_1$. The expected number of $e\notin Z$ that contain a marked vertex is at most $dps$, and of those with $L_e\in S_e$ it is $\frac hbs$. At most $2rs$ ridges are expected to be flagged with $(L_e,T_e)$. Finally let $e$ be given with the values of $L_e$ and $T_e$, without a marked vertex, and not flagged, so $q_{\mathcal P}(e,T_e)\ge\frac{L_e}b-\frac p4$. Under this condition $N_e$ is a sum of $b$ independent indicators, since for different $y$ the ridges $e'$ are different, and
+\[
+ \E N_e=b\bigl(p+(1-p)q_{\mathcal P}(e,T_e)\bigr)\ge(1-p)L_e+\tfrac34pb .
+\]
+On the other hand $\E l_e=(1-\frac hb)L_e\le(1-2p)L_e$. The variances of $N_e$ and of $l_e$ are at most $b$. By Chebyshev's inequality $l_e>N_e$ has probability $O(\frac1{p^2b})$, and this is $O(r)$ by the choice of $r$.
+
+\emph{Entropy.} Fix the marks and the sets $S_e$. They are independent of $L$. The vector $L'$, the set of lost ridges and the values $L_e$ for lost $e$ determine $L$. In fact, if $e$ is not lost, $L_e\notin S_e$ is the element with number $L'_e=l_e$ of $[b]\setminus S_e$. There are at most $C$ possible vectors $L'$, as these are successful for $Z_1$. Let $\mu s=O(sr)$ be the expected number of lost ridges. By the concavity of the entropy function the entropy of the set of lost ridges is $O(s\mu\log\frac2\mu)=O(sr\log n)$, and the values $L_e$ cost at most $\log b$ for each lost ridge. The sum of the entropies is an upper bound for $\mathcal H(L)=\mathcal H(\mathcal P)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sampler}]
+Let $\mathcal D\subseteq\{0,1\}^N$ be the set of strings which describe a pair $(Z,\mathcal P)$ with $\beta(\mathcal P)\le2r$. Compute $\mathcal H(\mathcal P)$ with an error of at most $1$ for all of them. Let $z$ be the maximum of the rounded values plus $\lceil s(mr+\frac4{n^2})\rceil+2$. By Lemmas~\ref{lem:cover} and \ref{lem:entropy}
+\[
+ z\le\log C+O(sr\log n),
+\]
+and for each $X\in\mathcal C$ there is a string in $\mathcal D$ with roots $Z$ for which $X$ corresponds to a successful vector $L$ with $\prod_eu_e(L_e)\ge2^{-z}$. We call such strings \emph{good} for $X$. Now repeat the following.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(1)] Choose a uniformly random string in $\{0,1\}^N$. If it is not in $\mathcal D$, start again. Otherwise it gives $(Z,\mathcal P)$ and the laws $u_e$. Choose $L_e$, $e\notin Z$, independently with the laws $u_e$. If $L$ is not successful for $Z$, start again. Otherwise let $X$ be the corresponding element of $\mathcal C$.
+\item[(2)] Find the first string which is good for $X$. If it is not the chosen one, start again.
+\item[(3)] Output $X$ with probability $2^{-z}/\prod_eu_e(L_e)$. Otherwise start again.
+\end{itemize}
+In one round every $X\in\mathcal C$ is the output with probability exactly $2^{-N-z}$. So the output is uniform. The expected number of rounds is $2^{N+z}/C=2^{N+O(sr\log n)}$. The number of strings which are examined in each round is at most $2^N+1$. We have
+\[
+ N+sr\log n=O\bigl(n^{d-1}r^{-3}(\log n)^2+n^dr\log n\bigr)=O\bigl(n^{d-1/4}(\log n)^{5/4}\bigr).
+\]
+
+It remains to consider the arithmetic. All probabilities are rational numbers. An update multiplies the weights with numbers whose common denominator has $O(\log n)$ bits, because $\lambda$ and the rounded values of $g$ are multiples of a power of $\frac12$ of order $r^2$ or larger, up to constant denominators that depend on $d$. So the weights before normalization have polynomially many bits after all updates. The numbers $q_{\mathcal P}$, $\beta(\mathcal P)$ and the values of $g$ before rounding in case 2 and 3 can be computed exactly in polynomial time. In case 1 and for $\mathcal H(\mathcal P)$ logarithms are computed by a fixed procedure with sufficient precision. A random choice with rational probabilities needs an expected polynomial number of random bits. Each string can be examined in polynomial time and space. The strings can be examined one after the other, so polynomial space suffices.
+
+For the last claim note that for every string in $\mathcal D$ there are at most $2^z$ elements $X$ for which it is good, because the sum of the probabilities $\prod_eu_e(L_e)$ is at most $1$. Hence $C\le|\mathcal D|\,2^z$, and $\log C\le z+\log|\mathcal D|\le\log C+O(n^{d-1/4}(\log n)^{5/4})$.
+\end{proof}
+
+\section{Questions and status}\label{sec:status}
+
+\paragraph{Questions.} Is there a closed formula for $J_d$, or at least for $J_2$? What is the order of $\log(T/C)$ for square trees in the cube? Does the greedy process typically lose a positive proportion for $d\ge3$? Is $\mathcal G$ connected for $d\ge3$ and $n\ge d+4$, and is the exchange chain rapidly mixing for $d=2$?
+
+\paragraph{Status.} AI systems developed, wrote and reviewed this work under Sinity's direction. No human has reviewed it independently. All statements have written proofs. The following parts are also proved in Lean~4 with Mathlib, in the \href{https://github.com/Sinity/hypertrees}{repository}, with the standard axioms only.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item The bounds for the number of collapsible hypertrees. For every fixed $d\ge2$, every $\varepsilon>0$ and all large $n$
+\[
+ \log C\le s(\log n-I_a-\gamma_d+\varepsilon),\qquad C\le e^{-s(\gamma_d-\varepsilon)}\,T
+\]
+(\textsf{Rarity.collapsible\_upper}, \textsf{Rarity.linial\_peled}), and $C\le e^{-cn^d}T$ with some $c>0$ that depends only on $d$ (\textsf{Rarity.linial\_peled\_power}). For $d=2$ the same holds with $3-4\log2$ in place of $I_3+\gamma_2$ (\textsf{Rarity.Two.collapsible\_upper\_two}, \textsf{Rarity.linial\_peled\_two}). By Theorem~\ref{thm:rate} these are the lower bounds for $J_d$ and $J_2$ in Theorem~\ref{thm:bounds}. The Lean proofs do not use templates and differ from those in Section~\ref{sec:lower}. Another AI session repeated the check and compared the definitions with the text.
+\item Theorem~\ref{thm:gtwo}, including the asymptotic step (\textsf{Greedy.Triangles.maximal}). It uses Mathlib's version of the regularity lemma. Lemmas~\ref{lem:count} and~\ref{lem:hits} are formalized for maximal families, with slightly different constants.
+\item The connectivity of $\mathcal G$ for $d=2$ (\textsf{Exchange.Triangles.connected}). The bound for the diameter in Lean is $s+2n-2$. The better bounds of Theorem~\ref{thm:connected} for $n\ge6$ and the formula for the distance to a cone have written proofs only.
+\item Lemma~\ref{lem:sweep} (\textsf{Exchange.Cert.sweep}) and a version of the bijection in Lemma~\ref{lem:codes} for fixed roots (\textsf{Collapse.fixed}).
+\item For Theorem~\ref{thm:torsion}, Lemma~\ref{lem:config} for an explicit list of the twenty squares (\textsf{FiveCube.configuration}), the counting step of the proof (\textsf{Planting.reverse\_count}), and the resulting bound for a family of $5$-faces under explicit numerical hypotheses (\textsf{FiveCube.cube\_tail}). The numerical specialization and the conversion to homology are written.
+\end{itemize}
+Templates and $J_d$ are not defined in Lean. Theorem~\ref{thm:rate}, the upper bounds for $J_d$, Theorems~\ref{thm:three} to~\ref{thm:torsion}, Theorems~\ref{thm:fast} to~\ref{thm:random}, parts (ii) and (iii) of Theorem~\ref{thm:connected}, and Theorems~\ref{thm:mixing} and~\ref{thm:sampler} are not formalized.
+
+Corollary~\ref{cor:rare} and Theorems~\ref{thm:three} and~\ref{thm:two} use the count of all hypertrees and cubical trees in \cite{uniform}. The other theorems do not depend on it.
+
+Four programs accompany the paper. The proofs do not use them. The first one checks the bijection in Lemma~\ref{lem:codes} for small $n$ and computes the constants of Theorem~\ref{thm:bounds}. The second one enumerates all collapsible hypertrees for $d=2$, $n\le6$ and for $(n,d)=(5,3),(6,3),(6,4)$ and confirms that $\mathcal G$ is connected and the formula for the distance to a cone. For $(n,d)=(5,2)$ the diameter is $4$, and for $(6,3)$ it is $5$. The third one carries out the constructions of Sections~\ref{sec:behrend} and \ref{sec:three} for small parameters with smaller auxiliary sets, and tests every facet. For $d=2$ it finds a maximal family on $907$ vertices with $8$ triangles fewer than $\binom{906}2$, from $12$ events. For $d=3$ it finds a maximal family on $267$ vertices with $4$ sets fewer than $\binom{266}3$, from $8$ events. The fourth one verifies Lemma~\ref{lem:config}, and finds that the $2$-dimensional skeleton of the $4$-cube has exactly $82944$ cubical trees, all of which collapse. The sampler was not implemented.
+
+Random complexes in which the squares of the cube are present independently were studied by Kahle, Paquette and Rold\'an \cite{KPR}. In literature searches on 27 and 28 December 2026 we found no earlier formula or improved bound for the growth rate of $C$, no earlier answers to the questions of Linial and Peled on connectivity and on the greedy process, and no earlier result on the probability of collapse of cubical trees. The searches were not exhaustive, and we make no claim of priority.
+
+This paper replaces the preprints \emph{The number of collapsible hypertrees}, \emph{Exchange and exact sampling for collapsible hypertrees} and \emph{Greedy collapsible complexes} of 28 December 2026. It also contains the results on collapse and torsion in \emph{Counting labelled rational hypertrees and the exponential cost of collapsibility} of 26 December 2026 and in \emph{Uniform cubical trees and the probability of collapse} of 27 December 2026. Their enumeration is part of \cite{uniform}.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
+\bibitem{ALOV} N. Anari, K. Liu, S. Oveis Gharan and C. Vinzant, Log-concave polynomials II: high-dimensional walks and an FPRAS for counting bases of a matroid, \emph{Ann.\ of Math.}\ 199 (2024), 259--299, \arx{1811.01816}.
+\bibitem{Behrend} F. A. Behrend, On sets of integers which contain no three terms in arithmetical progression, \emph{Proc.\ Nat.\ Acad.\ Sci.\ USA}\ 32 (1946), 331--332.
+\bibitem{Dong} F. Dong, From $G$-parking functions to $B$-parking functions, \arx{1407.1983}.
+\bibitem{KPR} M. Kahle, E. Paquette and \'E. Rold\'an, Topology of random $2$-dimensional cubical complexes, \emph{Forum Math.\ Sigma} 9 (2021), \arx{2001.07812}.
+\bibitem{LP} N. Linial and Y. Peled, Enumeration and randomized constructions of hypertrees, \emph{Random Structures Algorithms}\ 55 (2019), 677--695, \arx{1801.02423}. We follow the numbering of the first arXiv version.
+\bibitem{RS} I. Z. Ruzsa and E. Szemer\'edi, Triple systems with no six points carrying three triangles, in \emph{Combinatorics (Keszthely, 1976)}, Colloq.\ Math.\ Soc.\ J\'anos Bolyai 18, 1978, 939--945.
+\bibitem{Sinclair} A. Sinclair, Improved bounds for mixing rates of Markov chains and multicommodity flow, \emph{Combin.\ Probab.\ Comput.}\ 1 (1992), 351--370.
+\bibitem{uniform} Sinity, Uniform hypertrees and simplicial forests, 28 December 2026, \href{https://github.com/Sinity/hypertrees}{github.com/Sinity/hypertrees}.
+\end{thebibliography}
+\end{document}
