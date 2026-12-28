@@ -2,8 +2,9 @@
 
 Lean 4.37.1 with Mathlib v4.37.1. These files prove the statements below. The
 four on maximal families belong to the paper on greedy collapsible complexes and
-contain a complete proof of its Theorem 1, including the asymptotic step. All others are
-finite. The separate project [lean-rarity](../lean-rarity/) proves the bound on
+contain a complete proof of its Theorem 1, including the asymptotic step. Those on the exchange
+graph contain a complete proof of Theorem 12 of the paper on collapsible hypertrees. All
+others are finite. The separate project [lean-rarity](../lean-rarity/) proves the bound on
 the probability of collapse in `hypertrees.pdf` and the lower bound in the count of
 hypertrees. The other asymptotic counts, the local limits and the rank estimates
 for the random constructions have written proofs only.
@@ -27,7 +28,11 @@ for the random constructions have written proofs only.
 | A peelable family of triangles on n ≥ 1 vertices has at most C(n−1, 2) members | `greedy.pdf` | `Greedy.Triangles.upper` |
 | For every η > 0 and all large n, every maximal peelable family of triangles on n vertices has at least C(n−1, 2) − ηn² members | `greedy.pdf`, Theorem 1 | `Greedy.Triangles.maximal` |
 | Certificates with the same roots are joined by one exchange for each pivot with different columns, for any incidence structure | `exchange.pdf` Section 2 | `Exchange.Cert.sweep` |
-| Any two collapsible hypertrees of dimension 2 on n vertices are joined by at most C(n−1, 2) + 2(n−1) exchanges through collapsible hypertrees; the cones are such hypertrees | `exchange.pdf`, Theorem 1 | `Exchange.Triangles.connected`, `Exchange.Triangles.cone_hypertree` |
+| The exchange graph of the collapsible hypertrees of dimension 2 on n ≥ 3 vertices is connected. The distance of X to the cone of a vertex is the number of facets of X outside the cone. For n ≥ 6 the diameter is at least s = C(n−1, 2) and at most s + 2n − 6 | `collapsible-hypertrees.pdf`, Theorem 12 (i) | `ExchangeGraph.dimension_two` |
+| This diameter is at most s + 2n − 7 for n ≥ 4 and at most s + 2n − 8 for n ≥ 7 | `collapsible-hypertrees.pdf`, Theorem 12 (i) | `ExchangeGraph.dimension_two_upper` |
+| For d < n ≤ d + 3 the exchange graph is connected, and the distance of any two hypertrees is the number of facets in which they differ. The diameter is 0, 1, n − 1 for n = d + 1, d + 2, d + 3, where d ≥ 1 in the last case | `collapsible-hypertrees.pdf`, Theorem 12 (ii) | `ExchangeGraph.few_vertices`, `ExchangeGraph.few_vertices_diam`, `ExchangeGraph.few_vertices_cone` |
+| For d < n the cones lie in one component of the exchange graph. It has at least C·exp(−s·h((d+1)/n)) elements, where C is the number of all collapsible hypertrees, s = C(n−1, d), and h(t) = −t log t − (1−t) log(1−t) | `collapsible-hypertrees.pdf`, Theorem 12 (iii) | `ExchangeGraph.component` |
+| Duality: the facets of a set can be removed one after the other exactly if the complements of the other facets activate everything in dimension n − d − 1 | `collapsible-hypertrees.pdf`, Lemma 31 | `Exchange.Faces.dual`, `Exchange.Faces.peelable_iff_roots` |
 
 `HallCount.simplex` and `SignedSimplex.finite_bound` hold for all d < n and
 m > 0. The hypotheses of the other theorems are in their Lean statements.

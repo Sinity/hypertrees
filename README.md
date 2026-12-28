@@ -68,8 +68,9 @@ AI systems developed, wrote and reviewed the proofs under Sinity's direction.
 There has been no independent human review. All results of the papers *Torsion and finite
 coefficients in sparse random complexes* and *Torsion of uniform hypertrees and permanents of 1-out complexes* have written proofs only. In *Collapsible hypertrees* and *Uniform hypertrees and
 simplicial forests* the last section lists which parts are in Lean. The theorem on greedy triangle
-complexes has a complete Lean 4 proof, and so has the connectivity of the exchange graph
-for *d* = 2. The project [lean-rarity](lean-rarity/) proves that collapsible hypertrees are
+complexes has a complete Lean 4 proof, and so has the theorem on the exchange graph
+(connectivity, distances, bounds for the diameter, the large component). The project
+[lean-rarity](lean-rarity/) proves that collapsible hypertrees are
 exponentially rare for every fixed *d* ≥ 2, as Linial and Peled conjectured, and the lower bound in the
 count of all hypertrees. The other main theorems have written proofs.
 The directory [lean](lean/) also contains Lean proofs of finite statements used in

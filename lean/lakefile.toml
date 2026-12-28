@@ -1,6 +1,6 @@
 name = "Hypertrees"
-version = "1.2.0"
-defaultTargets = ["Hall", "Columns", "Extension", "Codes", "Boundary", "Count", "Torsion", "FiveCube", "Peel", "Packing", "Dense", "Greedy", "Exchange", "Connected", "Check"]
+version = "1.3.0"
+defaultTargets = ["Hall", "Columns", "Extension", "Codes", "Boundary", "Count", "Torsion", "FiveCube", "Peel", "Packing", "Dense", "Greedy", "Exchange", "Connected", "Generate", "Faces", "FewVertices", "ConeDistance", "Diameter", "Disjoint", "Component", "ExchangeGraph", "Check"]
 
 [[require]]
 name = "mathlib"
@@ -48,6 +48,30 @@ name = "Exchange"
 
 [[lean_lib]]
 name = "Connected"
+
+[[lean_lib]]
+name = "Generate"
+
+[[lean_lib]]
+name = "Faces"
+
+[[lean_lib]]
+name = "FewVertices"
+
+[[lean_lib]]
+name = "ConeDistance"
+
+[[lean_lib]]
+name = "Diameter"
+
+[[lean_lib]]
+name = "Disjoint"
+
+[[lean_lib]]
+name = "Component"
+
+[[lean_lib]]
+name = "ExchangeGraph"
 
 [[lean_lib]]
 name = "Check"
