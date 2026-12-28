@@ -4,6 +4,7 @@ import Codes
 import Torsion
 import FiveCube
 import Greedy
+import Connected
 
 /-! The main statements and their axioms. `check.sh` accepts only `propext`,
 `Classical.choice` and `Quot.sound`. -/
@@ -29,3 +30,6 @@ import Greedy
 #print axioms Greedy.Dense.dense
 #print axioms Greedy.Triangles.upper
 #print axioms Greedy.Triangles.maximal
+#print axioms Exchange.Cert.sweep
+#print axioms Exchange.Triangles.connected
+#print axioms Exchange.Triangles.cone_hypertree

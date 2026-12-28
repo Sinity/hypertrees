@@ -25,7 +25,7 @@ compile() {
 }
 # The two groups do not depend on each other.
 compile Hall Columns Extension Codes Boundary Count Torsion FiveCube & first=$!
-compile Peel Packing Dense Greedy & second=$!
+compile Peel Packing Exchange Connected Dense Greedy & second=$!
 wait "$first"
 wait "$second"
 lean -j1 Check.lean | tee Check.log

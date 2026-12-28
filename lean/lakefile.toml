@@ -1,6 +1,6 @@
 name = "Hypertrees"
-version = "1.1.0"
-defaultTargets = ["Hall", "Columns", "Extension", "Codes", "Boundary", "Count", "Torsion", "FiveCube", "Peel", "Packing", "Dense", "Greedy", "Check"]
+version = "1.2.0"
+defaultTargets = ["Hall", "Columns", "Extension", "Codes", "Boundary", "Count", "Torsion", "FiveCube", "Peel", "Packing", "Dense", "Greedy", "Exchange", "Connected", "Check"]
 
 [[require]]
 name = "mathlib"
@@ -42,6 +42,12 @@ name = "Dense"
 
 [[lean_lib]]
 name = "Greedy"
+
+[[lean_lib]]
+name = "Exchange"
+
+[[lean_lib]]
+name = "Connected"
 
 [[lean_lib]]
 name = "Check"

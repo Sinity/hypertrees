@@ -1,8 +1,8 @@
 # Lean proofs
 
 Lean 4.37.1 with Mathlib v4.37.1. These files prove the statements below. The
-last four belong to the paper on greedy collapsible complexes and contain a
-complete proof of its Theorem 1, including the asymptotic step. All others are
+four on maximal families belong to the paper on greedy collapsible complexes and
+contain a complete proof of its Theorem 1, including the asymptotic step. All others are
 finite. The asymptotic counts, the local limits, the rank estimates for the
 random constructions and the bounds on collapse probabilities have written
 proofs only.
@@ -25,6 +25,8 @@ proofs only.
 | A dense family of edge-disjoint triangles with a linear order has cubically many hits | `greedy.pdf`, Section 4 | `Greedy.Dense.dense` |
 | A peelable family of triangles on n ≥ 1 vertices has at most C(n−1, 2) members | `greedy.pdf` | `Greedy.Triangles.upper` |
 | For every η > 0 and all large n, every maximal peelable family of triangles on n vertices has at least C(n−1, 2) − ηn² members | `greedy.pdf`, Theorem 1 | `Greedy.Triangles.maximal` |
+| Certificates with the same roots are joined by one exchange for each pivot with different columns, for any incidence structure | `exchange.pdf` Section 2 | `Exchange.Cert.sweep` |
+| Any two collapsible hypertrees of dimension 2 on n vertices are joined by at most C(n−1, 2) + 2(n−1) exchanges through collapsible hypertrees; the cones are such hypertrees | `exchange.pdf`, Theorem 1 | `Exchange.Triangles.connected`, `Exchange.Triangles.cone_hypertree` |
 
 `HallCount.simplex` and `SignedSimplex.finite_bound` hold for all d < n and
 m > 0. The hypotheses of the other theorems are in their Lean statements.
