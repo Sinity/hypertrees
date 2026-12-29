@@ -70,15 +70,17 @@ coefficients in sparse random complexes* and *Torsion of uniform hypertrees and 
 simplicial forests* the last section lists which parts are in Lean. The theorem on greedy triangle
 complexes has a complete Lean 4 proof, and so has the theorem on the exchange graph
 (connectivity, distances, bounds for the diameter, the large component). The project
-[lean-rarity](lean-rarity/) proves that collapsible hypertrees are
-exponentially rare for every fixed *d* ≥ 2, as Linial and Peled conjectured, and the lower bound in the
-count of all hypertrees. The other main theorems have written proofs.
+[lean-rarity](lean-rarity/) proves the growth rates of labelled rational
+hypertrees and of the collapsible ones for every fixed *d* ≥ 2. It also
+proves the exact logarithmic rate of the probability of collapse and
+its strict exponential decay. The proof uses finite templates. The
+comparison with the variational definition in the paper is written.
 The directory [lean](lean/) also contains Lean proofs of finite statements used in
 them: the finite upper bounds for the counts, the rank of the simplicial
 boundary, the extension inequalities, the code for collapsible sets, the
 reverse count for torsion and the certificate for the twenty squares. The [five-cube supplement](lean/FiveCubePacking.md) checks connectivity, packing and the finite rank bound under explicit load and size assumptions. Its
-[README](lean/README.md) lists them. The other asymptotic statements, the local
-limits, the exact decay rates and the collapse of cubical trees are not formalized.
+[README](lean/README.md) lists them. The local limits, the general forest
+enumeration and the collapse probabilities for cubical trees remain outside this formalization.
 
 ## Building
 

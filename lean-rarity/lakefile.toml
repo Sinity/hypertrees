@@ -9,7 +9,7 @@ rev = "v4.37.1"
 
 [[lean_lib]]
 name = "Rarity"
-roots = ["Hall", "Boundary", "Codes", "Interface", "Shadow", "Regular", "Family", "Weight", "Price", "Bound", "Asymptotic", "Numerator", "Final", "Cone", "Rank", "Cell", "Levels", "Sym", "Order", "Two", "Joined"]
+roots = ["Hall", "Boundary", "Codes", "Interface", "Shadow", "Regular", "Family", "Weight", "Price", "Bound", "Asymptotic", "Numerator", "Final", "Cone", "Rank", "Cell", "Levels", "Sym", "Order", "Two", "Entropy", "Tail", "Activate", "Law", "Pairs", "Template", "Shape", "Totals", "Labels", "Low", "Upper", "Product", "Dims", "Joined", "Hubs", "Tails", "Quasi", "Tpl", "Extract", "Schedule", "Converse", "Eventual", "Repair", "Blow", "Direct", "Loss", "Rate", "Ratio"]
 
 [[lean_lib]]
 name = "Dense"

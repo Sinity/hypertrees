@@ -4,10 +4,10 @@ Lean 4.37.1 with Mathlib v4.37.1. These files prove the statements below. The
 four on maximal families belong to the paper on greedy collapsible complexes and
 contain a complete proof of its Theorem 1, including the asymptotic step. Those on the exchange
 graph contain a complete proof of Theorem 12 of the paper on collapsible hypertrees. All
-others are finite. The separate project [lean-rarity](../lean-rarity/) proves the bound on
-the probability of collapse in `hypertrees.pdf` and the lower bound in the count of
-hypertrees. The other asymptotic counts, the local limits and the rank estimates
-for the random constructions have written proofs only.
+others are finite. The separate project [lean-rarity](../lean-rarity/)
+proves the count and collapse probability limits for labelled rational
+hypertrees with a finite template formula. The local limits and general
+forest enumeration have written proofs.
 
 | Statement | Where it is used | Lean |
 |---|---|---|

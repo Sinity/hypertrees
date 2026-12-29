@@ -29,7 +29,7 @@
 \begin{center}
 {\LARGE\bfseries\color{ink} Uniform hypertrees and simplicial forests\par}
 \medskip
-{\large Sinity}\qquad 28 December 2026\qquad Research preprint
+{\large Sinity}\qquad 29 December 2026\qquad Research preprint
 \end{center}
 \begin{abstract}
 For every fixed $d\ge2$ we count the $d$-dimensional rational hypertrees on $n$ labelled vertices up to a factor $\exp(o(n^d))$, and we find the local limit of a uniform one, a branching tree with two types. This answers questions of Linial and Peled and of M\'esz\'aros. More generally we treat uniform simplicial forests with any number of facets. Up to the homology threshold of Linial and Peled being a forest costs nothing on the exponential scale, and just beyond it the cost grows quadratically. Beyond the threshold a uniform forest, in particular a uniform hypertree, contains a subset of positive density in which every ridge lies in at least two facets or in none. We determine the size of this core. The count and the local limit hold for the bases of sparse regular matrices with entries $0,\pm1$, among them the boundary matrices of cubes and of complete multipartite complexes, and we count cubical trees also when their dimension grows slowly.
@@ -885,11 +885,16 @@ Does Theorem~\ref{thm:count}(ii) hold for all hosts when $\alpha\in(\alpha_*,1)$
 
 \paragraph{Status.} AI systems developed, wrote and reviewed this work under Sinity's direction. No human has reviewed it independently. The theorems have written proofs. They are not formalized, except for the following parts. Lean~4 proofs in the \href{https://github.com/Sinity/hypertrees}{repository} cover
 \begin{itemize}\setlength{\itemsep}{1pt}
-\item the lower bound $\log T\ge s(\log n-I_{d+1}-o(1))$ for the complete complex, \textsf{Dense.treeLower}, by a different proof which uses a determinant integral;
+\item the count of bases of the complete complex, $\log n-(\log T)/s\to I_{d+1}$
+for each fixed $d\ge2$ (\textsf{Rarity.Rate.tree\_rate} in \texttt{lean-rarity}).
+The lower bound \textsf{Dense.treeLower} uses a determinant integral.
+The upper bound \textsf{Rarity.treeUpper} uses the finite bound below.
 \item the finite bound for families of $s$ facets matched to the $s$ ridges avoiding one vertex, that is \eqref{eq:finite} with $\ell=s$ and without the factor $\binom Ds$, \textsf{HallCount.simplex}, and for bases \textsf{SignedSimplex.finite\_bound};
 \item the rank $\binom{n-1}d$ of the boundary matrix, \textsf{SignedSimplex.rank}, and the case $\ell+w=s$ of Lemma~\ref{lem:ext}, under transitivity \textsf{Transitive.extension}, and for the complete complex in the form $|\mathcal F|(n/a)^w\le\binom swT$ for every family $\mathcal F$ of forests with $s-w$ facets, \textsf{Simplicial.extension}.
 \end{itemize}
-The upper bound as a limit, the constructions of Sections~\ref{sec:constr} to~\ref{sec:family}, the local limits and Sections~\ref{sec:cert} to~\ref{sec:grow} are not covered.
+For the asymptotic enumeration the formal result is confined to the bases of the complete complex.
+The constructions of Sections~\ref{sec:constr} to~\ref{sec:family}, the local limits
+and Sections~\ref{sec:cert} to~\ref{sec:grow} are not covered.
 
 This paper replaces the preprints \emph{The local limit of uniform rational hypertrees} and \emph{Uniform simplicial forests beyond the homology threshold} of 27 December 2026. It also contains the enumeration in \emph{Counting labelled rational hypertrees and the exponential cost of collapsibility} of 26 December 2026 and in \emph{Uniform cubical trees and the probability of collapse} of 27 December 2026. Their results on collapse are part of \cite{collapsible}.
 
@@ -913,6 +918,6 @@ Programs accompany the paper. Two of them sample hypertrees and forests, one che
 \bibitem{Mes} A. M\'esz\'aros, The local weak limit of $k$-dimensional hypertrees, \emph{Trans.\ Amer.\ Math.\ Soc.}\ 375 (2022), 6127--6154, \arx{2101.11504}.
 \bibitem{MP} A. M\'esz\'aros and Y. Peled, Product approximations for uniform spanning trees and determinantal processes, \arx{2610.11554}.
 \bibitem{Oh} S. Oh, Generalized permutohedra, $h$-vector of cotransversal matroids and pure $O$-sequences, \arx{1005.5586}.
-\bibitem{collapsible} Sinity, Collapsible hypertrees, 28 December 2026, \href{https://github.com/Sinity/hypertrees}{github.com/Sinity/hypertrees}.
+\bibitem{collapsible} Sinity, Collapsible hypertrees, 29 December 2026, \href{https://github.com/Sinity/hypertrees}{github.com/Sinity/hypertrees}.
 \end{thebibliography}
 \end{document}

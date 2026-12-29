@@ -9,8 +9,10 @@ tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 files=(Hall Boundary Codes Interface Shadow Regular Family Weight Price Bound Asymptotic Numerator Final Cone
   Rank Cell Levels Sym Order Two
+  Entropy Tail Activate Law Pairs Template Shape Totals Labels Low Upper Product Dims
   Dense/Jac Dense/LogDet Dense/Tropic Dense/Jensen Dense/Law Dense/Geo Dense/Diag Dense/Curv Dense/Kap Dense/Count Dense/Lev Dense/Coer Dense/Min Dense/Rot Dense/Flux Dense/Prof Dense/Main
-  Joined)
+  Joined
+  Hubs Tails Quasi Tpl Extract Schedule Converse Eventual Repair Blow Direct Loss Rate Ratio)
 mkdir "$tmp/Dense"
 for f in "${files[@]}" Check; do cp "$f.lean" "$tmp/$f.lean"; done
 cd "$tmp"

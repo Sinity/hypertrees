@@ -1,6 +1,9 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
 import Final
 import Two
+import Low
+import Upper
+import Dims
 import Dense.Main
 
 /-! Linial–Peled rarity without hypotheses. The denominator is `Dense.treeLower`
@@ -76,5 +79,54 @@ theorem linial_peled_two_explicit :
   filter_upwards [linial_peled_two (sub_pos.mpr saving_two)] with n h
   refine h.trans (le_of_eq ?_)
   congr 3; ring
+
+/-! ### Lower bound for the ratio in dimension two -/
+
+/-- Collapsible 2-hypertrees are not rarer than `exp (-s (rate2 - I_3 + ε))`. -/
+theorem collapsible_ratio_two_lower {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ n : ℕ in atTop, Real.exp (-((slots n 2 : ℝ) * (Low.rate2 - treeCost 2 + ε))) *
+      treeCount n 2 ≤ ((collapsibleTrees n 2).card : ℝ) := by
+  filter_upwards [Low.collapsible_lower_two (half_pos hε), treeUpper le_rfl (half_pos hε),
+    eventually_ge_atTop 1] with n h1 h2 hn
+  have C0 : (0 : ℝ) < (collapsibleTrees n 2).card := by exact_mod_cast collapsible_pos hn 2
+  have T0 : (0 : ℝ) < treeCount n 2 := by
+    exact_mod_cast (collapsible_pos hn 2).trans_le (Finset.card_filter_le _ _)
+  rw [← Real.exp_log T0, ← Real.exp_add, ← Real.le_log_iff_exp_le C0]
+  refine le_trans ?_ h1
+  linarith
+
+/-- Two-sided explicit form: for all large `n` a uniform two-dimensional rational hypertree is
+collapsible with probability between `exp (-s/10)` and `exp (-s/30)`, `s = C(n-1,2)`. -/
+theorem collapsible_two_sided :
+    ∀ᶠ n : ℕ in atTop,
+      Real.exp (-((slots n 2 : ℝ) / 10)) * treeCount n 2 ≤ ((collapsibleTrees n 2).card : ℝ) ∧
+      ((collapsibleTrees n 2).card : ℝ) ≤ Real.exp (-((slots n 2 : ℝ) / 30)) * treeCount n 2 := by
+  have g : 0 < 1 / 10 - (Low.rate2 - treeCost 2) := by linarith [Low.rate2_lt, treeCost_two_gt]
+  filter_upwards [linial_peled_two_explicit, collapsible_ratio_two_lower g] with n h1 h2
+  refine ⟨le_trans (le_of_eq ?_) h2, h1⟩
+  congr 3; ring
+
+/-- Counting form: `C ^ (1/s) / n` lies between `exp (-0.2712)` and `exp (-0.2274)`. -/
+theorem collapsible_count_two :
+    ∀ᶠ n : ℕ in atTop,
+      Real.exp ((slots n 2 : ℝ) * (Real.log n - 2712 / 10000)) ≤ ((collapsibleTrees n 2).card : ℝ) ∧
+      ((collapsibleTrees n 2).card : ℝ) ≤ Real.exp ((slots n 2 : ℝ) * (Real.log n - 2274 / 10000)) := by
+  have g : 0 < 3 - 4 * Real.log 2 - 2274 / 10000 := by linarith [Real.log_two_lt_d9]
+  filter_upwards [Low.collapsible_lower_two_explicit, Two.collapsible_upper_two g] with n h1 h2
+  refine ⟨h1, h2.trans (le_of_eq ?_)⟩
+  congr 2; ring
+
+/-! ### Every dimension -/
+
+/-- **The order of the exponent is `n ^ d` in every fixed dimension.** For all large `n` the
+probability that a uniform rational hypertree is collapsible lies between `exp (-c₁ n^d)`
+and `exp (-c₂ n^d)`. -/
+theorem collapsible_exponent {d : ℕ} (hd : 2 ≤ d) :
+    ∃ c₁ > (0 : ℝ), ∃ c₂ > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
+      Real.exp (-(c₁ * (n : ℝ) ^ d)) * treeCount n d ≤ ((collapsibleTrees n d).card : ℝ) ∧
+      ((collapsibleTrees n d).card : ℝ) ≤ Real.exp (-(c₂ * (n : ℝ) ^ d)) * treeCount n d := by
+  obtain ⟨c₁, h1, a⟩ := Low.collapsible_ratio_lower_power hd
+  obtain ⟨c₂, h2, b⟩ := linial_peled_power hd
+  exact ⟨c₁, h1, c₂, h2, a.and b⟩
 
 end Rarity
